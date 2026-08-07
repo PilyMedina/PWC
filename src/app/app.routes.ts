@@ -1,0 +1,22 @@
+import { Routes } from '@angular/router';
+
+export const routes: Routes = [
+   {
+    path: 'acceso',
+    loadChildren: () =>
+      import('./Acceso/acceso.routes')
+        .then(m => m.ACCESO_ROUTES)
+  },
+     {
+    path: 'estudiantes',
+    loadChildren: () =>
+      import('./Estudiantes/estudiantes.routes')
+        .then(m => m.ESTUDIANTES_ROUTES)
+  },
+    {
+    path: 'admin',
+    loadChildren: () =>
+      import('./Admin/admin.routes')
+        .then(m => m.ADMIN_ROUTES)
+  }
+];

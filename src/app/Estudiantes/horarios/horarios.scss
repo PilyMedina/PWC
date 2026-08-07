@@ -1,0 +1,161 @@
+$primary-color: #1E2D6B;
+$surface: #ffffff;
+$surface-alt: #f7f9fb;
+$border: #d9dde4;
+$text: #22303f;
+$text-muted: #6f7a8d;
+$shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
+
+.horarios-container {
+  display: grid;
+  gap: 1.75rem;
+  padding: 1.5rem;
+  background: $surface-alt;
+  min-height: 100%;
+}
+
+.page-header {
+  padding: 1.5rem 1.75rem;
+  background: $surface;
+  border-radius: 1rem;
+  box-shadow: $shadow;
+  border: 1px solid rgba($border, 0.8);
+
+  h1 {
+    margin: 0;
+    font-size: 1.95rem;
+    color: $primary-color;
+    letter-spacing: -0.03em;
+  }
+
+  p {
+    margin: 0.6rem 0 0;
+    color: $text-muted;
+    line-height: 1.7;
+  }
+}
+
+.table-container,
+.Materias-card {
+  background: transparent;
+}
+
+.horarios-container {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 900px) {
+  .horarios-container {
+    grid-template-columns: 3fr 1fr;
+    align-items: start;
+  }
+
+  .page-header {
+    grid-column: 1 / -1;
+  }
+}
+
+.table-container {
+  display: block;
+  overflow-x: auto;
+  border-radius: 1rem;
+  background: $surface;
+  box-shadow: $shadow;
+  border: 1px solid rgba($border, 0.9);
+  padding: 1rem;
+}
+
+.horario-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: separate;
+  border-spacing: 0;
+  background: $surface;
+  border-radius: 0.85rem;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba($border, 0.15);
+}
+
+.horario-table thead {
+  background: $primary-color;
+}
+
+.horario-table thead th {
+  padding: 1rem 1rem;
+  text-align: left;
+  color: $surface;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.horario-table tbody {
+  background: $surface;
+}
+
+.horario-table tbody tr {
+  border-bottom: 1px solid rgba($border, 0.9);
+  transition: background-color 0.22s ease, transform 0.22s ease;
+}
+
+.horario-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.horario-table tbody tr:hover {
+  background: #f4f7fb;
+  transform: translateY(-0.5px);
+}
+
+.horario-table td {
+  padding: 1rem;
+  color: $text;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.horario-table td:first-child {
+  padding-left: 1.25rem;
+}
+
+.horario-table td:last-child {
+  padding-right: 1.25rem;
+}
+
+.Materias-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: $surface;
+  border-radius: 1rem;
+  box-shadow: $shadow;
+  border: 1px solid rgba($border, 0.9);
+  padding: 1.75rem;
+  min-height: 240px;
+}
+
+.Materias-card h3 {
+  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  color: $primary-color;
+  letter-spacing: 0.01em;
+}
+
+.Materias-card::before {
+  content: "";
+  display: block;
+  width: 50px;
+  height: 4px;
+  margin-bottom: 1.25rem;
+  border-radius: 999px;
+  background: $primary-color;
+}
+
+.Materias-card p,
+.Materias-card .summary-text {
+  margin: 0;
+  color: $text-muted;
+  line-height: 1.75;
+}

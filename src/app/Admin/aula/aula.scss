@@ -1,0 +1,275 @@
+:host {
+  display: block;
+  min-height: 100%;
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f8ff 0%, #ffffff 100%);
+  color: #1f2937;
+}
+
+.aula-page {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  background: #ffffff;
+  padding: 24px 28px;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(39, 87, 199, 0.08);
+  border: 1px solid #edf2ff;
+}
+
+.eyebrow {
+  margin: 0 0 6px;
+  color: #2757c7;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.7rem;
+  color: #14213d;
+}
+
+.page-header p {
+  margin: 6px 0 0;
+  color: #64748b;
+}
+
+.header-pill {
+  background: #eef4ff;
+  color: #2757c7;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.content-grid {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 24px;
+}
+
+.card {
+  background: #ffffff;
+  border: 1px solid #edf2ff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+  margin-bottom: 18px;
+}
+
+.card-header h2 {
+  margin: 0 0 6px;
+  color: #14213d;
+  font-size: 1.15rem;
+}
+
+.card-header p {
+  margin: 0;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.aula-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  border: 1px solid #dbe6ff;
+  box-sizing: border-box;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+  outline: none;
+  background: #fcfdff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus,
+.field select:focus {
+  border-color: #2757c7;
+  box-shadow: 0 0 0 3px rgba(39, 87, 199, 0.12);
+}
+
+.actions,
+.action-stack {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #2757c7, #1f3f8a);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(39, 87, 199, 0.18);
+}
+
+.btn-secondary {
+  background: #f4f7ff;
+  color: #2757c7;
+  border: 1px solid #dce8ff;
+}
+
+.btn-danger {
+  background: #fff5f5;
+  color: #d9534f;
+  border: 1px solid #f6d1d1;
+}
+
+.secondary-actions {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid #eef2ff;
+}
+
+.secondary-actions h3 {
+  margin: 0 0 6px;
+  color: #14213d;
+}
+
+.secondary-actions p {
+  margin: 0 0 12px;
+  color: #64748b;
+  font-size: 0.95rem;
+}
+
+.aula-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.aula-item {
+  border: 1px solid #edf2ff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.aula-item:hover {
+  border-color: #cddfff;
+  box-shadow: 0 8px 20px rgba(39, 87, 199, 0.08);
+  transform: translateY(-1px);
+}
+
+.item-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.item-main h3 {
+  margin: 0;
+  color: #14213d;
+  font-size: 1rem;
+}
+
+.item-main p {
+  margin: 4px 0 0;
+  color: #94a3b8;
+  font-size: 0.85rem;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge.available {
+  background: #eaf9f1;
+  color: #1d8a53;
+}
+
+.badge.unavailable {
+  background: #fff1f0;
+  color: #d9534f;
+}
+
+.item-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 920px) {
+  .content-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 640px) {
+  :host {
+    padding: 16px;
+  }
+
+  .page-header,
+  .card {
+    padding: 18px;
+  }
+
+  .actions,
+  .action-stack,
+  .item-meta {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .item-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
