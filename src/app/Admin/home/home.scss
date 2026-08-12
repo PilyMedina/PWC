@@ -46,6 +46,23 @@
   gap: 12px;
 }
 
+.btn-menu {
+  display: none;
+  border: none;
+  background: #eef4ff;
+  color: #2757c7;
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.btn-menu .material-icons {
+  font-size: 24px;
+}
+
 .student-name {
   font-size: 14px;
   color: #475569;
@@ -189,6 +206,10 @@ body {
 }
 
 @media (max-width: 768px) {
+  .btn-menu {
+    display: inline-flex;
+  }
+
   .student-name {
     display: none;
   }
@@ -202,19 +223,40 @@ body {
   }
 
   .side-menu {
-    width: 100%;
+    position: fixed;
+    top: 96px;
+    left: 0;
+    right: auto;
+    width: 280px;
+    max-width: 85%;
+    height: calc(100vh - 96px);
     border-right: none;
-    border-bottom: 1px solid #e9efff;
+    border-bottom: none;
+    box-shadow: 16px 0 40px rgba(15, 23, 42, 0.12);
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+    z-index: 45;
+    background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  }
+
+  .side-menu.mobile-open {
+    transform: translateX(0);
+  }
+
+  .mobile-overlay {
+    position: fixed;
+    inset: 96px 0 0 0;
+    background: rgba(15, 23, 42, 0.45);
+    z-index: 40;
   }
 
   .menu-list {
-    flex-direction: row;
-    flex-wrap: wrap;
+    flex-direction: column;
   }
 
   .menu-item {
-    flex: 1 1 calc(50% - 10px);
-    min-width: 140px;
+    flex: 1 1 100%;
+    min-width: 0;
   }
 
   .main-content {

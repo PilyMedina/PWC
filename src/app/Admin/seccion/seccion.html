@@ -1,1 +1,132 @@
-<p>seccion works!</p>
+<div class="seccion-page">
+  <header class="page-header">
+    <div>
+      <h1>Administración de secciones</h1>
+      <p>Registra secciones conectadas a la oferta académica, maestro, horario y materia.</p>
+    </div>
+  
+  </header>
+
+  <section class="content-grid">
+    <div class="card form-card">
+      <div class="card-header">
+        <div>
+          <h2>Crear nueva sección</h2>
+          <p>Todos los campos son obligatorios para garantizar una sección completa.</p>
+        </div>
+      </div>
+
+      <form class="seccion-form" #form="ngForm" (ngSubmit)="guardarSeccion()">
+        <label class="field">
+          <span>Nombre de la sección</span>
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="seccionForm.nombre"
+            placeholder="Ej. Sección A"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Oferta académica</span>
+          <select name="ofertaId" [(ngModel)]="seccionForm.ofertaId" required>
+            <option [ngValue]="null" disabled>Selecciona una oferta</option>
+            <option *ngFor="let oferta of ofertasAcademicas" [ngValue]="oferta.id">
+              {{ oferta.nombre }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Maestro</span>
+          <select name="maestroId" [(ngModel)]="seccionForm.maestroId" required>
+            <option [ngValue]="null" disabled>Selecciona un maestro</option>
+            <option *ngFor="let maestro of maestros" [ngValue]="maestro.id">
+              {{ maestro.nombre }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Horario</span>
+          <select name="horarioId" [(ngModel)]="seccionForm.horarioId" required>
+            <option [ngValue]="null" disabled>Selecciona un horario</option>
+            <option *ngFor="let horario of horarios" [ngValue]="horario.id">
+              {{ horario.descripcion }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Materia</span>
+          <select name="materiaId" [(ngModel)]="seccionForm.materiaId" required>
+            <option [ngValue]="null" disabled>Selecciona una materia</option>
+            <option *ngFor="let materia of materias" [ngValue]="materia.id">
+              {{ materia.nombre }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Estado de la sección</span>
+          <select name="estado" [(ngModel)]="seccionForm.estado" required>
+            <option value="Abierta">Abierta</option>
+            <option value="Cerrada">Cerrada</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Cupo máximo de estudiantes</span>
+          <input
+            type="number"
+            name="cupoMaximo"
+            [(ngModel)]="seccionForm.cupoMaximo"
+            min="1"
+            placeholder="Ej. 30"
+            required
+          />
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Guardar sección</button>
+          <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">Limpiar</button>
+        </div>
+      </form>
+    </div>
+
+    <aside class="card overview-card">
+      <div class="card-header">
+        <div>
+          <h2>Secciones por oferta</h2>
+          <p>Selecciona una oferta para ver las secciones que pertenecen a ella.</p>
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Oferta académica</span>
+        <select name="selectedOferta" [(ngModel)]="selectedOfertaId" (change)="seleccionarOferta(selectedOfertaId)">
+          <option [ngValue]="null" disabled>Selecciona una oferta</option>
+          <option *ngFor="let oferta of ofertasAcademicas" [ngValue]="oferta.id">
+            {{ oferta.nombre }}
+          </option>
+        </select>
+      </label>
+
+      <div class="secciones-list" *ngIf="selectedOfertaId !== null && secciones.length > 0">
+        <h3>Secciones</h3>
+        <div class="seccion-item" *ngFor="let seccion of secciones">
+          <div>
+            <strong>{{ seccion.nombre }}</strong>
+            <p>Estado: {{ seccion.estado }}</p>
+          </div>
+          <span>Cupo: {{ seccion.cupoMaximo }}</span>
+        </div>
+      </div>
+
+      <div class="empty-state" *ngIf="selectedOfertaId !== null && secciones.length === 0">
+        <p>No hay secciones cargadas para esta oferta todav�a.</p>
+      </div>
+    </aside>
+  </section>
+</div>

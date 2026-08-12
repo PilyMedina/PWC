@@ -18,7 +18,7 @@ export const ADMIN_ROUTES: Routes = [
                 pathMatch: 'full'
             },
             {
-                path: 'home',
+                path: '',
                 component: Home,
             },
              {

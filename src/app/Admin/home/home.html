@@ -6,8 +6,10 @@
     </div>
 
     <div class="header-right">
-      <span class="material-icons">menu</span>
-      <span class="student-name">Nombre Estudiante</span>
+      <button class="btn-menu" type="button" aria-label="Abrir menú" (click)="toggleMenu()">
+        <span class="material-icons">menu</span>
+      </button>
+      <span class="student-name">Nombre Administrador</span>
       <span class="material-icons icon-user">person</span>
       <button class="btn-exit" type="button">
         <span class="material-icons">logout</span>
@@ -16,8 +18,11 @@
     </div>
   </header>
 
+@if (menuVisible) {
+  <div class="mobile-overlay" (click)="closeMenu()"></div>
+}
   <div class="home-body">
-    <nav class="side-menu" aria-label="Menú lateral">
+    <nav class="side-menu" [class.mobile-open]="menuVisible" aria-label="Menú lateral">
       <div class="menu-brand">
         <span class="material-icons">settings</span>
         <div>
@@ -26,7 +31,7 @@
         </div>
       </div>
 
-      <ul class="menu-list">
+      <ul class="menu-list" (click)="closeMenu()">
         <li>
           <a routerLink="/admin/crear-admin" class="menu-item" routerLinkActive="active">
             <span class="material-icons">person_add</span>

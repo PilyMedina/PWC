@@ -9,5 +9,14 @@ import { RouterOutlet, RouterLink } from '@angular/router';
   styleUrl: './home.scss',
 })
 export class Home {
+  menuVisible = false;
 
+  toggleMenu(): void {
+    this.menuVisible = !this.menuVisible;
+  }
+
+  closeMenu(): void {
+    this.menuVisible = false;
+  }
 }
+

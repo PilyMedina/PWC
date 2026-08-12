@@ -1,1 +1,116 @@
-<p>periodo-academico works!</p>
+<div class="periodo-page">
+  <header class="page-header">
+    <div>
+      <h1>Administracion de Periodos Academicos</h1>
+    </div>
+  
+  </header>
+
+  <section class="content-grid">
+    <div class="card form-card">
+      <div class="card-header">
+        <div>
+          <h2>Formulario de periodo academico</h2>
+          <p>Define el nombre, fechas y estado del periodo antes de publicar la oferta academica.</p>
+        </div>
+      </div>
+
+      <form class="periodo-form" (ngSubmit)="guardarPeriodo()">
+        <div class="form-grid">
+          <label class="field">
+            <span>Nombre del periodo</span>
+            <input
+              type="text"
+              name="nombre"
+              [(ngModel)]="formPeriodo.nombre"
+              placeholder="Ej. 2026-1"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Fecha de inicio</span>
+            <input
+              type="date"
+              name="fechaInicio"
+              [(ngModel)]="formPeriodo.fechaInicio"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Fecha de fin</span>
+            <input
+              type="date"
+              name="fechaFin"
+              [(ngModel)]="formPeriodo.fechaFin"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Estado</span>
+            <select name="estado" [(ngModel)]="formPeriodo.estado">
+              <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Guardar periodo</button>
+          <button type="button" class="btn btn-secondary" (click)="limpiarPeriodo()">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="info-block" *ngIf="periodosAcademicos.length > 0">
+        <h3>Periodos disponibles</h3>
+        <p>{{ periodosAcademicos.length }} periodos listos para usar en la oferta academica.</p>
+      </div>
+    </div>
+
+    <div class="card form-card">
+      <div class="card-header">
+        <div>
+          <h2>Oferta academica</h2>
+          <p>Selecciona un solo periodo y define si la oferta esta activa o inactiva.</p>
+        </div>
+      </div>
+
+      <form class="oferta-form" (ngSubmit)="guardarOferta()">
+        <label class="field">
+          <span>Periodo academico</span>
+          <select
+            name="periodoId"
+            [(ngModel)]="oferta.periodoId"
+            required
+          >
+            <option [ngValue]="null" disabled>Selecciona un periodo</option>
+            <option
+              *ngFor="let periodo of periodosAcademicos"
+              [ngValue]="periodo.id"
+            >
+              {{ periodo.nombre }} - {{ periodo.fechaInicio }} - {{ periodo.fechaFin }}
+            </option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Estado de la oferta</span>
+          <select name="estado" [(ngModel)]="oferta.estado">
+            <option value="Activo">Activo</option>
+            <option value="Inactivo">Inactivo</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-primary">Guardar oferta</button>
+          <button type="button" class="btn btn-secondary" (click)="limpiarOferta()">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="offer-summary" *ngIf="ultimoGuardadoOferta">
+        <p>{{ ultimoGuardadoOferta }}</p>
+      </div>
+    </div>
+  </section>
+</div>
