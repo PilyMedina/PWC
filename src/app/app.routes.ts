@@ -18,5 +18,11 @@ export const routes: Routes = [
     loadChildren: () =>
       import('./Admin/admin.routes')
         .then(m => m.ADMIN_ROUTES)
+  },
+   {
+    path: 'registro',
+    loadChildren: () =>
+      import('./Registro/registro.routes')
+        .then(m => m.REGISTRO_ROUTES)
   }
 ];

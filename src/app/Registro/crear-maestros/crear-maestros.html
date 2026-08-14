@@ -1,0 +1,86 @@
+<div class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1>Agregar maestro</h1>
+      <p>Completa la información para registrar un nuevo docente.</p>
+    </div>
+  </header>
+
+  <section class="content-card">
+    <div class="card-header">
+      <div>
+        <h2>Datos del maestro</h2>
+        <p>Todos los campos son obligatorios.</p>
+      </div>
+    </div>
+
+    <form class="teacher-form" #maestroForm="ngForm">
+      <div class="field-row">
+        <label class="field">
+          <span>Nombre</span>
+          <input
+            type="text"
+            [(ngModel)]="maestro.nombre"
+            name="nombre"
+            placeholder="Ej. Carlos"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Apellido</span>
+          <input
+            type="text"
+            [(ngModel)]="maestro.apellido"
+            name="apellido"
+            placeholder="Ej. Rodríguez"
+            required
+          />
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span>Correo</span>
+          <input
+            type="email"
+            [(ngModel)]="maestro.correo"
+            name="correo"
+            placeholder="ejemplo@gmail.com"
+            required
+          />
+        </label>
+
+        <label class="field">
+          <span>Contraseña</span>
+          <input
+            type="password"
+            [(ngModel)]="maestro.password"
+            name="password"
+            placeholder="Mínimo 10 caracteres"
+            required
+          />
+        </label>
+      </div>
+
+      <div class="validation-box" *ngIf="maestroForm.submitted || maestroForm.dirty">
+        <small *ngIf="!camposCompletos">Todos los campos deben estar completos.</small>
+        <small *ngIf="maestro.correo && !correoValido">El correo debe terminar en @gmail.com.</small>
+        <small *ngIf="maestro.password && !passwordValida">
+          La contraseña debe tener más de 9 caracteres, incluir mayúsculas, minúsculas, número y carácter especial.
+        </small>
+      </div>
+
+      <div class="actions">
+        <button
+          type="button"
+          class="btn btn-primary"
+          [disabled]="!formularioListo"
+          (click)="guardarMaestro()"
+        >
+          Guardar
+        </button>
+      </div>
+    </form>
+  </section>
+</div>

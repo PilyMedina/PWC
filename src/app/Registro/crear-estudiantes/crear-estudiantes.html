@@ -1,0 +1,158 @@
+<div class="student-page">
+  <header class="page-header">
+    <div>
+      <h1>Inscripción de estudiante</h1>
+      <p>Completa la información del estudiante para registrar su ingreso.</p>
+    </div>
+  </header>
+
+  <section class="content-grid">
+    <div class="card form-card">
+      <div class="card-header">
+        <div>
+          <h2>Datos personales</h2>
+          <p>Todos los campos son obligatorios para continuar con la inscripción.</p>
+        </div>
+      </div>
+
+      <form class="student-form" #studentForm="ngForm">
+        <div class="field-row">
+          <label class="field">
+            <span>Matrícula</span>
+            <input type="text" [(ngModel)]="estudiante.matricula" name="matricula" placeholder="Ej. 20241001" required />
+          </label>
+
+          <label class="field">
+            <span>Nombre</span>
+            <input type="text" [(ngModel)]="estudiante.nombre" name="nombre" placeholder="Ej. María" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Apellido</span>
+            <input type="text" [(ngModel)]="estudiante.apellido" name="apellido" placeholder="Ej. Pérez" required />
+          </label>
+
+          <label class="field">
+            <span>Sexo</span>
+            <select [(ngModel)]="estudiante.sexo" name="sexo" required>
+              <option value="">Seleccione</option>
+              <option value="F">F</option>
+              <option value="M">M</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Teléfono</span>
+            <input
+              type="tel"
+              [(ngModel)]="estudiante.telefono"
+              name="telefono"
+              placeholder="Ej. 8091234567"
+              maxlength="10"
+              pattern="[0-9]{10}"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Dirección</span>
+            <input type="text" [(ngModel)]="estudiante.direccion" name="direccion" placeholder="Ej. Calle 1, Santo Domingo" required />
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Cédula</span>
+            <input
+              type="text"
+              [(ngModel)]="estudiante.cedula"
+              name="cedula"
+              placeholder="Ej. 40212345678"
+              maxlength="11"
+              pattern="[0-9]{11}"
+              required
+            />
+          </label>
+
+          <label class="field">
+            <span>Departamento</span>
+            <select [(ngModel)]="estudiante.id_departamento" name="id_departamento" required>
+              <option value="">Seleccione un departamento</option>
+              <option *ngFor="let departamento of departamentos" [value]="departamento.value">
+                {{ departamento.label }}
+              </option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Fecha de nacimiento</span>
+            <input type="date" [(ngModel)]="estudiante.fecha_naci" name="fecha_naci" required />
+          </label>
+
+           <label class="field">
+            <span>Correo</span>
+            <input type="email" [(ngModel)]="estudiante.correo" name="correo" placeholder="ejemplo@gmail.com" required />
+          </label>
+        </div>
+
+           <div class="field-row">
+          <label class="field">
+            <span>Lugar de estudios anteriores</span>
+            <input type="text" [(ngModel)]="estudiante.lugar_estudios_anteriores" name="lugar_estudios_anteriores" placeholder="Ej. Colegio San José" required />
+          </label>
+
+          <label class="field">
+            <span>Estudios anteriores</span>
+            <input type="text" [(ngModel)]="estudiante.estudios_anteriores" name="estudios_anteriores" placeholder="Ej. Secundaria" required />
+          </label>
+        </div>
+
+          <div class="field-row">
+          <label class="field">
+            <span>Nombre de la madre</span>
+            <input type="text" [(ngModel)]="estudiante.nombre_madre" name="nombre_madre" placeholder="Ej. Ana Gómez" required />
+          </label>
+
+         
+        
+
+          <label class="field">
+            <span>Nombre del padre</span>
+            <input type="text" [(ngModel)]="estudiante.nombre_padre" name="nombre_padre" placeholder="Ej. Juan Pérez" required />
+          </label>
+        </div>
+
+      
+
+        <div class="field-row single-column">
+          <label class="field">
+            <span>Contraseña</span>
+            <input type="password" [(ngModel)]="estudiante.password" name="password" placeholder="Mínimo 9 caracteres" required />
+          </label>
+        </div>
+
+        <div class="validation-box" *ngIf="studentForm.submitted || studentForm.dirty">
+          <small *ngIf="!formValido">Debe completar todos los campos.</small>
+          <small *ngIf="estudiante.sexo && !sexoValido">El sexo solo puede ser F o M.</small>
+          <small *ngIf="estudiante.telefono && !telefonoValido">El teléfono debe tener exactamente 10 dígitos.</small>
+          <small *ngIf="estudiante.cedula && !cedulaValida">La cédula debe tener exactamente 11 dígitos.</small>
+          <small *ngIf="estudiante.correo && !correoValido">El correo debe terminar en @gmail.com.</small>
+          <small *ngIf="estudiante.password && !passwordValida">La contraseña debe tener mas de 9 caracteres, mayúscula, minúscula, número y carácter especial.</small>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="btn btn-primary" [disabled]="!formValido || !formularioListo" (click)="inscribir()">
+            Inscribir estudiante
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+</div>
+

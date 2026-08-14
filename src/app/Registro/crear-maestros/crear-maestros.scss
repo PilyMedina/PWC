@@ -1,0 +1,148 @@
+.page-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: linear-gradient(135deg, #f5f8ff 0%, #ffffff 100%);
+  color: #14213d;
+  padding: 24px;
+  font-family: Inter, 'Segoe UI', sans-serif;
+}
+
+.page-header {
+  background: #ffffff;
+  border: 1px solid #edf2ff;
+  border-radius: 22px;
+  padding: 24px 28px;
+  box-shadow: 0 14px 35px rgba(39, 87, 199, 0.08);
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 2vw, 2.2rem);
+  color: #14213d;
+}
+
+.page-header p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.content-card {
+  background: #ffffff;
+  border: 1px solid #edf2ff;
+  border-radius: 24px;
+  padding: 24px;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+}
+
+.card-header {
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  margin: 0 0 6px;
+  color: #14213d;
+  font-size: 1.2rem;
+}
+
+.card-header p {
+  margin: 0;
+  color: #64748b;
+}
+
+.teacher-form {
+  display: grid;
+  gap: 18px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.field span {
+  font-size: 0.95rem;
+}
+
+.field input {
+  width: 100%;
+  border: 1px solid #dfe7ff;
+  border-radius: 12px;
+  padding: 14px 2px;
+  font-size: 0.95rem;
+  color: #14213d;
+  background: #fcfdff;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.field input:focus {
+  border-color: #2757c7;
+  box-shadow: 0 0 0 3px rgba(39, 87, 199, 0.12);
+}
+
+.validation-box {
+  display: grid;
+  gap: 6px;
+  background: #fff7f7;
+  border: 1px solid #f9d3d3;
+  color: #b42318;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.82rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.btn {
+  border: none;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.btn-primary {
+  background: linear-gradient(90deg, #2757c7, #1f3f8a);
+  color: #ffffff;
+  box-shadow: 0 12px 24px rgba(39, 87, 199, 0.2);
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    padding: 18px;
+  }
+
+  .field-row {
+    grid-template-columns: 1fr;
+  }
+
+  .content-card,
+  .page-header {
+    padding: 18px;
+  }
+}

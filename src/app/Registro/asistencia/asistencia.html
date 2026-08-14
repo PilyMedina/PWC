@@ -1,0 +1,117 @@
+<div class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1>Asistencia</h1>
+      <p>Controla la asistencia por periodo, oferta académica y sección.</p>
+    </div>
+  </header>
+
+  <section class="filters-card">
+    <div class="card-header">
+      <div>
+        <h2>Filtros</h2>
+        <p>Selecciona la información académica para ver el grupo.</p>
+      </div>
+    </div>
+
+    <div class="filters-grid">
+      <label class="field">
+        <span>Periodo académico</span>
+        <select [(ngModel)]="periodoSeleccionado" name="periodo" (change)="cambiarPeriodo()">
+          <option value="">Seleccione un periodo</option>
+          <option *ngFor="let periodo of periodosAcademicos" [value]="periodo.id">
+            {{ periodo.nombre }}
+          </option>
+        </select>
+      </label>
+
+      <div class="field info-field">
+        <span>Oferta académica</span>
+        <div class="info-box" [class.empty]="!ofertaSeleccionada">
+          {{ ofertaActual }}
+        </div>
+      </div>
+
+      <label class="field">
+        <span>Sección</span>
+        <select [(ngModel)]="seccionSeleccionada" name="seccion" (change)="cambiarSeccion()" [disabled]="!ofertaSeleccionada">
+          <option value="">Seleccione una sección</option>
+          <option *ngFor="let seccion of seccionesAcademicas" [value]="seccion.id">
+            {{ seccion.nombre }}
+          </option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="card-header">
+      <div>
+        <h2>Registro de asistencia</h2>
+        <p>{{ seccionActual }} · {{ materiaActual }} · {{ maestroActual }}</p>
+      </div>
+    </div>
+
+    <div class="day-controls" *ngIf="estudiantes.length">
+      <label class="field">
+        <span>Nuevo día</span>
+        <input type="date" [(ngModel)]="nuevoDia" name="nuevoDia" />
+      </label>
+
+      <button type="button" class="btn btn-secondary" (click)="agregarDiaAsistencia()">
+        Agregar día
+      </button>
+    </div>
+
+    <div class="table-wrap" *ngIf="estudiantes.length; else emptyState">
+      <table class="attendance-table">
+        <thead>
+          <tr>
+            <th>Sección</th>
+            <th>Materia impartida</th>
+            <th>Maestro</th>
+            <th>Estudiante</th>
+            <th *ngFor="let dia of diasAsistencia">{{ dia.fecha | date: 'dd/MM/yyyy' }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let estudiante of estudiantes">
+            <td>{{ seccionActual }}</td>
+            <td>{{ materiaActual }}</td>
+            <td>{{ maestroActual }}</td>
+            <td>{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+            <td *ngFor="let dia of diasAsistencia">
+              <select [(ngModel)]="estudiante.asistencias[dia.fecha]" [name]="'status-' + estudiante.id + '-' + dia.id">
+                <option value="Presente">Presente</option>
+                <option value="Ausente">Ausente</option>
+                <option value="Tarde">Tarde</option>
+              </select>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <ng-template #emptyState>
+      <div class="empty-state">
+        <p>Selecciona un periodo, una oferta académica y una sección para registrar la asistencia.</p>
+      </div>
+    </ng-template>
+
+    <div class="actions" *ngIf="estudiantes.length">
+      <button type="button" class="btn btn-primary" (click)="actualizarAsistencia()">
+        Actualizar
+      </button>
+    </div>
+  </section>
+
+  <div class="modal-backdrop" *ngIf="confirmacionVisible && estudiantePendiente">
+    <div class="confirm-modal">
+      <p>¿Está seguro que desea cambiar la asistencia del estudiante {{ estudiantePendiente.nombre }} {{ estudiantePendiente.apellido }}?</p>
+      <div class="confirm-actions">
+        <button type="button" class="btn btn-secondary" (click)="confirmarCambio(false)">No</button>
+        <button type="button" class="btn btn-primary" (click)="confirmarCambio(true)">Sí</button>
+      </div>
+    </div>
+  </div>
+</div>
