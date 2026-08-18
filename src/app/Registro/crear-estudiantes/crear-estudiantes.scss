@@ -31,6 +31,7 @@
   color: #64748b;
 }
 
+
 .header-pill {
   background: #eef4ff;
   color: #2757c7;
@@ -154,6 +155,123 @@
   box-shadow: 0 10px 24px rgba(39, 87, 199, 0.18);
 }
 
+.error-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.62);
+  animation: error-overlay-in 0.2s ease-out;
+}
+
+.error-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(100%, 430px);
+  padding: 36px 32px 30px;
+  border: 1px solid #f8d1d1;
+  border-radius: 20px;
+  background: #ffffff;
+  color: #14213d;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+  text-align: center;
+  animation: error-modal-in 0.25s ease-out;
+}
+
+.error-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #64748b;
+  cursor: pointer;
+  font-size: 1.15rem;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.error-modal-close:hover,
+.error-modal-close:focus-visible {
+  background: #fff1f1;
+  color: #b42318;
+  outline: none;
+}
+
+.error-icon {
+  display: grid;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 18px;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff1f1;
+  color: #b42318;
+  font-size: 2rem;
+}
+
+.error-modal h2 {
+  margin: 0;
+  color: #14213d;
+  font-size: 1.35rem;
+}
+
+.error-modal p {
+  margin: 12px 0 24px;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.error-modal-action {
+  min-width: 120px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 22px;
+  background: #b42318;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.error-modal-action:hover,
+.error-modal-action:focus-visible {
+  background: #8f1c14;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+@keyframes error-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes error-modal-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}
+
 @media (max-width: 768px) {
   .student-page {
     padding: 18px;
@@ -166,5 +284,9 @@
 
   .field-row {
     grid-template-columns: 1fr;
+  }
+
+  .error-modal {
+    padding: 34px 22px 26px;
   }
 }

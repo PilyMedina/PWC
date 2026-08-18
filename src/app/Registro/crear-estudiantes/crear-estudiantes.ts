@@ -1,6 +1,10 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { Departamento} from '../../Services/Generales/departamento';
+import { CrearEstudianteService } from '../../Services/Estudiantes/crear-estudiante-service';
+import { EstudianteForm } from '../../../Models/Estudiantes/estudiante-form';
+import{DepartamentoItem} from '../../../Models/Generales/departamento-item';
 
 @Component({
   selector: 'app-crear-estudiantes',
@@ -10,36 +14,58 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './crear-estudiantes.scss',
 })
 export class CrearEstudiantes {
-  estudiante = {
+
+  private estudianteService = inject(CrearEstudianteService);
+  private departamentoService = inject(Departamento);
+
+
+  errorVisible = false;
+  mensajeError = '';
+
+  estudiante: EstudianteForm = {
     matricula: '',
     nombre: '',
     apellido: '',
     sexo: '',
+    fechaNacimiento: '',
+    correo: '',
     telefono: '',
     direccion: '',
     cedula: '',
-    id_departamento: '',
-    fecha_naci: '',
-    estudios_anteriores: '',
-    lugar_estudios_anteriores: '',
-    nombre_padre: '',
-    nombre_madre: '',
-    correo: '',
+    idDepartamento: 0,
     password: '',
+    estudiosAnteriores: '',
+    lugarEstudiosAnteriores: '',
+    nombrePadre: '',
+    nombreMadre: ''
   };
 
-  departamentos = [
-    { value: '1', label: 'Santiago' },
-    { value: '2', label: 'Duarte' },
-    { value: '3', label: 'Samaná' },
-    { value: '4', label: 'Puerto Plata' },
-    { value: '5', label: 'La Vega' },
-    { value: '6', label: 'San Cristóbal' },
-  ];
+  // Se llenará posteriormente consumiendo el endpoint
+  // de departamentos.
+  departamentos: DepartamentoItem[] = [];
+
+  ngOnInit():void{
+    this.cargarDepartamentos();
+  }
+
+  cargarDepartamentos(): void {
+    this.departamentoService.ObtenerDepartamentos().subscribe({
+      next: (data: DepartamentoItem[]) => {
+        this.departamentos = data;
+        console.log('Departamentos:' , data);
+      },
+      error: (error) =>{
+        console.error('Error al cargar departamentos:', error);
+      }
+    })
+  }
 
   get formValido(): boolean {
     const campos = Object.values(this.estudiante);
-    return campos.every((valor) => String(valor).trim() !== '');
+
+    return campos.every(
+      valor => String(valor).trim() !== '' && valor !== 0
+    );
   }
 
   get telefonoValido(): boolean {
@@ -52,15 +78,18 @@ export class CrearEstudiantes {
 
   get sexoValido(): boolean {
     const valor = this.estudiante.sexo.trim().toUpperCase();
+
     return valor === 'F' || valor === 'M';
   }
 
   get correoValido(): boolean {
-    return /^[\w.+-]+@gmail\.com$/i.test(this.estudiante.correo.trim());
+    return /^[\w.+-]+@gmail\.com$/i.test(
+      this.estudiante.correo.trim()
+    );
   }
 
   get passwordValida(): boolean {
-    return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{+9}$/.test(
+    return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$/.test(
       this.estudiante.password
     );
   }
@@ -76,11 +105,57 @@ export class CrearEstudiantes {
     );
   }
 
-  inscribir(): void {
-    if (!this.formularioListo) {
-      return;
-    }
 
-    console.log('Estudiante inscrito:', this.estudiante);
+  inscribir(): void {
+
+  if (!this.formularioListo) {
+    return;
+  }
+
+  this.errorVisible = false;
+  this.mensajeError = '';
+
+  this.estudianteService.crearEstudiante(this.estudiante)
+    .subscribe({
+      next: (respuesta) => {
+
+        console.log('Respuesta de la API:', respuesta);
+
+        this.limpiarFormulario();
+      },
+
+      error: (error) => {
+
+        console.error('Error al crear estudiante:', error);
+
+        this.errorVisible = true;
+
+        this.mensajeError =
+          error.error?.message ||
+          error.error ||
+          'No se pudo crear el estudiante.';
+      }
+    });
+}
+
+  limpiarFormulario(): void {
+
+    this.estudiante = {
+      matricula: '',
+      nombre: '',
+      apellido: '',
+      sexo: '',
+      fechaNacimiento: '',
+      correo: '',
+      telefono: '',
+      direccion: '',
+      cedula: '',
+      idDepartamento: 0,
+      password: '',
+      estudiosAnteriores: '',
+      lugarEstudiosAnteriores: '',
+      nombrePadre: '',
+      nombreMadre: ''
+    };
   }
 }

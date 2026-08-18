@@ -5,46 +5,78 @@
       <p>Completa la información del estudiante para registrar su ingreso.</p>
     </div>
   </header>
+  
 
   <section class="content-grid">
     <div class="card form-card">
+
       <div class="card-header">
         <div>
           <h2>Datos personales</h2>
-          <p>Todos los campos son obligatorios para continuar con la inscripción.</p>
+          <p>
+            Todos los campos son obligatorios para continuar con la inscripción.
+          </p>
         </div>
       </div>
 
       <form class="student-form" #studentForm="ngForm">
+
         <div class="field-row">
+
           <label class="field">
             <span>Matrícula</span>
-            <input type="text" [(ngModel)]="estudiante.matricula" name="matricula" placeholder="Ej. 20241001" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.matricula"
+              name="matricula"
+              placeholder="Ej. 20241001"
+              required
+            />
           </label>
 
           <label class="field">
             <span>Nombre</span>
-            <input type="text" [(ngModel)]="estudiante.nombre" name="nombre" placeholder="Ej. María" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.nombre"
+              name="nombre"
+              placeholder="Ej. María"
+              required
+            />
           </label>
+
         </div>
 
         <div class="field-row">
+
           <label class="field">
             <span>Apellido</span>
-            <input type="text" [(ngModel)]="estudiante.apellido" name="apellido" placeholder="Ej. Pérez" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.apellido"
+              name="apellido"
+              placeholder="Ej. Pérez"
+              required
+            />
           </label>
 
           <label class="field">
             <span>Sexo</span>
-            <select [(ngModel)]="estudiante.sexo" name="sexo" required>
+            <select
+              [(ngModel)]="estudiante.sexo"
+              name="sexo"
+              required
+            >
               <option value="">Seleccione</option>
               <option value="F">F</option>
               <option value="M">M</option>
             </select>
           </label>
+
         </div>
 
         <div class="field-row">
+
           <label class="field">
             <span>Teléfono</span>
             <input
@@ -60,11 +92,19 @@
 
           <label class="field">
             <span>Dirección</span>
-            <input type="text" [(ngModel)]="estudiante.direccion" name="direccion" placeholder="Ej. Calle 1, Santo Domingo" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.direccion"
+              name="direccion"
+              placeholder="Ej. Calle 1, Santo Domingo"
+              required
+            />
           </label>
+
         </div>
 
         <div class="field-row">
+
           <label class="field">
             <span>Cédula</span>
             <input
@@ -80,79 +120,213 @@
 
           <label class="field">
             <span>Departamento</span>
-            <select [(ngModel)]="estudiante.id_departamento" name="id_departamento" required>
-              <option value="">Seleccione un departamento</option>
-              <option *ngFor="let departamento of departamentos" [value]="departamento.value">
-                {{ departamento.label }}
+
+            <select
+              [(ngModel)]="estudiante.idDepartamento"
+              name="idDepartamento"
+              required
+            >
+              <option [ngValue]="0">
+                Seleccione un departamento
               </option>
+
+              @for (departamento of departamentos; track departamento.id) {
+                <option [ngValue]="departamento.id">
+                  {{ departamento.nombre }}
+                </option>
+              }
             </select>
+
           </label>
+
         </div>
 
         <div class="field-row">
+
           <label class="field">
             <span>Fecha de nacimiento</span>
-            <input type="date" [(ngModel)]="estudiante.fecha_naci" name="fecha_naci" required />
+            <input
+              type="date"
+              [(ngModel)]="estudiante.fechaNacimiento"
+              name="fechaNacimiento"
+              required
+            />
           </label>
 
-           <label class="field">
+          <label class="field">
             <span>Correo</span>
-            <input type="email" [(ngModel)]="estudiante.correo" name="correo" placeholder="ejemplo@gmail.com" required />
+            <input
+              type="email"
+              [(ngModel)]="estudiante.correo"
+              name="correo"
+              placeholder="ejemplo@gmail.com"
+              required
+            />
           </label>
+
         </div>
 
-           <div class="field-row">
+        <div class="field-row">
+
           <label class="field">
             <span>Lugar de estudios anteriores</span>
-            <input type="text" [(ngModel)]="estudiante.lugar_estudios_anteriores" name="lugar_estudios_anteriores" placeholder="Ej. Colegio San José" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.lugarEstudiosAnteriores"
+              name="lugarEstudiosAnteriores"
+              placeholder="Ej. Colegio San José"
+              required
+            />
           </label>
 
           <label class="field">
             <span>Estudios anteriores</span>
-            <input type="text" [(ngModel)]="estudiante.estudios_anteriores" name="estudios_anteriores" placeholder="Ej. Secundaria" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.estudiosAnteriores"
+              name="estudiosAnteriores"
+              placeholder="Ej. Secundaria"
+              required
+            />
           </label>
+
         </div>
 
-          <div class="field-row">
+        <div class="field-row">
+
           <label class="field">
             <span>Nombre de la madre</span>
-            <input type="text" [(ngModel)]="estudiante.nombre_madre" name="nombre_madre" placeholder="Ej. Ana Gómez" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.nombreMadre"
+              name="nombreMadre"
+              placeholder="Ej. Ana Gómez"
+              required
+            />
           </label>
-
-         
-        
 
           <label class="field">
             <span>Nombre del padre</span>
-            <input type="text" [(ngModel)]="estudiante.nombre_padre" name="nombre_padre" placeholder="Ej. Juan Pérez" required />
+            <input
+              type="text"
+              [(ngModel)]="estudiante.nombrePadre"
+              name="nombrePadre"
+              placeholder="Ej. Juan Pérez"
+              required
+            />
           </label>
-        </div>
 
-      
+        </div>
 
         <div class="field-row single-column">
+
           <label class="field">
             <span>Contraseña</span>
-            <input type="password" [(ngModel)]="estudiante.password" name="password" placeholder="Mínimo 9 caracteres" required />
+            <input
+              type="password"
+              [(ngModel)]="estudiante.password"
+              name="password"
+              placeholder="Mínimo 9 caracteres"
+              required
+            />
           </label>
+
         </div>
 
-        <div class="validation-box" *ngIf="studentForm.submitted || studentForm.dirty">
-          <small *ngIf="!formValido">Debe completar todos los campos.</small>
-          <small *ngIf="estudiante.sexo && !sexoValido">El sexo solo puede ser F o M.</small>
-          <small *ngIf="estudiante.telefono && !telefonoValido">El teléfono debe tener exactamente 10 dígitos.</small>
-          <small *ngIf="estudiante.cedula && !cedulaValida">La cédula debe tener exactamente 11 dígitos.</small>
-          <small *ngIf="estudiante.correo && !correoValido">El correo debe terminar en @gmail.com.</small>
-          <small *ngIf="estudiante.password && !passwordValida">La contraseña debe tener mas de 9 caracteres, mayúscula, minúscula, número y carácter especial.</small>
-        </div>
+        @if (studentForm.submitted || studentForm.dirty) {
+
+          <div class="validation-box">
+
+            @if (!formValido) {
+              <small>
+                Debe completar todos los campos.
+              </small>
+            }
+
+            @if (estudiante.sexo && !sexoValido) {
+              <small>
+                El sexo solo puede ser F o M.
+              </small>
+            }
+
+            @if (estudiante.telefono && !telefonoValido) {
+              <small>
+                El teléfono debe tener exactamente 10 dígitos.
+              </small>
+            }
+
+            @if (estudiante.cedula && !cedulaValida) {
+              <small>
+                La cédula debe tener exactamente 11 dígitos.
+              </small>
+            }
+
+            @if (estudiante.correo && !correoValido) {
+              <small>
+                El correo debe terminar en @gmail.com.
+              </small>
+            }
+
+            @if (estudiante.password && !passwordValida) {
+              <small>
+                La contraseña debe tener al menos 9 caracteres,
+                mayúscula, minúscula, número y carácter especial.
+              </small>
+            }
+
+          </div>
+
+        }
 
         <div class="actions">
-          <button type="button" class="btn btn-primary" [disabled]="!formValido || !formularioListo" (click)="inscribir()">
+
+          <button
+            type="button"
+            class="btn btn-primary"
+            [disabled]="!formularioListo"
+            (click)="inscribir()"
+          >
             Inscribir estudiante
           </button>
+
         </div>
+
       </form>
+
     </div>
   </section>
 </div>
 
+@if (errorVisible && mensajeError) {
+  <div class="error-overlay" role="presentation">
+    <section
+      class="error-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="error-title"
+      aria-describedby="error-message"
+    >
+      <button
+        type="button"
+        class="error-modal-close"
+        aria-label="Cerrar mensaje de error"
+        (click)="errorVisible = false; mensajeError = ''"
+      >
+        <span aria-hidden="true">&#10005;</span>
+      </button>
+
+      <div class="error-icon" aria-hidden="true">&#9888;</div>
+
+      <h2 id="error-title">Ha ocurrido un error</h2>
+      <p id="error-message">{{ mensajeError }}</p>
+
+      <button
+        type="button"
+        class="error-modal-action"
+        (click)="errorVisible = false; mensajeError = ''"
+      >
+        Cerrar
+      </button>
+    </section>
+  </div>
+}
