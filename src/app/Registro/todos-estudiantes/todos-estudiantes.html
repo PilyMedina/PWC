@@ -1,0 +1,102 @@
+<section class="student-section">
+
+
+	<div class="search-panel">
+		<div class="search-tools">
+			<label class="search-field" for="buscar-todos-estudiantes">
+				<span class="material-icons">search</span>
+				<input
+					id="buscar-todos-estudiantes"
+					type="text"
+					[(ngModel)]="filtro"
+					name="filtro"
+					placeholder="Buscar por matrícula, nombre, apellido o cédula"
+					(keyup.enter)="buscar()"
+				/>
+			</label>
+
+			<div class="toolbar-actions">
+				<button class="action-button button-search" type="button" (click)="buscar()">
+					<span class="material-icons">search</span>
+					Buscar
+				</button>
+				<button class="action-button button-select" type="button" (click)="seleccionarTodos()">
+					<span class="material-icons">done_all</span>
+					{{ todosSeleccionados ? 'Quitar selección' : 'Seleccionar todos' }}
+				</button>
+				<button class="action-button button-excel" type="button" (click)="exportarExcel()">
+					<span class="material-icons">table_view</span>
+					Exportar Excel
+				</button>
+				<button class="action-button button-pdf" type="button" (click)="exportarEstudiantes('pdf')">
+					<span class="material-icons">picture_as_pdf</span>
+					PDF
+				</button>
+				<button class="action-button button-word" type="button" (click)="exportarEstudiantes('word')">
+					<span class="material-icons">description</span>
+					Word
+				</button>
+			</div>
+		</div>
+
+		<div class="results-card">
+			<div class="results-header">
+				<div>
+					<h3>Resultados</h3>
+					<p>{{ seleccionados.size }} seleccionados</p>
+				</div>
+				<span>{{ estudiantes.length }} registros</span>
+			</div>
+
+			<div *ngIf="estudiantes.length; else emptyState" class="results-grid">
+				<article
+					*ngFor="let estudiante of estudiantes"
+					class="student-card"
+					[class.selected]="estaSeleccionado(estudiante)"
+				>
+					<button
+						class="select-check"
+						type="button"
+						[attr.aria-label]="estaSeleccionado(estudiante) ? 'Quitar selección' : 'Seleccionar estudiante'"
+						[attr.aria-pressed]="estaSeleccionado(estudiante)"
+						(click)="alternarSeleccion(estudiante)"
+					>
+						<span class="material-icons">{{ estaSeleccionado(estudiante) ? 'check' : 'radio_button_unchecked' }}</span>
+					</button>
+
+					<div class="student-summary">
+						<div class="avatar"><span class="material-icons">person</span></div>
+						<h4>{{ estudiante.nombre }} {{ estudiante.apellido }}</h4>
+					</div>
+
+					<div class="student-info">
+						<p><strong>Matrícula:</strong> {{ estudiante.matricula }}</p>
+						<p><strong>Cédula:</strong> {{ estudiante.cedula }}</p>
+						<p><strong>Correo:</strong> {{ estudiante.correo }}</p>
+						<p><strong>Teléfono:</strong> {{ estudiante.telefono }}</p>
+					</div>
+
+					<div class="card-actions">
+						<button class="file-button details-button" type="button">
+							<span class="material-icons">visibility</span>
+							Ver todo
+						</button>
+					</div>
+                    <div class="card-actions">
+						<button class="file-button details-button" type="button" [routerLink]="['../editar-estudiantes']">
+							<span class="material-icons">edit</span>
+							Editar Estudiante
+					</button>
+					</div>
+				</article>
+			</div>
+
+			<ng-template #emptyState>
+				<div class="empty-state">
+					<span class="material-icons">info</span>
+					<p>No se encontraron estudiantes con ese criterio de búsqueda.</p>
+				</div>
+			</ng-template>
+		</div>
+	</div>
+</section>

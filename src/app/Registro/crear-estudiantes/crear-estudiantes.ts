@@ -2,10 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Departamento} from '../../Services/Generales/departamento';
-import { CrearEstudianteService } from '../../Services/Estudiantes/crear-estudiante-service';
-import { EstudianteForm } from '../../../Models/Estudiantes/estudiante-form';
+import { CrearEstudianteService } from '../../Services/Registro/Estudiante/crear-estudiante-service';
+import { EstudianteForm } from '../../../Models/Registro/Estudiante/estudiante-form';
 import{DepartamentoItem} from '../../../Models/Generales/departamento-item';
-
+import { ChangeDetectorRef } from '@angular/core';
 @Component({
   selector: 'app-crear-estudiantes',
   standalone: true,
@@ -17,10 +17,12 @@ export class CrearEstudiantes {
 
   private estudianteService = inject(CrearEstudianteService);
   private departamentoService = inject(Departamento);
-
+  private cdr = inject(ChangeDetectorRef);
 
   errorVisible = false;
   mensajeError = '';
+  exitoVisible = false;
+  mensajeExito = '';
 
   estudiante: EstudianteForm = {
     matricula: '',
@@ -114,28 +116,40 @@ export class CrearEstudiantes {
 
   this.errorVisible = false;
   this.mensajeError = '';
+  this.exitoVisible = false;
+  this.mensajeExito = '';
 
-  this.estudianteService.crearEstudiante(this.estudiante)
-    .subscribe({
-      next: (respuesta) => {
+this.estudianteService.crearEstudiante(this.estudiante)
+  .subscribe({
+    next: (respuesta) => {
 
-        console.log('Respuesta de la API:', respuesta);
+      console.log('Respuesta de la API:', respuesta);
 
-        this.limpiarFormulario();
-      },
+      this.mensajeExito =
+        'El estudiante y su usuario fueron creados correctamente.';
+      this.exitoVisible = true;
 
-      error: (error) => {
+      this.limpiarFormulario();
+      this.cdr.detectChanges();
+    },
 
-        console.error('Error al crear estudiante:', error);
+  
+    error: (error) => {
 
-        this.errorVisible = true;
+  console.log('ERROR API:', error);
 
-        this.mensajeError =
-          error.error?.message ||
-          error.error ||
-          'No se pudo crear el estudiante.';
-      }
-    });
+  this.mensajeError =
+    error?.error?.message ||
+    'No se pudo crear el estudiante.';
+
+  this.errorVisible = true;
+
+  this.cdr.detectChanges();
+
+  console.log('VISIBLE:', this.errorVisible);
+  console.log('MENSAJE:', this.mensajeError);
+}
+  });
 }
 
   limpiarFormulario(): void {

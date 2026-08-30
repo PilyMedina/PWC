@@ -2,6 +2,8 @@
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  margin-top: -24px;
+  padding-top: 0;
   font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
   background: linear-gradient(135deg, #f5f8ff 0%, #ffffff 100%);
   color: #14213d;
@@ -9,6 +11,7 @@
 }
 
 .page-header {
+  position: sticky;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -18,7 +21,10 @@
   border-radius: 20px;
   box-shadow: 0 15px 40px rgba(39, 87, 199, 0.08);
   border: 1px solid #edf2ff;
+  margin-top: -20px;
+  
 }
+
 
 .page-header h1 {
   margin: 0;
@@ -274,7 +280,13 @@
 
 @media (max-width: 768px) {
   .student-page {
+    margin-top: -18px;
     padding: 18px;
+    padding-top: 0;
+  }
+
+  .page-header {
+    top: 308px;
   }
 
   .page-header {

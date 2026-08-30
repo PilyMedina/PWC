@@ -1,1 +1,11 @@
 /* You can add global styles to this file, and also import other style files */
+
+/* Compactar los campos únicamente dentro del dashboard de estudiantes. */
+.student-content label,
+.student-content .field span {
+	font-size: 0.8rem;
+}
+
+.student-content .field {
+	gap: 6px;
+}

@@ -1,0 +1,69 @@
+
+<section class="student-dashboard">
+
+  <div
+    class="student-subnav"
+    role="tablist"
+    aria-label="Secciones de estudiantes">
+
+    <!-- Buscar -->
+    <button
+      type="button"
+      class="subnav-tab"
+      [routerLink]="['/registro/casa/buscar-estudiante']"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      role="tab">
+
+      <span class="material-icons">search</span>
+      <span>Buscar estudiante</span>
+
+    </button>
+
+    <!-- Agregar -->
+    <button
+      type="button"
+      class="subnav-tab"
+      [routerLink]="['/registro/casa/crear-estudiantes']"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      role="tab">
+
+      <span class="material-icons">person_add</span>
+      <span>Agregar estudiante</span>
+
+    </button>
+
+    <!-- Todos -->
+    <button
+      type="button"
+      class="subnav-tab"
+      [routerLink]="['/registro/casa/todos-estudiantes']"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+      role="tab">
+
+      <span class="material-icons">list</span>
+      <span>Todos los estudiantes</span>
+
+    </button>
+
+    <!-- Editar -->
+    <button
+      type="button"
+      class="subnav-tab"
+      [routerLink]="['/registro/casa/editar-estudiantes']"
+      routerLinkActive="active"
+      role="tab">
+      
+      <span class="material-icons">edit</span>
+      <span>Editar estudiante</span>
+
+    </button>
+
+  </div>
+
+
+
+</section>
+

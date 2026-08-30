@@ -1,0 +1,55 @@
+<section class="student-section">
+ 
+
+  <div class="search-panel">
+    <div class="search-tools">
+      <label class="search-field" for="buscar-estudiante">
+        <span class="material-icons">search</span>
+        <input
+          id="buscar-estudiante"
+          type="text"
+          [(ngModel)]="filtro"
+          name="filtro"
+          placeholder="Buscar por matrícula, nombre, apellido o cédula"
+          (keyup.enter)="buscar()"
+        />
+      </label>
+    </div>
+    <button
+  type="button"
+  (click)="buscar()"
+>
+  <span class="material-icons">search</span>
+  Buscar
+</button>
+    <div class="results-card">
+      <div class="results-header">
+        <h3>Resultados</h3>
+        <span>{{ estudiantes.length }} registros</span>
+      </div>
+
+      <div *ngIf="estudiantes.length; else emptyState" class="results-grid">
+        <article *ngFor="let estudiante of estudiantes" class="student-card">
+          <div class="avatar">
+            <span class="material-icons">person</span>
+          </div>
+
+          <div class="student-info">
+            <h4>{{ estudiante.nombre }} {{ estudiante.apellido }}</h4>
+            <p><strong>Matrícula:</strong> {{ estudiante.matricula }}</p>
+            <p><strong>Cédula:</strong> {{ estudiante.cedula }}</p>
+            <p><strong>Correo:</strong> {{ estudiante.correo }}</p>
+            <p><strong>Teléfono:</strong> {{ estudiante.telefono }}</p>
+          </div>
+        </article>
+      </div>
+
+      <ng-template #emptyState>
+        <div class="empty-state">
+          <span class="material-icons">info</span>
+          <p>No se encontraron estudiantes con ese criterio de búsqueda.</p>
+        </div>
+      </ng-template>
+    </div>
+  </div>
+</section>

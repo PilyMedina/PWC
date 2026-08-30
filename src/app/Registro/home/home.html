@@ -31,12 +31,27 @@
         </div>
       </div>
 
-      <ul class="menu-list" (click)="closeMenu()">
-        <li>
-          <a routerLink="crear-estudiantes" class="menu-item" routerLinkActive="active">
-            <span class="material-icons">person_add</span>
-            <span>Agregar Estudiante</span>
-          </a>
+      <ul class="menu-list">
+        <li class="menu-estudiantes-item">
+          <button
+            type="button"
+            class="menu-item estudiantes-toggle"
+            [class.active]="estudiantesAbierto"
+            (click)="toggleEstudiantes()"
+            aria-expanded="{{ estudiantesAbierto }}"
+          >
+            <span class="material-icons">school</span>
+            <span>Estudiantes</span>
+            <span class="material-icons estudiantes-arrow">
+              {{ estudiantesAbierto ? 'expand_less' : 'expand_more' }}
+            </span>
+          </button>
+
+          @if (estudiantesAbierto) {
+            <div class="estudiantes-submenu">
+              <app-dashbord-estudiantes></app-dashbord-estudiantes>
+            </div>
+          }
         </li>
          <li>
           <a routerLink="crear-maestros" class="menu-item" routerLinkActive="active">

@@ -57,19 +57,35 @@
             type="password"
             [(ngModel)]="maestro.password"
             name="password"
-            placeholder="Mínimo 10 caracteres"
+            placeholder="Mínimo 9 caracteres"
             required
           />
         </label>
       </div>
 
-      <div class="validation-box" *ngIf="maestroForm.submitted || maestroForm.dirty">
-        <small *ngIf="!camposCompletos">Todos los campos deben estar completos.</small>
-        <small *ngIf="maestro.correo && !correoValido">El correo debe terminar en @gmail.com.</small>
-        <small *ngIf="maestro.password && !passwordValida">
-          La contraseña debe tener más de 9 caracteres, incluir mayúsculas, minúsculas, número y carácter especial.
-        </small>
-      </div>
+        @if(maestroForm.submitted || maestroForm.dirty)
+        {
+          <div class="validation-box">
+            @if(!camposCompletos){
+              <small>
+                Debe completar todos los campos.
+              </small>
+            }
+            @if(maestro.correo && correoValido)
+            {
+              <small>
+                El correo debe terminar en @gmail.com o @hotmail.com.
+              </small>
+            }
+            @if(maestro.password && passwordValida)
+            {
+              La contraseña debe tener al menos 9 caracteres,
+              mayúscula, minúscula, número y carácter especial.
+             
+            }
+          </div>
+        }
+     
 
       <div class="actions">
         <button
@@ -84,3 +100,71 @@
     </form>
   </section>
 </div>
+
+@if (errorVisible && mensajeError) {
+  <div class="error-overlay" role="presentation">
+    <section
+      class="error-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="error-title"
+      aria-describedby="error-message"
+    >
+      <button
+        type="button"
+        class="error-modal-close"
+        aria-label="Cerrar mensaje de error"
+        (click)="errorVisible = false; mensajeError = ''"
+      >
+        <span aria-hidden="true">&#10005;</span>
+      </button>
+
+      <div class="error-icon" aria-hidden="true">&#9888;</div>
+
+      <h2 id="error-title">Ha ocurrido un error</h2>
+      <p id="error-message">{{ mensajeError }}</p>
+
+      <button
+        type="button"
+        class="error-modal-action"
+        (click)="errorVisible = false; mensajeError = ''"
+      >
+        Cerrar
+      </button>
+    </section>
+  </div>
+}
+@if(exitoVisible && mensajeExito)
+{
+  <div class="success-overlay" role="presentation">
+    <section
+      class="success-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="success-title"
+      aria-describedby="success-message"
+    >
+      <button
+        type="button"
+        class="success-modal-close"
+        aria-label="Cerrar mensaje de éxito"
+        (click)="exitoVisible = false; mensajeExito = ''"
+      >
+        <span aria-hidden="true">&#10005;</span>
+      </button>
+
+      <div class="success-icon" aria-hidden="true">&#10003;</div>
+
+      <h2 id="success-title">¡Maestro registrado!</h2>
+      <p id="success-message">{{ mensajeExito }}</p>
+
+      <button
+        type="button"
+        class="success-modal-action"
+        (click)="exitoVisible = false; mensajeExito = ''"
+      >
+        Cerrar
+      </button>
+    </section>
+  </div>
+}

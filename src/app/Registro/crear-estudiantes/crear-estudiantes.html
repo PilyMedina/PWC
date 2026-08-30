@@ -283,7 +283,7 @@
           <button
             type="button"
             class="btn btn-primary"
-            [disabled]="!formularioListo"
+           [disabled]="!formularioListo" 
             (click)="inscribir()"
           >
             Inscribir estudiante
@@ -324,6 +324,40 @@
         type="button"
         class="error-modal-action"
         (click)="errorVisible = false; mensajeError = ''"
+      >
+        Cerrar
+      </button>
+    </section>
+  </div>
+}
+
+@if (exitoVisible && mensajeExito) {
+  <div class="success-overlay" role="presentation">
+    <section
+      class="success-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="success-title"
+      aria-describedby="success-message"
+    >
+      <button
+        type="button"
+        class="success-modal-close"
+        aria-label="Cerrar mensaje de éxito"
+        (click)="exitoVisible = false; mensajeExito = ''"
+      >
+        <span aria-hidden="true">&#10005;</span>
+      </button>
+
+      <div class="success-icon" aria-hidden="true">&#10003;</div>
+
+      <h2 id="success-title">¡Estudiante registrado!</h2>
+      <p id="success-message">{{ mensajeExito }}</p>
+
+      <button
+        type="button"
+        class="success-modal-action"
+        (click)="exitoVisible = false; mensajeExito = ''"
       >
         Cerrar
       </button>

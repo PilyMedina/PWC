@@ -4,7 +4,11 @@ import {CrearEstudiantes} from './crear-estudiantes/crear-estudiantes'
 import {Asistencia} from './asistencia/asistencia'
 import {Calificaciones} from './calificaciones/calificaciones'
 import {CrearMaestros} from './crear-maestros/crear-maestros'
-
+import {DashbordEstudiantes} from './dashbord-estudiantes/dashbord-estudiantes'
+import {EditarEstudiantes} from './editar-estudiantes/editar-estudiantes'
+import {TodosEstudiantes} from './todos-estudiantes/todos-estudiantes'
+import {BuscarEstudiante} from './buscar-estudiante/buscar-estudiante'
+ import {Casa} from './casa/casa'
 export const REGISTRO_ROUTES: Routes = [
     {
         path: '',
@@ -12,13 +16,13 @@ export const REGISTRO_ROUTES: Routes = [
         children: [
              {
                 path: '',
-                redirectTo: 'crear-estudiantes',
+                redirectTo: 'casa',
                 pathMatch: 'full'
             },
-            {
-                path: 'crear-estudiantes',
-                component: CrearEstudiantes,
-            },
+            // {
+            //     path: 'dashbord-estudiantes',
+            //     component: DashbordEstudiantes,
+            // },
             {
                 path: 'asistencia',
                 component: Asistencia,
@@ -31,6 +35,32 @@ export const REGISTRO_ROUTES: Routes = [
                 path: 'crear-maestros',
                 component: CrearMaestros,
             },
+            {
+                path: 'casa',
+                component: Casa,
+                children : [
+
+                    {
+                        path: 'crear-estudiantes',
+                        component: CrearEstudiantes,
+                    },
+                    {
+                        path: 'editar-estudiantes',
+                        component: EditarEstudiantes,
+                    },
+                    {
+                        path: 'todos-estudiantes',
+                        component: TodosEstudiantes,
+                    },
+                    {
+                        path: 'buscar-estudiante',
+                        component: BuscarEstudiante,
+                    }
+
+                ]
+            },
+             
+           
          ]
      }
  ]           
