@@ -1,74 +1,115 @@
 import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-
-interface MateriaItem {
-  id: number;
-  nombre: string;
-  codigo: string;
-}
-
+import { MateriaService } from '../../Services/Admin/Materia/materia-service';
+import { inject } from '@angular/core';
+import { ChangeDetectorRef } from '@angular/core';
+import {MateriaForm} from '../../../Models/Admin/Materia/materia-form';
+import {MateriaItem} from '../../../Models/Admin/Materia/materia-item';
+import { Prerrequisito } from '../prerrequisito/prerrequisito';
 @Component({
   selector: 'app-materia',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, Prerrequisito],
   templateUrl: './materia.html',
   styleUrl: './materia.scss',
 })
 export class Materia {
-  materias: MateriaItem[] = [
-    { id: 1, nombre: 'Álgebra lineal', codigo: 'MAT101' },
-    { id: 2, nombre: 'Cálculo diferencial', codigo: 'MAT102' },
-    { id: 3, nombre: 'Fundamentos de programación', codigo: 'INF100' },
-    { id: 4, nombre: 'Física básica', codigo: 'FIS110' },
-    { id: 5, nombre: 'Química general', codigo: 'QUI101' },
-  ];
 
-  formMateria = {
-    nombre: '',
-    codigo: ''
+  private materiaService = inject(MateriaService);
+  private cdr = inject(ChangeDetectorRef);
+
+  errorVisible = false;
+  mensajeError = '';
+  exitoVisible = false;
+  mensajeExito= '';
+  materias: MateriaItem[] = [];
+
+  materia= {
+    nombre : '',
+    codigo : ''
   };
 
-  materiaSeleccionada: number | null = null;
-  prerequisitos: number[] = [];
+  get camposCompletos(): boolean{
+    return Object.values(this.materia).every((valor) => String(valor).trim() !== '');
+  }
 
-  agregarMateria(): void {
-    const nombre = this.formMateria.nombre.trim();
-    const codigo = this.formMateria.codigo.trim();
+  get nombreDuplicado(): boolean{
+    const nombre = this.materia.nombre.trim().toLowerCase();
 
-    if (!nombre || !codigo) {
-      return;
+    if(!nombre)
+    {
+      return false;
     }
 
-    const nuevoId = this.materias.length ? Math.max(...this.materias.map((item) => item.id)) + 1 : 1;
-    this.materias = [
-      ...this.materias,
-      { id: nuevoId, nombre, codigo }
-    ];
-
-    this.limpiarFormulario();
+    return this.materias.some(
+      (materia) => materia.nombre.trim().toLowerCase() === nombre,
+    );
   }
 
-  limpiarFormulario(): void {
-    this.formMateria = {
-      nombre: '',
-      codigo: ''
-    };
-  }
+  get codigoDuplicado(): boolean{
+    const codigo = this.materia.codigo.trim().toLowerCase();
 
-  togglePrerequisito(id: number): void {
-    this.prerequisitos = this.prerequisitos.includes(id)
-      ? this.prerequisitos.filter((item) => item !== id)
-      : [...this.prerequisitos, id];
-  }
-
-  guardarPrerequisitos(): void {
-    if (this.materiaSeleccionada === null) {
-      return;
+    if(!codigo)
+    {
+      return false;
     }
 
-    const materia = this.materias.find((item) => item.id === this.materiaSeleccionada);
-    console.log('Prerrequisitos guardados para', materia, this.prerequisitos);
+    return this.materias.some(
+      (materia) => materia.codigo.trim().toLowerCase() === codigo,
+    );
   }
+
+   get formularioListo(): boolean {
+    return this.camposCompletos && this.camposCompletos;
+  }
+
+  guardarMateria(): void{
+    if(!this.formularioListo)
+    {
+      return;
+    }
+    
+    this.errorVisible = false;
+    this.mensajeError = '';
+    this.exitoVisible = false;
+    this.mensajeExito = '';
+
+    this.materiaService.crearMateria(this.materia)
+    .subscribe({
+      next:(respuesta)=>{
+        console.log('Respuesta de la API', respuesta);
+
+        this.mensajeExito = 'La materia fue creadacorrectamente';
+        this.exitoVisible = true;
+        this.cdr.detectChanges();
+        this.limpiarFormulario();
+      },
+      error: (error) => {
+      console.log('ERROR API:' ,error);
+
+      this.mensajeError= 
+      error?.error?.message ||
+      'Ya existe esa materia';
+
+      this.errorVisible = true;
+
+      this.cdr.detectChanges();
+
+      console.log('VISIBLE:', this.errorVisible)
+      console.log('MENSAJE:', this.mensajeError)
+      }
+      
+
+    })
+  }
+     limpiarFormulario(): void {
+      this.materia = {
+        nombre: '',
+        codigo: ''
+      };
+        
+  }
+
 }
 

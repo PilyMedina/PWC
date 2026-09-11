@@ -19,10 +19,6 @@ export const REGISTRO_ROUTES: Routes = [
                 redirectTo: 'casa',
                 pathMatch: 'full'
             },
-            // {
-            //     path: 'dashbord-estudiantes',
-            //     component: DashbordEstudiantes,
-            // },
             {
                 path: 'asistencia',
                 component: Asistencia,

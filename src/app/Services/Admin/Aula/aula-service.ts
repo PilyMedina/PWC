@@ -2,34 +2,28 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
-import { AulaItem} from '../../../../Models/Admin/Aula/aula-item';
+import { AulaItem } from '../../../../Models/Admin/Aula/aula-item';
 import { AulaForm } from '../../../../Models/Admin/Aula/aula-form';
-
+import { AulaResponse } from '../../../../Models/Admin/Aula/aula-response';
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AulaService {
-
   private http = inject(HttpClient);
 
-  private apiUrl = 'https://localhost:7246/api/admin/aulas'; 
+  private apiUrl = 'https://localhost:7246/api/admin/aulas';
 
-  obtenerAulas(): Observable<AulaItem[]> {
-    return this.http.get<AulaItem[]>(this.apiUrl);
+  obtenerAulas(): Observable<AulaResponse> {
+    return this.http.get<AulaResponse>(this.apiUrl);
   }
-   obtenerAulaPorId(id: number): Observable<AulaItem> {
-  return this.http.get<AulaItem>(`${this.apiUrl}/${id}`);
-}
 
   crearAula(aula: AulaForm): Observable<AulaItem> {
     return this.http.post<AulaItem>(this.apiUrl, aula);
   }
 
-  actualizarAula(id: number, aula: AulaForm): Observable<AulaItem> {
-    return this.http.put<AulaItem>(`${this.apiUrl}/${id}`, aula);
-  }
-
-  eliminarAula(id: number): Observable<void> {
-    return this.http.delete<void>(`${this.apiUrl}/${id}`);
+  actualizarAula(aula: AulaItem): Observable<AulaItem> {
+    return this.http.put<AulaItem>(this.apiUrl, aula);
   }
 }
+
+ 

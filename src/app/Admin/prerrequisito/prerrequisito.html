@@ -1,1 +1,168 @@
-<p>prerrequisito works!</p>
+<div class="prerrequisito-page">
+
+  <header class="page-header">
+    <div>
+      <h1>Administración de prerrequisitos</h1>
+
+      <p>
+        Selecciona una materia y asigna las materias
+        que deben cursarse antes.
+      </p>
+    </div>
+  </header>
+
+
+  <section class="content-grid">
+
+    <div class="card prerequisito-card">
+
+      <div class="card-header">
+
+        <div>
+          <h2>Prerrequisitos</h2>
+
+          <p>
+            Selecciona una materia base y marca las
+            materias que serán sus prerrequisitos.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="prerequisito-layout">
+
+
+        <!-- MATERIA PRINCIPAL -->
+
+        <div class="prerequisito-column">
+
+          <div class="column-header">
+
+            <h3>Materia principal</h3>
+
+            <p>
+              Elige la materia a la que deseas
+              asignar prerrequisitos.
+            </p>
+
+          </div>
+
+
+          <div class="checklist">
+
+            @for (materia of materias; track materia.idMateria) {
+
+              <label class="checkbox-item">
+
+                <input
+                  type="radio"
+                  name="materiaSeleccionada"
+                  [value]="materia.idMateria"
+                  [(ngModel)]="materiaSeleccionada"
+                />
+
+                <div class="item-content">
+
+                  <span class="item-name">
+                    {{ materia.nombre }}
+                  </span>
+
+                  <small>
+                    {{ materia.codigo }}
+                  </small>
+
+                </div>
+
+              </label>
+
+            }
+
+          </div>
+
+        </div>
+
+
+
+        <!-- PRERREQUISITOS -->
+
+        <div class="prerequisito-column">
+
+          <div class="column-header">
+
+            <h3>Selecciona prerrequisitos</h3>
+
+            <p>
+              Marca las materias que deben cursarse
+              antes de esta materia.
+            </p>
+
+          </div>
+
+
+          <div class="checklist">
+
+            @for (materia of materias; track materia.idMateria) {
+
+              <label class="checkbox-item">
+
+                <input
+                  type="checkbox"
+                  [value]="materia.idMateria"
+                  [checked]="
+                    prerrequisitos.includes(materia.idMateria)
+                  "
+                  (change)="
+                    togglePrerrequisito(materia.idMateria)
+                  "
+                  [disabled]="
+                    materiaSeleccionada === materia.idMateria
+                  "
+                />
+
+                <div class="item-content">
+                  
+                  <span class="item-name">
+                    {{ materia.nombre }}
+                  </span>
+
+                  <small>
+                    {{ materia.codigo }}
+                  </small>
+
+                </div>
+
+              </label>
+
+            }
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- BOTÓN GUARDAR -->
+
+      <div class="actions save-section">
+
+        <button
+          type="button"
+          class="btn btn-primary"
+          (click)="guardarPrerrequisitos()"
+          [disabled]="
+            materiaSeleccionada === null ||
+            prerrequisitos.length === 0
+          "
+        >
+          Guardar prerrequisitos
+        </button>
+
+      </div>
+
+    </div>
+
+  </section>
+
+</div>

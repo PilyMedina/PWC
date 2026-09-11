@@ -6,7 +6,8 @@ import {CrearAdmin} from './crear-admin/crear-admin'
 import {Materia} from './materia/materia'
 import {PeriodoAcademico} from './periodo-academico/periodo-academico'
 import {Seccion} from './seccion/seccion'
-
+import {OfertaAcademica} from './oferta-academica/oferta-academica'
+import {Casa} from './casa/casa'
 export const ADMIN_ROUTES: Routes = [
     {
         path: '',
@@ -14,12 +15,8 @@ export const ADMIN_ROUTES: Routes = [
         children: [
              {
                 path: '',
-                redirectTo: 'home',
+                redirectTo: 'casa',
                 pathMatch: 'full'
-            },
-            {
-                path: '',
-                component: Home,
             },
              {
                 path: 'aula',
@@ -44,6 +41,10 @@ export const ADMIN_ROUTES: Routes = [
             {
                 path: 'seccion',
                 component: Seccion,
+            },
+             {
+                path: 'oferta-academica',
+                component: OfertaAcademica,
             },
         ]
     }

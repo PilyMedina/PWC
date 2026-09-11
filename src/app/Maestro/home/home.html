@@ -1,0 +1,62 @@
+<div class="home-layout">
+  <header class="hv-header">
+    <div class="header-left">
+      <img src="/img/conserva.png" alt="conserva" class="header-logo">
+      <span class="header-title">Campus Virtual</span>
+    </div>
+
+    <div class="header-right">
+      <button class="btn-menu" type="button" aria-label="Abrir menú" (click)="toggleMenu()">
+        <span class="material-icons">menu</span>
+      </button>
+      <span class="student-name">Nombre Administrador</span>
+      <span class="material-icons icon-user">person</span>
+      <button class="btn-exit" type="button">
+        <span class="material-icons">logout</span>
+        Salir
+      </button>
+    </div>
+  </header>
+
+@if (menuVisible) {
+  <div class="mobile-overlay" (click)="closeMenu()"></div>
+}
+  <div class="home-body">
+    <nav class="side-menu" [class.mobile-open]="menuVisible" aria-label="Menú lateral">
+      <div class="menu-brand">
+        <span class="material-icons">settings</span>
+        <div>
+          <strong>Bienvenido Maestro</strong>
+          <p>Panel principal</p>
+        </div>
+      </div>
+
+      <ul class="menu-list" (click)="closeMenu()">
+        <li>
+          <a routerLink="/maestro/asistencia" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">check_circle</span>
+            <span>Asistencia</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/maestro/secciones" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">groups</span>
+            <span>Secciones</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/maestro/calificaciones" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">grading</span>
+            <span>Calificaciones</span>
+          </a>
+        </li>
+       
+      </ul>
+    </nav>
+
+    <main class="main-content" role="main">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+</div>
+

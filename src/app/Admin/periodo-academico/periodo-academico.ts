@@ -1,79 +1,98 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import{OfertaAcademica } from '../oferta-academica/oferta-academica';
+import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { PeriodoAcademicoService } from '../../Services/Admin/PeriodoAcademico/periodo-academico-service';
+import { PeriodoForm } from '../../../Models/Admin/PeriodoAcademico/periodo-form';
 
 @Component({
   selector: 'app-periodo-academico',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, FormsModule, OfertaAcademica],
   templateUrl: './periodo-academico.html',
   styleUrl: './periodo-academico.scss',
 })
 export class PeriodoAcademico {
-  estados = ['Activo', 'Inactivo', 'Finalizado'];
+  private periodoAcademicoService = inject(PeriodoAcademicoService);
+  private cdRef = inject(ChangeDetectorRef);
 
-  periodosAcademicos = [
-    { id: 1, nombre: '2026-1', fechaInicio: '2026-02-01', fechaFin: '2026-06-30', estado: 'Activo' },
-    { id: 2, nombre: '2026-2', fechaInicio: '2026-08-05', fechaFin: '2026-12-21', estado: 'Inactivo' },
-  ];
+  estados = [
+  { idEstadoPeriodo: 1, nombre: 'Activo' },
+  { idEstadoPeriodo: 2, nombre: 'Inactivo' },
+  { idEstadoPeriodo: 3, nombre: 'Finalizado' }
+];
+  guardando = false;
+  modalVisible = false;
+  mensajeError = '';
+  mensajeExito = '';
 
-  formPeriodo = {
+  formPeriodo: PeriodoForm = {
     nombre: '',
-    fechaInicio: '',
-    fechaFin: '',
-    estado: 'Activo',
+    Fecha_inicio: '',
+    Fecha_fin: '',
+    IdEstadoPeriodo: 1,
   };
-
-  oferta = {
-    periodoId: null as number | null,
-    estado: 'Activo',
-  };
-
-  ultimoGuardadoOferta = '';
 
   guardarPeriodo(): void {
-    if (!this.formPeriodo.nombre.trim() || !this.formPeriodo.fechaInicio || !this.formPeriodo.fechaFin) {
+    this.mensajeError = '';
+    this.mensajeExito = '';
+
+    if (!this.formularioValido) {
+      this.mostrarError('Completa todos los campos del periodo academico.');
       return;
     }
 
-    const siguienteId = this.periodosAcademicos.length + 1;
-    this.periodosAcademicos = [
-      ...this.periodosAcademicos,
-      {
-        id: siguienteId,
-        nombre: this.formPeriodo.nombre.trim(),
-        fechaInicio: this.formPeriodo.fechaInicio,
-        fechaFin: this.formPeriodo.fechaFin,
-        estado: this.formPeriodo.estado,
-      },
-    ];
-
-    this.limpiarPeriodo();
-  }
-
-  limpiarPeriodo(): void {
-    this.formPeriodo = {
-      nombre: '',
-      fechaInicio: '',
-      fechaFin: '',
-      estado: 'Activo',
+    this.guardando = true;
+    const periodo: PeriodoForm = {
+      ...this.formPeriodo,
+      nombre: this.formPeriodo.nombre.trim(),
     };
+
+    this.periodoAcademicoService.crearPeriodo(periodo).subscribe({
+      next: () => {
+        this.mensajeExito = 'El periodo academico se guardo correctamente.';
+        this.mensajeError = '';
+        this.modalVisible = true;
+        this.formPeriodo = this.formularioInicial();
+        this.guardando = false;
+        this.cdRef.detectChanges();
+      },
+      error: (error) => {
+        const mensaje = error?.error?.message || error?.error?.mensaje || 'No se pudo guardar el periodo academico. Verifica que el nombre no este repetido.';
+        this.mostrarError(mensaje);
+        this.guardando = false;
+        this.cdRef.detectChanges();
+      },
+    });
   }
 
-  guardarOferta(): void {
-    const periodo = this.periodosAcademicos.find((p) => p.id === this.oferta.periodoId);
-    if (!periodo) {
-      return;
-    }
-
-    this.ultimoGuardadoOferta = `Oferta para ${periodo.nombre} definida como ${this.oferta.estado}.`;
-    this.limpiarOferta();
+  get formularioValido(): boolean {
+    return Boolean(
+      this.formPeriodo.nombre.trim() &&
+      this.formPeriodo.Fecha_inicio &&
+      this.formPeriodo.Fecha_fin &&
+      this.formPeriodo.IdEstadoPeriodo,
+    );
   }
 
-  limpiarOferta(): void {
-    this.oferta = {
-      periodoId: null,
-      estado: 'Activo',
+  cerrarModal(): void {
+    this.modalVisible = false;
+    this.mensajeError = '';
+    this.mensajeExito = '';
+  }
+
+  private mostrarError(mensaje: string): void {
+    this.mensajeError = mensaje;
+    this.mensajeExito = '';
+    this.modalVisible = true;
+  }
+
+  private formularioInicial(): PeriodoForm {
+    return {
+      nombre: '',
+      Fecha_inicio: '',
+      Fecha_fin: '',
+      IdEstadoPeriodo: 1,
     };
   }
 }

@@ -1,0 +1,40 @@
+.student-dashboard {
+  width: 100%;
+}
+
+.student-subnav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.subnav-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  border: none;
+  background: transparent;
+  color: #5b6b82;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.2s ease, transform 0.2s ease;
+  border-radius: 0;
+
+  .material-icons {
+    font-size: 1.1rem;
+  }
+
+  &:hover {
+    color: #1d4e89;
+  }
+
+  &.active {
+    color: #0d2d66;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+  }
+}

@@ -4,7 +4,6 @@
       <h1>Crear administrador</h1>
       <p>Gestiona los datos de usuarios con acceso administrativo.</p>
     </div>
- 
   </header>
 
   <section class="content-grid">
@@ -12,36 +11,79 @@
       <div class="card-header">
         <div>
           <h2>Información personal</h2>
-          <p>Completa los campos para crear y editar  administrador.</p>
+          <p>Completa los campos para crear un administrador.</p>
         </div>
       </div>
 
-      <form class="admin-form">
+      <form class="admin-form" #adminForm="ngForm">
         <label class="field">
           <span>Nombre</span>
-          <input type="text"  [(ngModel)]="admin.nombre" name="nombre" placeholder="Ej. Ana" />
+          <input type="text" [(ngModel)]="admin.nombre" name="nombre" placeholder="Ej. Ana" required />
         </label>
 
         <label class="field">
           <span>Apellido</span>
-          <input type="text"  [(ngModel)]="admin.apellido" name="apellido" placeholder="Ej. García" />
+          <input type="text" [(ngModel)]="admin.apellido" name="apellido" placeholder="Ej. García" required />
         </label>
 
         <label class="field">
           <span>Correo electrónico</span>
-          <input type="email"  [(ngModel)]="admin.correo" name="correo" placeholder="ejemplo@dominio.com" />
+          <input type="email" [(ngModel)]="admin.correo" name="correo" placeholder="ejemplo@dominio.com" required />
         </label>
 
         <label class="field">
           <span>Contraseña</span>
-          <input type="password"  [(ngModel)]="admin.password" name="password" placeholder="••••••••" />
+          <input type="password" [(ngModel)]="admin.password" name="password" placeholder="••••••••" required />
         </label>
 
+        @if (mensajeCamposVacios) {
+          <div class="validation-bar">
+            <span>Ningún campo puede estar vacío.</span>
+          </div>
+        }
+
         <div class="actions">
-          <button type="button" class="btn btn-primary" (click)="guardar()">Crear</button>
-          <button type="button" class="btn btn-secondary">Editar</button>
+          <button type="button" class="btn btn-primary" [disabled]="!formularioListo" (click)="guardar()">
+            Crear
+          </button>
         </div>
       </form>
     </div>
   </section>
 </div>
+
+@if (errorVisible || exitoVisible) {
+  <div class="modal-backdrop" (click)="closeModal()">
+    <div
+      class="modal-card"
+      [class.modal-error]="errorVisible"
+      [class.modal-success]="exitoVisible"
+      (click)="$event.stopPropagation()"
+    >
+      <button type="button" class="modal-close" aria-label="Cerrar modal" (click)="closeModal()">×</button>
+
+      @if (errorVisible) {
+        <div class="modal-icon">!</div>
+      }
+
+      @if (exitoVisible) {
+        <div class="modal-icon success-icon">✓</div>
+      }
+
+      @if (errorVisible) {
+        <h3>No se pudo crear</h3>
+      }
+
+      @if (exitoVisible) {
+        <h3>Usuario creado</h3>
+      }
+
+      <p>{{ errorVisible ? mensajeError : mensajeExito }}</p>
+
+      <button type="button" class="btn btn-primary modal-button" (click)="closeModal()">
+        Cerrar
+      </button>
+    </div>
+  </div>
+}
+

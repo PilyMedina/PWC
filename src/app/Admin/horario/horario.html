@@ -2,7 +2,7 @@
   <header class="page-header">
     <div>
       <h1>Administración de horarios</h1>
-      <p>Define los días y rangos de hora para el panel académico.</p>
+      <p>Asocia un aula con un día y un rango de hora.</p>
     </div>
   
   </header>
@@ -12,66 +12,77 @@
       <div class="card-header">
         <div>
           <h2>Formulario de horario</h2>
-          <p>Selecciona un día y la hora de inicio y fin.</p>
+          <p>Completa los datos para registrar un horario.</p>
         </div>
       </div>
 
-      <form class="horario-form">
+      <form class="horario-form" (ngSubmit)="guardarHorario()">
+        <label class="field">
+          <span>Aula</span>
+          <select name="idAula" [(ngModel)]="formHorario.idAula" required>
+            <option [ngValue]="0" disabled>
+              {{ cargandoAulas ? 'Cargando aulas...' : 'Selecciona un aula' }}
+            </option>
+            @for (aula of aulas; track aula.id ?? aula.nombre) {
+              @if (aula.id !== undefined) {
+                <option [ngValue]="aula.id">{{ aula.nombre }}</option>
+              }
+            }
+          </select>
+        </label>
+
         <label class="field">
           <span>Día de la semana</span>
-          <select>
-            <option value="Lunes">Lunes</option>
-            <option value="Martes">Martes</option>
-            <option value="Miércoles">Miércoles</option>
-            <option value="Jueves">Jueves</option>
-            <option value="Viernes">Viernes</option>
-            <option value="Sábado">Sábado</option>
-            <option value="Domingo">Domingo</option>
+          <select name="diaSemana" [(ngModel)]="formHorario.diaSemana" required>
+            <option [ngValue]="0" disabled>Selecciona un día</option>
+            @for (dia of dias; track dia.valor) {
+              <option [ngValue]="dia.valor">{{ dia.etiqueta }}</option>
+            }
           </select>
         </label>
 
         <label class="field">
           <span>Hora de inicio</span>
-          <select>
-            <option>07:00</option>
-            <option>08:00</option>
-            <option>09:00</option>
-            <option>10:00</option>
-            <option>11:00</option>
-            <option>12:00</option>
-            <option>13:00</option>
-            <option>14:00</option>
-            <option>15:00</option>
-            <option>16:00</option>
-            <option>17:00</option>
-            <option>18:00</option>
+          <select name="horaInicio" [(ngModel)]="formHorario.horaInicio" required>
+            <option value="" disabled>Selecciona una hora</option>
+            @for (hora of horasInicio; track hora.valor) {
+              <option [value]="hora.valor">{{ hora.etiqueta }}</option>
+            }
           </select>
         </label>
 
         <label class="field">
-          <span>Hora de fin</span>
-          <select>
-            <option>08:00</option>
-            <option>09:00</option>
-            <option>10:00</option>
-            <option>11:00</option>
-            <option>12:00</option>
-            <option>13:00</option>
-            <option>14:00</option>
-            <option>15:00</option>
-            <option>16:00</option>
-            <option>17:00</option>
-            <option>18:00</option>
-            <option>19:00</option>
+          <span>Hora de salida</span>
+          <select name="horaFin" [(ngModel)]="formHorario.horaFin" required>
+            <option value="" disabled>Selecciona una hora</option>
+            @for (hora of horasSalida; track hora.valor) {
+              <option [value]="hora.valor">{{ hora.etiqueta }}</option>
+            }
           </select>
         </label>
 
+        @if (!rangoHorarioValido) {
+          <small class="validation-message">La hora de inicio debe ser anterior a la hora de salida.</small>
+        }
+
         <div class="actions">
-          <button type="button" class="btn btn-primary">Guardar</button>
-          <button type="button" class="btn btn-secondary">Editar</button>
-          <button type="button" class="btn btn-danger">Eliminar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!formularioValido || guardando">
+            {{ guardando ? 'Guardando...' : 'Guardar horario' }}
+          </button>
         </div>
       </form>
     </div>
   </section>
 </div>
+
+@if (modalVisible) {
+  <div class="feedback-modal-overlay" role="presentation">
+    <section class="feedback-modal" role="alertdialog" aria-modal="true" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">{{ mensajeError ? 'Ha ocurrido un error' : 'Horario registrado' }}</h2>
+      <p [class.feedback-error-text]="mensajeError" [class.feedback-success-text]="mensajeExito">
+        {{ mensajeError || mensajeExito }}
+      </p>
+      <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+    </section>
+  </div>
+}

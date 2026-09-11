@@ -1,7 +1,7 @@
 <div class="aula-page">
   <header class="page-header">
     <div>
-     <h1>Administración de aulas</h1>
+      <h1>Administración de aulas</h1>
     </div>
   </header>
 
@@ -9,16 +9,33 @@
     <div class="card form-card">
       <div class="card-header">
         <div>
-          <h2>{{ modoEdicion ? 'Editar aula' : 'Nueva aula' }}</h2>
-          <p>{{ modoEdicion ? 'Actualiza los datos del aula seleccionada.' : 'Completa los datos para crear un nuevo aula.' }}</p>
+          <h2>Nueva aula</h2>
+          <p>Completa los datos para guardar una aula nueva.</p>
         </div>
       </div>
 
       <form class="aula-form" (ngSubmit)="guardarAula()">
         <label class="field">
           <span>Nombre del aula</span>
-          <input type="text" name="nombre" [(ngModel)]="formAula.nombre" placeholder="Ej. Aula 101" required />
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="formAula.nombre"
+            placeholder="Ej. Aula 101"
+            required
+            [class.invalid]="formAula.nombre.trim() && !nombreValido"
+          />
         </label>
+
+        @if (formAula.nombre.trim() && !nombreValido) {
+          <small class="validation-message">
+            @if (nombreDuplicado) {
+              El nombre del aula ya existe.
+            } @else {
+              El nombre debe tener al menos 3 caracteres.
+            }
+          </small>
+        }
 
         <label class="field">
           <span>Capacidad</span>
@@ -34,53 +51,117 @@
         </label>
 
         <div class="actions">
-          <button type="submit" class="btn btn-primary">Guardar</button>
-          <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">Limpiar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!formularioValido">Guardar aula</button>
         </div>
       </form>
-
-      <div class="secondary-actions">
-        <h3>Editar o eliminar</h3>
-        <p>Selecciona un aula de la lista para cargarla aquí y modificarla o eliminarla.</p>
-        <div class="action-stack">
-          <!-- <button type="button" class="btn btn-secondary" (click)="editarSeleccionada()">Editar seleccionada</button> -->
-          <button type="button" class="btn btn-danger" (click)="eliminarSeleccionada()">Eliminar seleccionada</button>
-        </div>
-      </div>
     </div>
 
     <aside class="card list-card">
       <div class="card-header">
         <div>
-            <label class="field">
-          <h2>Buscar Aula</h2>
-          <input type="text" placeholder="Buscar por nombre"/>
-
-          </label>
+          <h2>Aulas registradas</h2>
         </div>
       </div>
 
-      <div class="aula-list">
-        <article
-          class="aula-item"
-          *ngFor="let aula of aulas"
-          (click)="seleccionarAula(aula)"
-        >
-          <div class="item-main">
-            <div>
-              <h3>{{ aula.nombre }}</h3>
-              <p>ID {{ aula.id }}</p>
-            </div>
-            <span class="badge" [class.available]="aula.estado === 'Disponible'" [class.unavailable]="aula.estado === 'No disponible'">
-              {{ aula.estado }}
-            </span>
-          </div>
-          <div class="item-meta">
-            <span>Capacidad: {{ aula.capacidad }}</span>
-            <span>Disponible para clases</span>
-          </div>
-        </article>
-      </div>
+      @if (aulas.length > 0) {
+        <div class="aula-list">
+          @for (aula of aulas; track aula.id ?? aula.nombre) {
+            <article class="aula-item">
+              <div class="item-main">
+                <div>
+                  <h3>{{ aula.nombre }}</h3>
+                </div>
+                <span class="badge" [class.available]="aula.estado === 'Disponible'" [class.unavailable]="aula.estado === 'No disponible'">
+                  {{ aula.estado }}
+                </span>
+                <button type="button" class="btn btn-edit" (click)="editarAula(aula)">
+                  <span class="material-icons">edit</span>
+                </button>
+              
+              </div>
+              <div class="item-meta">
+                <span>Capacidad: {{ aula.capacidad }}</span>
+              </div>
+            </article>
+          }
+        </div>
+      } @else {
+        <p class="empty-state">No hay aulas registradas todavía.</p>
+      }
     </aside>
   </section>
 </div>
+
+@if (modalEdicionVisible && aulaEnEdicion) {
+  <div class="edit-overlay" role="presentation">
+    <section class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-aula-title">
+      <div class="card-header">
+        <h2 id="edit-aula-title">Editar aula</h2>
+      </div>
+
+      <div class="aula-form">
+        <label class="field">
+          <span>ID</span>
+          <input type="number" [ngModel]="aulaEnEdicion.id" name="edit-id" readonly />
+        </label>
+
+        <label class="field">
+          <span>Nombre del aula</span>
+          <input type="text" [(ngModel)]="aulaEnEdicion.nombre" name="edit-nombre" required />
+        </label>
+
+        <label class="field">
+          <span>Capacidad</span>
+          <input type="number" [(ngModel)]="aulaEnEdicion.capacidad" name="edit-capacidad" min="1" required />
+        </label>
+
+        <label class="field">
+          <span>Estado</span>
+          <select [(ngModel)]="aulaEnEdicion.estado" name="edit-estado">
+            <option value="Disponible">Disponible</option>
+            <option value="No disponible">No disponible</option>
+          </select>
+        </label>
+      </div>
+
+      <div class="actions edit-actions">
+        <button type="button" class="btn btn-secondary" (click)="cerrarModalEdicion()">Cerrar</button>
+        <button type="button" class="btn btn-primary" (click)="guardarCambiosAula()">Guardar</button>
+      </div>
+    </section>
+  </div>
+}
+
+@if (errorVisible && mensajeError) {
+  <div class="error-overlay" role="presentation">
+    <section class="error-modal" role="alertdialog" aria-modal="true" aria-labelledby="error-title" aria-describedby="error-message">
+      <button type="button" class="error-modal-close" aria-label="Cerrar mensaje de error" (click)="errorVisible = false; mensajeError = ''">
+        <span aria-hidden="true">&#10005;</span>
+      </button>
+
+      <div class="error-icon" aria-hidden="true">&#9888;</div>
+
+      <h2 id="error-title">Ha ocurrido un error</h2>
+      <p id="error-message">{{ mensajeError }}</p>
+
+      <button type="button" class="error-modal-action" (click)="errorVisible = false; mensajeError = ''">Cerrar</button>
+    </section>
+  </div>
+}
+
+@if (exitoVisible && mensajeExito) {
+  <div class="success-overlay" role="presentation">
+    <section class="success-modal" role="alertdialog" aria-modal="true" aria-labelledby="success-title" aria-describedby="success-message">
+      <button type="button" class="success-modal-close" aria-label="Cerrar mensaje de éxito" (click)="exitoVisible = false; mensajeExito = ''">
+        <span aria-hidden="true">&#10005;</span>
+      </button>
+
+      <div class="success-icon" aria-hidden="true">&#10003;</div>
+
+      <h2 id="success-title">¡Aula registrada!</h2>
+      <p id="success-message">{{ mensajeExito }}</p>
+
+      <button type="button" class="success-modal-action" (click)="exitoVisible = false; mensajeExito = ''">Cerrar</button>
+    </section>
+  </div>
+}

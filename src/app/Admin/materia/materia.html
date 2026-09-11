@@ -1,98 +1,90 @@
 <div class="materia-page">
+
   <header class="page-header">
     <div>
       <h1>Administración de materias</h1>
-      <p>Crea materias nuevas y asigna prerrequisitos de forma clara y ordenada.</p>
+      <p>
+        Crea materias nuevas de forma clara y ordenada.
+      </p>
     </div>
-   
   </header>
 
+
   <section class="content-grid">
+
     <div class="card form-card">
+
       <div class="card-header">
         <div>
           <h2>Agregar materia</h2>
-          <p>Ingresa el nombre y código para registrar una materia en el sistema.</p>
+
+          <p>
+            Ingresa el nombre y código para registrar
+            una materia en el sistema.
+          </p>
         </div>
       </div>
 
-      <form class="materia-form" (ngSubmit)="agregarMateria()">
-        <label class="field">
-          <span>Nombre de la materia</span>
-          <input type="text" name="nombre" [(ngModel)]="formMateria.nombre"  required />
-        </label>
+
+      <form
+        class="materia-form"
+        (ngSubmit)="guardarMateria()"
+      >
 
         <label class="field">
-          <span>Código de la materia</span>
-          <input type="text" name="codigo" [(ngModel)]="formMateria.codigo" placeholder="Ej. MAT101" required />
+
+          <span>Nombre de la materia</span>
+
+          <input
+            type="text"
+            name="nombre"
+            [(ngModel)]="materia.nombre"
+            required
+          />
+
         </label>
+
+
+        <label class="field">
+
+          <span>Código de la materia</span>
+
+          <input
+            type="text"
+            name="codigo"
+            [(ngModel)]="materia.codigo"
+            placeholder="Ej. MAT101"
+            required
+          />
+
+        </label>
+
 
         <div class="actions">
-          <button type="submit" class="btn btn-primary">Agregar materia</button>
-          <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">Limpiar</button>
+
+          <button
+            type="submit"
+            class="btn btn-primary"
+          >
+            Agregar materia
+          </button>
+
+
+          <button
+            type="button"
+            class="btn btn-secondary"
+            (click)="limpiarFormulario()"
+          >
+            Limpiar
+          </button>
+
         </div>
+
       </form>
+
     </div>
 
-    <div class="card prerequisito-card">
-      <div class="card-header">
-        <div>
-          <h2>Prerrequisitos</h2>
-          <p>Selecciona una materia base y marca las materias que serán sus prerrequisitos.</p>
-        </div>
-      </div>
-
-      <div class="prerequisito-layout">
-        <div class="prerequisito-column">
-          <div class="column-header">
-            <h3>Materia principal</h3>
-            <p>Elige la materia a la que deseas asignar prerrequisitos.</p>
-          </div>
-
-          <div class="checklist">
-            <label class="checkbox-item" *ngFor="let materia of materias">
-              <input
-                type="radio"
-                name="materiaSeleccionada"
-                [value]="materia.id"
-                [(ngModel)]="materiaSeleccionada"
-              />
-              <div class="item-content">
-                <span class="item-name">{{ materia.nombre }}</span>
-                <small>{{ materia.codigo }}</small>
-              </div>
-            </label>
-          </div>
-        </div>
-
-        <div class="prerequisito-column">
-          <div class="column-header">
-            <h3>Selecciona prerrequisitos</h3>
-            <p>Marca las materias que deben cursarse antes de esta materia.</p>
-          </div>
-
-          <div class="checklist">
-            <label class="checkbox-item" *ngFor="let materia of materias">
-              <input
-                type="checkbox"
-                [value]="materia.id"
-                [checked]="prerequisitos.includes(materia.id)"
-                (change)="togglePrerequisito(materia.id)"
-                [disabled]="materiaSeleccionada === materia.id"
-              />
-              <div class="item-content">
-                <span class="item-name">{{ materia.nombre }}</span>
-                <small>{{ materia.codigo }}</small>
-              </div>
-            </label>
-          </div>
-        </div>
-      </div>
-
-      <div class="actions save-section">
-        <button type="button" class="btn btn-primary" (click)="guardarPrerequisitos()">Guardar prerrequisitos</button>
-      </div>
-    </div>
   </section>
-</div>
+  <app-prerrequisito></app-prerrequisito>
 
+</div>

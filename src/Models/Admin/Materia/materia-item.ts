@@ -1,5 +1,5 @@
 export interface MateriaItem {
-  id: number;
+  idMateria: number;
   nombre: string;
   codigo: string;
 }

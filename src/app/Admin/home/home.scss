@@ -108,6 +108,12 @@
 
 .side-menu {
   width: 280px;
+  height: calc(100vh - 96px);
+  box-sizing: border-box;
+  position: sticky;
+  top: 96px;
+  flex-shrink: 0;
+  overflow-y: auto;
   background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
   border-right: 1px solid #e9efff;
   padding: 24px 18px;
@@ -230,6 +236,8 @@ body {
     width: 280px;
     max-width: 85%;
     height: calc(100vh - 96px);
+    top: 96px;
+    overflow-y: auto;
     border-right: none;
     border-bottom: none;
     box-shadow: 16px 0 40px rgba(15, 23, 42, 0.12);

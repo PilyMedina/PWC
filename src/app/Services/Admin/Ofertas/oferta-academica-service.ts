@@ -1,0 +1,22 @@
+import { inject, Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
+import { OfertaForm } from '../../../../Models/Admin/OfertaAcademica/oferta-form';
+import { OfertaItem } from '../../../../Models/Admin/OfertaAcademica/oferta-item';
+@Injectable({
+  providedIn: 'root',
+})
+export class OfertaAcademicaService {
+   private http = inject(HttpClient);
+
+  private apiUrl = 'https://localhost:7246/api/admin/Ofertas';
+
+  crearOferta(oferta: OfertaForm): Observable<any>{
+      return this.http.post<any>
+      (this.apiUrl, oferta);
+    }
+
+    obteneroferta(): Observable<OfertaItem[]> {
+        return this.http.get<OfertaItem[]>(this.apiUrl);
+      }
+}

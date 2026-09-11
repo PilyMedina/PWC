@@ -1,0 +1,104 @@
+<main class="asistencia-page">
+	<header class="page-header">
+		<h1>ASISTENCIA</h1>
+		<p>Registra la asistencia de los estudiantes de tus secciones.</p>
+	</header>
+
+	<section class="filters-card" aria-labelledby="filters-title">
+		<div class="card-header">
+			<h2 id="filters-title">Filtros de asistencia</h2>
+			<p>Selecciona una sección para registrar la asistencia del día actual.</p>
+		</div>
+
+		<div class="filters-grid">
+			<label class="field" for="seccion">
+				<span>Sección</span>
+				<select
+					id="seccion"
+					name="seccion"
+					[(ngModel)]="seccionSeleccionada"
+					(ngModelChange)="cambiarSeccion()"
+					[disabled]="cargandoSecciones"
+				>
+					<option [ngValue]="null">Seleccionar sección</option>
+                    @for (seccion of secciones; track $index) {
+                        <option  [ngValue]="seccion.id">
+                            {{ seccion.nombre }}
+                        </option>
+                    }
+					
+				</select>
+			</label>
+
+			<div class="field">
+				<span>Fecha</span>
+				<time class="date-value" [attr.datetime]="fecha">{{ fecha }}</time>
+			</div>
+		</div>
+
+		<p class="status-message error-message" *ngIf="error" role="alert">{{ error }}</p>
+		<p class="status-message" *ngIf="cargandoSecciones">Cargando secciones...</p>
+	</section>
+
+	<section class="table-card" aria-labelledby="students-title">
+		<div class="card-header table-heading">
+			<div>
+				<h2 id="students-title">Estudiantes</h2>
+				<p *ngIf="seccionSeleccionada">Asistencia correspondiente al {{ fecha }}.</p>
+			</div>
+			<span class="student-count" *ngIf="estudiantes.length">{{ estudiantes.length }} estudiantes</span>
+		</div>
+
+		<p class="status-message" *ngIf="cargandoEstudiantes">Cargando estudiantes...</p>
+		<p class="empty-state" *ngIf="!seccionSeleccionada && !cargandoEstudiantes">
+			Selecciona una sección para ver sus estudiantes.
+		</p>
+		<p class="empty-state" *ngIf="seccionSeleccionada && !estudiantes.length && !cargandoEstudiantes">
+			No hay estudiantes disponibles para esta sección.
+		</p>
+
+		<div class="table-wrap" *ngIf="estudiantes.length">
+			<table class="attendance-table">
+				<thead>
+					<tr>
+						<th scope="col">Matrícula</th>
+						<th scope="col">Estudiante</th>
+						<th scope="col">Estado</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr *ngFor="let estudiante of estudiantes">
+						<td data-label="Matrícula">{{ estudiante.matricula }}</td>
+						<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+						<td data-label="Estado">
+							<select
+								[name]="'estado-' + estudiante.idEstudiante"
+								[(ngModel)]="estudiante.estadoId"
+								[disabled]="!estadosAsistencia.length"
+							>
+								<option [ngValue]="null">Seleccionar estado</option>
+								<option *ngFor="let estado of estadosAsistencia" [ngValue]="estado.id">
+									{{ estado.nombre }}
+								</option>
+							</select>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<div class="actions">
+			<button type="button" class="btn btn-primary" (click)="guardarAsistencia()" [disabled]="guardando">
+				{{ guardando ? 'Guardando...' : 'Guardar asistencia' }}
+			</button>
+		</div>
+	</section>
+</main>
+
+<div class="modal-backdrop" *ngIf="modalVisible" role="presentation">
+	<section class="feedback-modal" [class.modal-success]="modalTipo === 'success'" role="alertdialog" aria-modal="true" aria-labelledby="feedback-title">
+		<h2 id="feedback-title">{{ modalTipo === 'success' ? 'Asistencia preparada' : 'No se puede guardar' }}</h2>
+		<p>{{ modalMensaje }}</p>
+		<button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+	</section>
+</div>

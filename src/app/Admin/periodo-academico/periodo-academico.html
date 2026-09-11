@@ -33,7 +33,7 @@
             <input
               type="date"
               name="fechaInicio"
-              [(ngModel)]="formPeriodo.fechaInicio"
+              [(ngModel)]="formPeriodo.Fecha_inicio"
               required
             />
           </label>
@@ -43,74 +43,46 @@
             <input
               type="date"
               name="fechaFin"
-              [(ngModel)]="formPeriodo.fechaFin"
+              [(ngModel)]="formPeriodo.Fecha_fin"
               required
             />
           </label>
 
           <label class="field">
             <span>Estado</span>
-            <select name="estado" [(ngModel)]="formPeriodo.estado">
-              <option *ngFor="let estado of estados" [value]="estado">{{ estado }}</option>
+            <select name="estado" [(ngModel)]="formPeriodo.IdEstadoPeriodo">
+            <option [ngValue]="0">Selecciona un estado</option>
+
+              <option
+                *ngFor="let estado of estados"
+                [ngValue]="estado.idEstadoPeriodo"
+              >
+                {{ estado.nombre }}
+              </option>            
             </select>
           </label>
         </div>
 
         <div class="actions">
-          <button type="submit" class="btn btn-primary">Guardar periodo</button>
-          <button type="button" class="btn btn-secondary" (click)="limpiarPeriodo()">Limpiar</button>
+          <button type="submit" class="btn btn-primary" [disabled]="!formularioValido || guardando">
+            {{ guardando ? 'Guardando...' : 'Guardar periodo' }}
+          </button>
         </div>
       </form>
-
-      <div class="info-block" *ngIf="periodosAcademicos.length > 0">
-        <h3>Periodos disponibles</h3>
-        <p>{{ periodosAcademicos.length }} periodos listos para usar en la oferta academica.</p>
-      </div>
     </div>
 
-    <div class="card form-card">
-      <div class="card-header">
-        <div>
-          <h2>Oferta academica</h2>
-          <p>Selecciona un solo periodo y define si la oferta esta activa o inactiva.</p>
-        </div>
-      </div>
-
-      <form class="oferta-form" (ngSubmit)="guardarOferta()">
-        <label class="field">
-          <span>Periodo academico</span>
-          <select
-            name="periodoId"
-            [(ngModel)]="oferta.periodoId"
-            required
-          >
-            <option [ngValue]="null" disabled>Selecciona un periodo</option>
-            <option
-              *ngFor="let periodo of periodosAcademicos"
-              [ngValue]="periodo.id"
-            >
-              {{ periodo.nombre }} - {{ periodo.fechaInicio }} - {{ periodo.fechaFin }}
-            </option>
-          </select>
-        </label>
-
-        <label class="field">
-          <span>Estado de la oferta</span>
-          <select name="estado" [(ngModel)]="oferta.estado">
-            <option value="Activo">Activo</option>
-            <option value="Inactivo">Inactivo</option>
-          </select>
-        </label>
-
-        <div class="actions">
-          <button type="submit" class="btn btn-primary">Guardar oferta</button>
-          <button type="button" class="btn btn-secondary" (click)="limpiarOferta()">Limpiar</button>
-        </div>
-      </form>
-
-      <div class="offer-summary" *ngIf="ultimoGuardadoOferta">
-        <p>{{ ultimoGuardadoOferta }}</p>
-      </div>
-    </div>
+    <app-oferta-academica></app-oferta-academica>
   </section>
 </div>
+
+@if (modalVisible) {
+  <div class="feedback-modal-overlay" role="presentation">
+    <section class="feedback-modal" role="alertdialog" aria-modal="true" aria-labelledby="feedback-title">
+      <h2 id="feedback-title">{{ mensajeError ? 'Ha ocurrido un error' : 'Periodo registrado' }}</h2>
+      <p [class.feedback-error-text]="mensajeError" [class.feedback-success-text]="mensajeExito">
+        {{ mensajeError || mensajeExito }}
+      </p>
+      <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+    </section>
+  </div>
+}

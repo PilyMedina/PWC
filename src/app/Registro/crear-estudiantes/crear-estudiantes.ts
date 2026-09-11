@@ -84,11 +84,10 @@ export class CrearEstudiantes {
     return valor === 'F' || valor === 'M';
   }
 
-  get correoValido(): boolean {
-    return /^[\w.+-]+@gmail\.com$/i.test(
-      this.estudiante.correo.trim()
-    );
+   get correoValido(): boolean {
+    return /^[\w.+-]+@(gmail|hotmail)\.com$/i.test(this.estudiante.correo.trim());
   }
+
 
   get passwordValida(): boolean {
     return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$/.test(

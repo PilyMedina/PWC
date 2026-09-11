@@ -49,11 +49,11 @@
         </label>
 
         <label class="field">
-          <span>Horario</span>
-          <select name="horarioId" [(ngModel)]="seccionForm.horarioId" required>
-            <option [ngValue]="null" disabled>Selecciona un horario</option>
-            <option *ngFor="let horario of horarios" [ngValue]="horario.id">
-              {{ horario.descripcion }}
+          <span>Aula</span>
+          <select name="aulaId" [(ngModel)]="seccionForm.aulaId" required>
+            <option [ngValue]="null" disabled>Selecciona una aula y su horario</option>
+            <option *ngFor="let aula of aulas" [ngValue]="aula.id">
+              {{ aula.descripcion }}
             </option>
           </select>
         </label>

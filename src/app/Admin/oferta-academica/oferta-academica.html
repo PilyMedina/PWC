@@ -1,1 +1,117 @@
-<p>oferta-academica works!</p>
+<div class="oferta-container">
+
+  <div class="oferta-card">
+
+    <div class="card-header">
+      <h2>Crear Oferta Académica</h2>
+      <p>Seleccione el período académico y el estado de la oferta.</p>
+    </div>
+
+    <form (ngSubmit)="guardar()">
+
+      <div class="form-group">
+
+        <label for="periodo">
+          Período académico
+        </label>
+
+        @if (cargandoPeriodos) {
+          <div class="loading">
+            Cargando períodos académicos...
+          </div>
+        } @else {
+
+          <select
+            id="periodo"
+            name="periodo"
+            [(ngModel)]="idPeriodoSeleccionado"
+          >
+
+            <option [ngValue]="null">
+              Seleccione un período académico
+            </option>
+            @for (periodo of periodos; track $index) {
+            <!-- @for (periodo of periodos; track periodo.Id) { -->
+
+              <option [ngValue]="periodo.id">
+                {{ periodo.nombre }}
+              </option>
+
+            }
+
+          </select>
+
+        }
+
+      </div>
+
+
+      <div class="form-group">
+
+        <label for="activa">
+          Activa
+        </label>
+
+        <select
+          id="activa"
+          name="activa"
+          [(ngModel)]="activa"
+        >
+
+          <option [ngValue]="null">
+            Seleccione una opción
+          </option>
+
+          <option [ngValue]="true">
+            Verdadero
+          </option>
+
+          <option [ngValue]="false">
+            Falso
+          </option>
+
+        </select>
+
+      </div>
+
+
+      @if (mensajeError) {
+
+        <div class="mensaje error">
+          {{ mensajeError }}
+        </div>
+
+      }
+
+
+      @if (mensajeExito) {
+
+        <div class="mensaje exito">
+          {{ mensajeExito }}
+        </div>
+
+      }
+
+
+      <div class="acciones">
+
+        <button
+          type="submit"
+          [disabled]="guardando || cargandoPeriodos"
+        >
+
+          @if (guardando) {
+            Guardando...
+          } @else {
+            Guardar
+          }
+
+        </button>
+
+      </div>
+
+    </form>
+
+  </div>
+
+</div>

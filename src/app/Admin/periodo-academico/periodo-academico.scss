@@ -145,26 +145,55 @@
   border: 1px solid #dce8ff;
 }
 
-.info-block,
-.offer-summary {
-  margin-top: 22px;
-  padding: 18px;
-  border-radius: 18px;
-  border: 1px solid #dce8ff;
-  background: #f4f7ff;
-  color: #334155;
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
 }
 
-.offer-summary {
-  background: #eef4ff;
-  border-color: #dfe5ff;
-  color: #1f3f8a;
-  font-weight: 700;
+.feedback-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.feedback-modal {
+  width: min(100%, 430px);
+  padding: 30px;
+  border: 1px solid #edf2ff;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+  text-align: center;
+}
+
+.feedback-modal h2 {
+  margin: 0 0 12px;
+  color: #14213d;
+}
+
+.feedback-modal p {
+  margin: 0 0 24px;
+  font-weight: 600;
+}
+
+.feedback-error-text {
+  color: #b42318;
+}
+
+.feedback-success-text {
+  color: #1d8a53;
 }
 
 @media (min-width: 860px) {
   .content-grid {
     grid-template-columns: 1fr 1fr;
+    align-items: start;
   }
 }
 

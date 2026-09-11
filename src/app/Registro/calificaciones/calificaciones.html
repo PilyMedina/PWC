@@ -2,7 +2,7 @@
   <header class="page-header">
     <div>
       <h1>Calificaciones</h1>
-      <p>Consulta y actualiza la evaluación de los estudiantes por periodo, oferta y sección.</p>
+      <p>Consulta la información por periodo, oferta académica y sección.</p>
     </div>
   </header>
 
@@ -10,7 +10,7 @@
     <div class="card-header">
       <div>
         <h2>Filtros</h2>
-        <p>Selecciona la información académica para visualizar el grupo.</p>
+        <p>Selecciona la información académica disponible.</p>
       </div>
     </div>
 
@@ -25,18 +25,34 @@
         </select>
       </label>
 
-      <div class="field info-field">
+      <label class="field">
         <span>Oferta académica</span>
-        <div class="info-box" [class.empty]="!ofertaSeleccionada">
-          {{ ofertaActual }}
-        </div>
-      </div>
+        <select
+          [(ngModel)]="ofertaSeleccionada"
+          name="oferta"
+          (change)="cambiarOferta()"
+          [disabled]="!periodoSeleccionado || !ofertasAcademicas.length"
+        >
+          <option value="">
+            {{ !periodoSeleccionado ? 'Seleccione un periodo primero' : 'Seleccione una oferta' }}
+          </option>
+          <option *ngFor="let oferta of ofertasAcademicas" [value]="oferta.id">
+            {{ oferta.nombre }}
+          </option>
+        </select>
+      </label>
 
       <label class="field">
         <span>Sección</span>
-        <select [(ngModel)]="seccionSeleccionada" name="seccion" (change)="cambiarSeccion()" [disabled]="!ofertaSeleccionada">
-          <option value="">Seleccione una sección</option>
-          <option *ngFor="let seccion of seccionesAcademicas" [value]="seccion.id">
+        <select
+          [(ngModel)]="seccionSeleccionada"
+          name="seccion"
+          [disabled]="!ofertaSeleccionada || !secciones.length"
+        >
+          <option value="">
+            {{ !ofertaSeleccionada ? 'Seleccione una oferta primero' : secciones.length ? 'Seleccione una sección' : 'Sin secciones disponibles' }}
+          </option>
+          <option *ngFor="let seccion of secciones" [value]="seccion.id">
             {{ seccion.nombre }}
           </option>
         </select>
@@ -48,65 +64,16 @@
     <div class="card-header">
       <div>
         <h2>Registro de calificaciones</h2>
-        <p>{{ seccionActual }} · {{ materiaActual }} · {{ maestroActual }}</p>
+        <p>{{ seccionActual }} · {{ maestroActual }}</p>
       </div>
     </div>
 
-    <div class="table-wrap" *ngIf="estudiantes.length; else emptyState">
-      <table class="grade-table">
-        <thead>
-          <tr>
-            <th>Sección</th>
-            <th>Materia impartida</th>
-            <th>Maestro</th>
-            <th>Estudiante</th>
-            <th>Calificación</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr *ngFor="let estudiante of estudiantes">
-            <td>{{ seccionActual }}</td>
-            <td>{{ materiaActual }}</td>
-            <td>{{ maestroActual }}</td>
-            <td>{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
-            <td>
-              <div class="grade-cell">
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  step="0.5"
-                  [(ngModel)]="estudiante.calificacion"
-                  [name]="'calificacion-' + estudiante.id"
-                  placeholder="0"
-                />
-              </div>
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <ng-template #emptyState>
-      <div class="empty-state">
-        <p>Selecciona un periodo, una oferta académica y una sección para ver los estudiantes y sus calificaciones.</p>
-      </div>
-    </ng-template>
-
-    <div class="actions" *ngIf="estudiantes.length">
-      <button type="button" class="btn btn-primary" (click)="actualizarCalificaciones()">
-        Actualizar
-      </button>
+    <div class="empty-state">
+      <p>
+        Selecciona un periodo, una oferta académica y una sección para consultar la información
+        disponible.
+      </p>
     </div>
   </section>
-
-  <div class="modal-backdrop" *ngIf="confirmacionVisible && estudiantePendiente">
-    <div class="confirm-modal">
-      <p>¿Está seguro que desea cambiar la calificación del estudiante {{ estudiantePendiente.nombre }} {{ estudiantePendiente.apellido }}?</p>
-      <div class="confirm-actions">
-        <button type="button" class="btn btn-secondary" (click)="confirmarCambio(false)">No</button>
-        <button type="button" class="btn btn-primary" (click)="confirmarCambio(true)">Sí</button>
-      </div>
-    </div>
-  </div>
 </div>
+

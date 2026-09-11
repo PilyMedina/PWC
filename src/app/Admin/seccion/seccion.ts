@@ -15,7 +15,7 @@ export class Seccion implements OnInit {
 
   ofertasAcademicas: Array<{ id: number; nombre: string }> = [];
   maestros: Array<{ id: number; nombre: string }> = [];
-  horarios: Array<{ id: number; descripcion: string }> = [];
+  aulas: Array<{ id: number; descripcion: string }> = [];
   materias: Array<{ id: number; nombre: string }> = [];
   secciones: Array<{
     id: number;
@@ -30,7 +30,7 @@ export class Seccion implements OnInit {
     nombre: '',
     ofertaId: null as number | null,
     maestroId: null as number | null,
-    horarioId: null as number | null,
+    aulaId: null as number | null,
     materiaId: null as number | null,
     estado: 'Abierta',
     cupoMaximo: null as number | null,
@@ -43,7 +43,7 @@ export class Seccion implements OnInit {
   cargarDatosIniciales(): void {
     this.cargarOfertasAcademicas();
     this.cargarMaestros();
-    this.cargarHorarios();
+    this.cargarAulas();
     this.cargarMaterias();
   }
 
@@ -54,7 +54,7 @@ export class Seccion implements OnInit {
         this.ofertasAcademicas = data;
       },
       error: (err) => {
-        console.error('Error al cargar ofertas académicas:', err);
+        console.error('Error al cargar ofertas acadï¿½micas:', err);
       },
     });
   }
@@ -71,11 +71,11 @@ export class Seccion implements OnInit {
     });
   }
 
-  cargarHorarios(): void {
+  cargarAulas(): void {
     // Reemplazar '/api/horarios' con la ruta real de tu backend.
     this.http.get<Array<{ id: number; descripcion: string }>>('/api/horarios').subscribe({
       next: (data) => {
-        this.horarios = data;
+        this.aulas = data;
       },
       error: (err) => {
         console.error('Error al cargar horarios:', err);
@@ -126,7 +126,7 @@ export class Seccion implements OnInit {
       !this.seccionForm.nombre.trim() ||
       !this.seccionForm.ofertaId ||
       !this.seccionForm.maestroId ||
-      !this.seccionForm.horarioId ||
+      !this.seccionForm.aulaId ||
       !this.seccionForm.materiaId ||
       !this.seccionForm.cupoMaximo
     ) {
@@ -137,7 +137,7 @@ export class Seccion implements OnInit {
       nombre: this.seccionForm.nombre.trim(),
       ofertaId: this.seccionForm.ofertaId,
       maestroId: this.seccionForm.maestroId,
-      horarioId: this.seccionForm.horarioId,
+      horarioId: this.seccionForm.aulaId,
       materiaId: this.seccionForm.materiaId,
       estado: this.seccionForm.estado,
       cupoMaximo: this.seccionForm.cupoMaximo,
@@ -149,7 +149,7 @@ export class Seccion implements OnInit {
         this.limpiarFormulario();
       },
       error: (err) => {
-        console.error('Error al guardar la sección:', err);
+        console.error('Error al guardar la secciï¿½n:', err);
       },
     });
   }
@@ -159,7 +159,7 @@ export class Seccion implements OnInit {
       nombre: '',
       ofertaId: null,
       maestroId: null,
-      horarioId: null,
+      aulaId: null,
       materiaId: null,
       estado: 'Abierta',
       cupoMaximo: null,

@@ -18,6 +18,7 @@
   border-radius: 20px;
   box-shadow: 0 15px 40px rgba(39, 87, 199, 0.08);
   border: 1px solid #edf2ff;
+  margin-top: -40px;
 }
 
 .page-header h1 {
@@ -73,7 +74,14 @@
 .admin-form,
 .horario-form {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
+}
+
+.horario-form .field:first-child,
+.horario-form .actions,
+.validation-message {
+  grid-column: 1 / -1;
 }
 
 .field {
@@ -128,6 +136,58 @@
   box-shadow: 0 10px 24px rgba(39, 87, 199, 0.18);
 }
 
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.validation-message {
+  display: block;
+  color: #b42318;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.feedback-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(15, 23, 42, 0.62);
+}
+
+.feedback-modal {
+  width: min(100%, 430px);
+  padding: 30px;
+  border: 1px solid #edf2ff;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+  text-align: center;
+}
+
+.feedback-modal h2 {
+  margin: 0 0 12px;
+  color: #14213d;
+}
+
+.feedback-modal p {
+  margin: 0 0 24px;
+  font-weight: 600;
+}
+
+.feedback-error-text {
+  color: #b42318;
+}
+
+.feedback-success-text {
+  color: #1d8a53;
+}
+
 .btn-secondary {
   background: #f4f7ff;
   color: #2757c7;
@@ -143,5 +203,15 @@
 @media (max-width: 768px) {
   .horario-page {
     padding: 18px;
+  }
+
+  .horario-form {
+    grid-template-columns: 1fr;
+  }
+
+  .horario-form .field:first-child,
+  .horario-form .actions,
+  .validation-message {
+    grid-column: auto;
   }
 }

@@ -1,0 +1,58 @@
+<main class="secciones-page">
+	<header class="page-header">
+		<h1>SECCIONES</h1>
+		<p>Consulta las secciones asignadas y su información académica.</p>
+	</header>
+
+	@if (cargando) {
+		<section class="status-card" aria-live="polite">
+			<p>Cargando secciones...</p>
+		</section>
+	} @else if (error) {
+		<section class="status-card error-card" role="alert">
+			<p>{{ error }}</p>
+		</section>
+	} @else if (!secciones.length) {
+		<section class="status-card">
+			<p>No hay secciones disponibles.</p>
+		</section>
+	} @else {
+		<section class="sections-grid" aria-label="Lista de secciones">
+			@for (seccion of secciones; track seccion.id) {
+				<article class="section-card">
+					<div class="section-card-header">
+						<div>
+							<span class="section-label">Sección</span>
+							<h2>{{ seccion.nombre }}</h2>
+						</div>
+						<span class="section-id">#{{ seccion.id }}</span>
+					</div>
+
+					<dl class="section-details">
+						<div class="detail-item">
+							<dt>Maestro</dt>
+							<dd>{{ seccion.maestro || 'No disponible' }}</dd>
+						</div>
+                        <div class="detail-item">
+							<dt>Materia</dt>
+							<dd>{{seccion.materia}}</dd>
+						</div>
+						<div class="detail-item">
+							<dt>Aula</dt>
+							<dd>{{seccion.aula}}</dd>
+						</div>
+						
+						<div class="detail-item">
+							<dt>Horario</dt>
+							<dd>{{seccion.horario}}</dd>
+						</div>
+                        <div class="detail-item">
+							<dt>Cupo Máximo</dt>
+							<dd>{{seccion.cupoMaximo}}</dd>
+						</div>
+					</dl>
+				</article>
+			}
+		</section>
+	}
+</main>
