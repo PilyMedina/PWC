@@ -8,13 +8,15 @@ import { SeccionForm } from '../../../../Models/Admin/Secciones/seccion-form';
 })
 export class SeccionService {
   
-  private apiUrl = 'https://localhost:7246/api/Seccion';
+  private apiUrl = 'https://localhost:7246/api/Seccion/';
 
   constructor(private http: HttpClient) {}
 
-  obtenerSeccion(): Observable<SeccionItem[]> {
-    return this.http.get<SeccionItem[]>(this.apiUrl);
-  }
+  obtenerMisSecciones(): Observable<SeccionItem[]> {
+  return this.http.get<SeccionItem[]>(
+    `${this.apiUrl}mis-secciones`
+  );
+}
 
    crearSeccion(seccion: SeccionForm): Observable<any>{
         return this.http.post<any>

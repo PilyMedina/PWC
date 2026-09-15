@@ -1,57 +1,140 @@
-import { Component } from '@angular/core';
-import { ReactiveFormsModule, FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { AuthService } from '../../Services/Auth/auth-service';
-import { Router, RouterLink } from '@angular/router';
+import { Component, inject } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { Router } from '@angular/router';
+import { FormBuilder, Validators , ReactiveFormsModule} from '@angular/forms';
+
+import { AuthService } from '../../Core/Services/auth-service';
 @Component({
-  selector: 'app-login',
+  selector: 'app-acceso',
   standalone: true,
-  imports: [ReactiveFormsModule, RouterLink],
+
+  imports: [
+    FormsModule,
+    ReactiveFormsModule
+  ],
+
   templateUrl: './login.html',
-  styleUrl: './login.scss',
+  styleUrl: './login.scss'
 })
-
 export class Login {
-  
-  loginForm: FormGroup;
-  cargando = false;
-  mensajeError = '';
+  private fb = inject(FormBuilder);
+  private authService = inject(AuthService);
+  private router = inject(Router);
 
-  constructor(private fb: FormBuilder,
-    private authService: AuthService,
-    private router: Router
-  )
-  {
-    this.loginForm = this.fb.group({
-      username: ['', Validators.required],
-      password: ['', Validators.required]
-    })
-  }
 
-  iniciarSesion(){
+  loginForm = this.fb.group({
+    username: ['', Validators.required],
+    password: ['', Validators.required]
+  });
+
+  cargando: boolean = false;
+
+  mensajeError: string = '';
+
+
+  iniciarSesion(): void {
+
     this.mensajeError = '';
 
-    if(this.loginForm.invalid){
+      if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
       return;
     }
 
+    const username = this.loginForm.value.username;
+    const password = this.loginForm.value.password;
+
+    if (!username || !password) {
+      return;
+    }
+
+
     this.cargando = true;
-    const {username, password} = this.loginForm.value;
+
+
     this.authService.login(username, password).subscribe({
-      next:(response: any) => {
-        localStorage.setItem('token', response.token);
+      next: (respuesta) => {
 
-        this.router.navigate(['/estudiantes'])
-      },
-      error:() => {
-        this.cargando = false;
-        this.mensajeError = 'No pudimos iniciar sesión. Verifica tus credenciales e inténtalo nuevamente.';
-      }
-    
-    });
+          this.cargando = false;
 
-    
+
+          if (!respuesta.success) {
+
+            this.mensajeError =
+              respuesta.message || 'No se pudo iniciar sesión.';
+
+            return;
+          }
+
+
+          const rol = this.authService.obtenerRol();
+
+
+          switch (rol) {
+
+            case 'Administrador':
+
+              this.router.navigate(['/admin']);
+
+              break;
+
+
+            case 'Registro':
+
+              this.router.navigate(['/registro']);
+
+              break;
+
+
+            case 'Maestro':
+
+              this.router.navigate(['/maestro']);
+
+              break;
+
+
+            case 'Estudiante':
+
+              this.router.navigate(['/estudiantes']);
+
+              break;
+
+
+            default:
+
+              this.mensajeError =
+                'El usuario no tiene un rol válido.';
+
+              this.authService.logout();
+
+              break;
+          }
+
+        },
+
+
+        error: (error) => {
+
+          this.cargando = false;
+
+          console.error(
+            'Error al iniciar sesión:',
+            error
+          );
+
+
+          if (error.error?.message) {
+
+            this.mensajeError =
+              error.error.message;
+
+          } else {
+
+            this.mensajeError =
+              'No se pudo iniciar sesión. Verifique sus credenciales.';
+          }
+        }
+
+      });
   }
-
-
 }

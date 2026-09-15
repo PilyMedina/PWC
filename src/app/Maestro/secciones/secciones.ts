@@ -26,7 +26,7 @@ export class Secciones implements OnInit {
     this.cargando = true;
     this.error = '';
 
-    this.seccionService.obtenerSeccion().subscribe({
+    this.seccionService.obtenerMisSecciones().subscribe({
       next: (secciones) => {
         this.secciones = secciones;
         this.cargando = false;

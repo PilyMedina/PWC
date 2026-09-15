@@ -10,7 +10,7 @@
       <div class="form-container">
         <label class="label-text">Usuario</label>
         <input type="text" formControlName="username" placeholder="Ingrese su usuario" />
-        @if(loginForm.get('usuario')?.invalid && loginForm.get('usuario')?.touched)
+        @if(loginForm.get('usuario')?.invalid && loginForm.get('userName')?.touched)
         {
             <small class="error">El usuario es obligatorio</small>
         }

@@ -43,7 +43,7 @@ export class Calificaciones implements OnInit {
     this.cargandoSecciones = true;
     this.error = '';
 
-    this.seccionService.obtenerSeccion().subscribe({
+    this.seccionService.obtenerMisSecciones().subscribe({
       next: (secciones) => {
         this.secciones = secciones;
         this.cargandoSecciones = false;
