@@ -21,5 +21,9 @@ export class PeriodoAcademicoService {
     obtenerPeriodos(): Observable<PeriodoItem[]> {
       return this.http.get<PeriodoItem[]>(this.apiUrl);
     }
+
+    obtenerPeriodosActivos(): Observable<PeriodoItem[]> {
+      return this.http.get<PeriodoItem[]>( `${this.apiUrl}/activo`);
+    }
   
 }

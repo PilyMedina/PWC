@@ -1,34 +1,50 @@
-<div class="horarios-container">
+<div class="seleccion-container">
 
   <div class="page-header">
-    <h1>Horario</h1>
-    <p>Consulta tu horario académico.</p>
+    <h1>Horario de Clases</h1>
+    
   </div>
 
   <div class="table-container">
 
-    <table class="horario-table">
+    <table class="seleccion-table">
 
       <thead>
         <tr>
-          <th>Código</th>
+          <th>Nombre</th>
           <th>Materia</th>
-          <th>Docente</th>
-          <th>Aula</th>
-          <th>Dia</th>
-          <th>Hora</th>
+          <th>Horario</th>
+          <th>Maestro</th>
         </tr>
       </thead>
 
       <tbody>
+        @if (cargando) {
+          <tr>
+            <td colspan="4">Cargando secciones...</td>
+          </tr>
+        } @else if (error) {
+          <tr>
+            <td colspan="4">{{ error }}</td>
+          </tr>
+        } @else if (!secciones.length) {
+          <tr>
+            <td colspan="4">No hay secciones disponibles.</td>
+          </tr>
+        } @else {
+          @for (seccion of secciones; track seccion.id) {
+            <tr>
+              <td>{{ seccion.nombre }}</td>
+              <td>{{ seccion.materia }}</td>
+              <td>{{ seccion.horario }}</td>
+              <td>{{ seccion.maestro }}</td>
+            </tr>
+          }
+        }
       </tbody>
 
     </table>
 
   </div>
-  <div class="Materias-card">
-    <h3>Materias cursadas</h3>
-   
-  </div>
-
+  
 </div>

@@ -16,8 +16,14 @@ export class SeccionService {
   return this.http.get<SeccionItem[]>(
     `${this.apiUrl}mis-secciones`
   );
+
 }
 
+obtenerSeccion(): Observable<SeccionItem[]> {
+  return this.http.get<SeccionItem[]>(this.apiUrl);
+}
+
+ 
    crearSeccion(seccion: SeccionForm): Observable<any>{
         return this.http.post<any>
         (this.apiUrl, seccion);

@@ -89,7 +89,7 @@ export class Calificaciones {
   }
 
   cargarSecciones(): void {
-    this.seccionService.obtenerMisSecciones().subscribe({
+    this.seccionService.obtenerSeccion().subscribe({
       next: (respuesta) => {
         this.secciones = respuesta;
       },
