@@ -23,6 +23,8 @@ export class AuthService {
 
           localStorage.setItem('token', respuesta.token);
           localStorage.setItem('userName', respuesta.userName);
+          localStorage.setItem('nombre', respuesta.nombre);
+          localStorage.setItem('apellido', respuesta.apellido);
           localStorage.setItem('roles', JSON.stringify(respuesta.roles));
         }
       })
@@ -36,6 +38,14 @@ export class AuthService {
   obtenerUserName(): string | null{
     return localStorage.getItem('userName');
   }
+
+  obtenerNombre(): string | null{
+    return localStorage.getItem('nombre');
+  }
+   obtenerApellido(): string | null{
+    return localStorage.getItem('apellido');
+  }
+
 
   obtenerRoles(): string[]{
     const roles = localStorage.getItem('roles');
@@ -63,6 +73,10 @@ export class AuthService {
     localStorage.removeItem('token');
     localStorage.removeItem('userName');
     localStorage.removeItem('roles');
+    localStorage.removeItem('nombre');
+     localStorage.removeItem('apellido');
+    
+
   }
   
 }

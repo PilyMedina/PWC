@@ -1,9 +1,8 @@
 <div class="seleccion-container">
 
   <div class="page-header">
-    <h1>Materias disponibles</h1>
-    <!-- pemsun -->
-    <p>Pemsun Musica Clasica / Popular</p>
+    <h1>Seleccion de Materias</h1>
+    
   </div>
 
   <div class="table-container">
@@ -12,13 +11,44 @@
 
       <thead>
         <tr>
+          <th>Nombre</th>
           <th>Materia</th>
-          <th>Hora</th>
-          <th>Aula</th>
+          <th>Horario</th>
+          <th>Maestro</th>
+          <th>Acción</th>
         </tr>
       </thead>
 
       <tbody>
+        @if (cargando) {
+          <tr>
+            <td colspan="5">Cargando secciones...</td>
+          </tr>
+        } @else if (error) {
+          <tr>
+            <td colspan="5">{{ error }}</td>
+          </tr>
+        } @else if (!secciones.length) {
+          <tr>
+            <td colspan="5">No hay secciones disponibles.</td>
+          </tr>
+        } @else {
+          @for (seccion of secciones; track seccion.id) {
+            <tr>
+              <td>{{ seccion.nombre }}</td>
+              <td>{{ seccion.materia }}</td>
+              <td>{{ seccion.horario }}</td>
+              <td>{{ seccion.maestro }}</td>
+              <td>
+                <button
+                  type="button"
+                  (click)="seleccionarMateria(seccion.id)">
+                  Seleccionar materia
+                </button>
+              </td>
+            </tr>
+          }
+        }
       </tbody>
 
     </table>

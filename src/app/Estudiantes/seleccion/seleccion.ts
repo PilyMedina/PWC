@@ -1,8 +1,10 @@
 import { Component } from '@angular/core';
 import { SeccionService } from '../../Services/Admin/Secciones/seccion-service';
-import  { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
+import { SeleccionItem } from '../../../Models/Estudiantes/seleccion-item';
 import { ChangeDetectorRef, inject } from '@angular/core';
 import { SeccionesDisponibles } from '../../Services/Estudiantes/secciones-disponibles';
+import { SeleccionMaterias } from '../../Services/Estudiantes/seleccion-materias';
+import { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
 @Component({
   selector: 'app-seleccion',
   imports: [],
@@ -10,8 +12,11 @@ import { SeccionesDisponibles } from '../../Services/Estudiantes/secciones-dispo
   styleUrl: './seleccion.scss',
 })
 export class Seleccion {
-    private seccionService = inject(SeccionesDisponibles);
-    private cdRef = inject(ChangeDetectorRef);
+
+  private seccionService = inject(SeccionesDisponibles);
+  private cdRef = inject(ChangeDetectorRef);
+
+  
 
   secciones: SeccionItem[] = [];
   cargando = false;
@@ -24,6 +29,7 @@ export class Seleccion {
   cargarSecciones(): void {
     this.cargando = true;
     this.error = '';
+    console.log('Secciones:', this.secciones);
 
     this.seccionService.obtenerSeccionesDisponibles().subscribe({
       next: (secciones) => {
@@ -39,6 +45,27 @@ export class Seleccion {
       },
     });
   }
+  constructor(
+    private seleccionMateria: SeleccionMaterias
+    ) {}
 
+    seleccionarMateria(idSeccion: number): void {
 
+    const item: SeleccionItem = {
+      idSeccion
+    };
+
+    this.seleccionMateria.seleccionarMateria(item).subscribe({
+      next: (respuesta) => {
+        console.log('Materia seleccionada correctamente:', respuesta);
+      },
+      error: (error) => {
+        console.error('Error al seleccionar la materia:', error);
+      }
+    });
+  }
 }
+
+
+
+

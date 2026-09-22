@@ -10,34 +10,6 @@ import { SeccionesDisponibles } from '../../Services/Estudiantes/secciones-dispo
   styleUrl: './horarios.scss',
 })
 export class Horarios {
-    private seccionService = inject(SeccionesDisponibles);
-    private cdRef = inject(ChangeDetectorRef);
-
-  secciones: SeccionItem[] = [];
-  cargando = false;
-  error = '';
-
-  ngOnInit(): void {
-    this.cargarSecciones();
-  }
-
-  cargarSecciones(): void {
-    this.cargando = true;
-    this.error = '';
-
-    this.seccionService.obtenerSeccionesDisponibles().subscribe({
-      next: (secciones) => {
-        this.secciones = secciones;
-        this.cargando = false;
-        this.cdRef.detectChanges();
-      },
-      error: () => {
-        this.secciones = [];
-        this.cargando = false;
-        this.error = 'No se pudieron cargar las secciones.';
-        this.cdRef.detectChanges();
-      },
-    });
-  }
+  
 
 }

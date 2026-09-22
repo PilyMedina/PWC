@@ -12,6 +12,19 @@ import { Router } from '@angular/router';
 export class Home {
 
    menuVisible = false;
+   nombre: string | null = null;
+    apellido: string | null = null;
+
+
+  constructor(private authService: AuthService) {}
+
+  ngOnInit(): void {
+    this.nombre = this.authService.obtenerNombre();
+    this.apellido = this.authService.obtenerApellido();
+
+  }
+
+
 
   toggleMenu(): void {
     this.menuVisible = !this.menuVisible;
@@ -21,7 +34,6 @@ export class Home {
     this.menuVisible = false;
   }
 
-  private authService = inject(AuthService);
   private router = inject(Router);
 
   cerrarSesion(): void {
