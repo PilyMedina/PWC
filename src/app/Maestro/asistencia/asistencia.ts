@@ -3,6 +3,7 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SeccionService } from '../../Services/Admin/Secciones/seccion-service';
 import { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
+import { EstudiantesSecciones } from '../../Services/Maestro/estudiantes-secciones';
 
 interface EstadoAsistencia {
   id: number | string;
@@ -26,6 +27,7 @@ interface EstudianteAsistencia {
 })
 export class Asistencia implements OnInit {
   private seccionService = inject(SeccionService);
+  private estudiantesSeccionesService = inject(EstudiantesSecciones);
   private cdRef = inject(ChangeDetectorRef);
 
   secciones: SeccionItem[] = [];
@@ -70,10 +72,32 @@ export class Asistencia implements OnInit {
     this.error = '';
 
     if (!this.seccionSeleccionada) {
+      this.cargandoEstudiantes = false;
       return;
     }
 
-    this.cargandoEstudiantes = false;
+    this.cargandoEstudiantes = true;
+    this.estudiantesSeccionesService
+      .ObtenerEstudiantesSeccion(Number(this.seccionSeleccionada))
+      .subscribe({
+        next: (estudiantes) => {
+          this.estudiantes = estudiantes.map((estudiante) => ({
+            idEstudiante: estudiante.idEstudiante,
+            matricula: estudiante.matricula,
+            nombre: estudiante.nombre,
+            apellido: estudiante.apellido,
+            estadoId: null,
+          }));
+          this.cargandoEstudiantes = false;
+          this.cdRef.detectChanges();
+        },
+        error: () => {
+          this.estudiantes = [];
+          this.cargandoEstudiantes = false;
+          this.error = 'No se pudieron cargar los estudiantes.';
+          this.cdRef.detectChanges();
+        },
+      });
   }
 
   guardarAsistencia(): void {

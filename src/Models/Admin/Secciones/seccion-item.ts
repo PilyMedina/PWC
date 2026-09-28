@@ -1,5 +1,5 @@
 export interface SeccionItem {
-    id: number;
+    idSeccion: number;
     nombre : string;
     maestro: string;
     horario: string;

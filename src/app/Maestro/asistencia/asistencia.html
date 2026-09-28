@@ -22,7 +22,7 @@
 				>
 					<option [ngValue]="null">Seleccionar sección</option>
                     @for (seccion of secciones; track $index) {
-                        <option  [ngValue]="seccion.id">
+                        <option  [ngValue]="seccion.idSeccion">
                             {{ seccion.nombre }}
                         </option>
                     }
@@ -67,7 +67,7 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr *ngFor="let estudiante of estudiantes">
+					<tr class="student-row" *ngFor="let estudiante of estudiantes">
 						<td data-label="Matrícula">{{ estudiante.matricula }}</td>
 						<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
 						<td data-label="Estado">

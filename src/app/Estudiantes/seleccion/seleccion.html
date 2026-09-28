@@ -33,7 +33,7 @@
             <td colspan="5">No hay secciones disponibles.</td>
           </tr>
         } @else {
-          @for (seccion of secciones; track seccion.id) {
+          @for (seccion of secciones; track seccion.idSeccion) {
             <tr>
               <td>{{ seccion.nombre }}</td>
               <td>{{ seccion.materia }}</td>
@@ -42,7 +42,7 @@
               <td>
                 <button
                   type="button"
-                  (click)="seleccionarMateria(seccion.id)">
+                  (click)="seleccionarMateria(seccion.idSeccion)">
                   Seleccionar materia
                 </button>
               </td>

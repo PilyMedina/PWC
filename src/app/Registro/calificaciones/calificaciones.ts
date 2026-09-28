@@ -48,14 +48,14 @@ export class Calificaciones {
 
   get seccionActual(): string {
     const seccion = this.secciones.find(
-      (item) => String(item.id) === String(this.seccionSeleccionada),
+      (item) => String(item.idSeccion) === String(this.seccionSeleccionada),
     );
     return seccion?.nombre ?? 'Seleccione una sección';
   }
 
   get maestroActual(): string {
     const seccion = this.secciones.find(
-      (item) => String(item.id) === String(this.seccionSeleccionada),
+      (item) => String(item.idSeccion) === String(this.seccionSeleccionada),
     );
     return seccion?.maestro ?? 'Maestro por definir';
   }

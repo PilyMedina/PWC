@@ -52,7 +52,7 @@
           <option value="">
             {{ !ofertaSeleccionada ? 'Seleccione una oferta primero' : secciones.length ? 'Seleccione una sección' : 'Sin secciones disponibles' }}
           </option>
-          <option *ngFor="let seccion of secciones" [value]="seccion.id">
+          <option *ngFor="let seccion of secciones" [value]="seccion.idSeccion">
             {{ seccion.nombre }}
           </option>
         </select>

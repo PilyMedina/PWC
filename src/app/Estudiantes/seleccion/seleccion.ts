@@ -29,14 +29,24 @@ export class Seleccion {
   cargarSecciones(): void {
     this.cargando = true;
     this.error = '';
-    console.log('Secciones:', this.secciones);
 
     this.seccionService.obtenerSeccionesDisponibles().subscribe({
       next: (secciones) => {
         this.secciones = secciones;
+            console.log('Secciones:', this.secciones);
+
         this.cargando = false;
         this.cdRef.detectChanges();
       },
+//       next: (secciones) => {
+//   console.log('RESPUESTA DEL BACKEND:', secciones);
+//   console.log('PRIMERA SECCIÓN:', secciones[0]);
+
+//   this.secciones = secciones;
+
+//   this.cargando = false;
+//   this.cdRef.detectChanges();
+// },
       error: () => {
         this.secciones = [];
         this.cargando = false;
@@ -49,21 +59,41 @@ export class Seleccion {
     private seleccionMateria: SeleccionMaterias
     ) {}
 
-    seleccionarMateria(idSeccion: number): void {
+  //   seleccionarMateria(idSeccion: number): void {
 
-    const item: SeleccionItem = {
-      idSeccion
-    };
+  //   const item: SeleccionItem = {
+  //     idSeccion
+  //   };
 
-    this.seleccionMateria.seleccionarMateria(item).subscribe({
-      next: (respuesta) => {
-        console.log('Materia seleccionada correctamente:', respuesta);
-      },
-      error: (error) => {
-        console.error('Error al seleccionar la materia:', error);
-      }
-    });
-  }
+  //   this.seleccionMateria.seleccionarMateria(item).subscribe({
+  //     next: (respuesta) => {
+  //       console.log('Materia seleccionada correctamente:', respuesta);
+  //     },
+  //     error: (error) => {
+  //       console.error('Error al seleccionar la materia:', error);
+  //     }
+  //   });
+  // }
+ seleccionarMateria(idSeccion: number): void {
+
+console.log('ID DE SECCIÓN:', idSeccion);
+
+const item: SeleccionItem = {
+idSeccion
+};
+
+console.log('BODY DEL POST:', item);
+
+this.seleccionMateria.seleccionarMateria(item).subscribe({
+next: (respuesta) => {
+console.log('Materia seleccionada correctamente:', respuesta);
+},
+error: (error) => {
+console.error('Error al seleccionar la materia:', error);
+}
+});
+
+}
 }
 
 

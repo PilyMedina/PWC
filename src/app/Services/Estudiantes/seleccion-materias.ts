@@ -12,10 +12,8 @@ export class SeleccionMaterias {
       constructor(private http: HttpClient) {}
 
       seleccionarMateria(item: SeleccionItem): Observable<any> {
-      return this.http.post(this.apiUrl,item);
+      return this.http.post(this.apiUrl,item, {responseType: 'text'});
       }
 
-
-
-
+    
 }

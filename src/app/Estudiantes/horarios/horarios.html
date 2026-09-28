@@ -11,37 +11,37 @@
 
       <thead>
         <tr>
-          <th>Nombre</th>
+          <th>Seccion</th>
           <th>Materia</th>
-          <th>Horario</th>
           <th>Maestro</th>
+          <th>Horario</th>
         </tr>
       </thead>
 
-      <!-- <tbody>
+      <tbody>
         @if (cargando) {
           <tr>
-            <td colspan="4">Cargando secciones...</td>
+            <td colspan="4">Cargando horario...</td>
           </tr>
         } @else if (error) {
           <tr>
             <td colspan="4">{{ error }}</td>
           </tr>
-        } @else if (!secciones.length) {
+        } @else if (!horarios.length) {
           <tr>
-            <td colspan="4">No hay secciones disponibles.</td>
+            <td colspan="4">No hay horario de clases para mostrar.</td>
           </tr>
         } @else {
-          @for (seccion of secciones; track seccion.id) {
+          @for (horario of horarios; track horario.idSeccion) {
             <tr>
-              <td>{{ seccion.nombre }}</td>
-              <td>{{ seccion.materia }}</td>
-              <td>{{ seccion.horario }}</td>
-              <td>{{ seccion.maestro }}</td>
+              <td>{{ horario.nombreSeccion }}</td>
+              <td>{{ horario.materia}}</td>
+              <td>{{ horario.maestro}}</td>
+              <td>{{ horario.horario }}</td>
             </tr>
           }
-        } -->
-      <!-- </tbody> -->
+        } 
+       </tbody>
 
     </table>
 

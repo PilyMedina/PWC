@@ -137,6 +137,14 @@
 	color: #334155;
 }
 
+.attendance-table .student-row:nth-child(even) {
+	background: #f8faff;
+}
+
+.attendance-table .student-row:hover {
+	background: #eef4ff;
+}
+
 .empty-state,
 .status-message {
 	padding: 20px;

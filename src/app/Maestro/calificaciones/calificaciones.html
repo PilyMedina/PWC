@@ -20,8 +20,8 @@
 				[disabled]="cargandoSecciones"
 			>
 				<option [ngValue]="null">Seleccionar sección</option>
-				@for (seccion of secciones; track seccion.id) {
-					<option [ngValue]="seccion.id">{{ seccion.nombre }}</option>
+				@for (seccion of secciones; track seccion.idSeccion) {
+					<option [ngValue]="seccion.idSeccion">{{ seccion.nombre }}</option>
 				}
 			</select>
 		</label>

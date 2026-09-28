@@ -18,14 +18,14 @@
 		</section>
 	} @else {
 		<section class="sections-grid" aria-label="Lista de secciones">
-			@for (seccion of secciones; track seccion.id) {
+			@for (seccion of secciones; track seccion.idSeccion) {
 				<article class="section-card">
 					<div class="section-card-header">
 						<div>
 							<span class="section-label">Sección</span>
 							<h2>{{ seccion.nombre }}</h2>
 						</div>
-						<span class="section-id">#{{ seccion.id }}</span>
+						<span class="section-id">#{{ seccion.idSeccion }}</span>
 					</div>
 
 					<dl class="section-details">

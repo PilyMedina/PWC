@@ -3,6 +3,7 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SeccionService } from '../../Services/Admin/Secciones/seccion-service';
 import { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
+import { EstudiantesSecciones } from '../../Services/Maestro/estudiantes-secciones';
 
 interface EstudianteCalificacion {
   idEstudiante: number | string;
@@ -22,6 +23,7 @@ interface EstudianteCalificacion {
 })
 export class Calificaciones implements OnInit {
   private seccionService = inject(SeccionService);
+  private estudiantesSeccionesService = inject(EstudiantesSecciones);
   private cdRef = inject(ChangeDetectorRef);
 
   secciones: SeccionItem[] = [];
@@ -37,6 +39,7 @@ export class Calificaciones implements OnInit {
 
   ngOnInit(): void {
     this.cargarSecciones();
+  
   }
 
   cargarSecciones(): void {
@@ -57,16 +60,56 @@ export class Calificaciones implements OnInit {
       },
     });
   }
+ cambiarSeccion(): void {
+  this.estudiantes = [];
+  this.error = '';
 
-  cambiarSeccion(): void {
-    this.estudiantes = [];
-    this.error = '';
-
-    if (!this.seccionSeleccionada) {
-      return;
-    }
-
+  if (!this.seccionSeleccionada) {
     this.cargandoEstudiantes = false;
+    return;
+  }
+
+  this.cargandoEstudiantes = true;
+
+  const idSeccion = Number(this.seccionSeleccionada);
+
+  this.estudiantesSeccionesService
+    .ObtenerEstudiantesSeccion(idSeccion)
+    .subscribe({
+      next: (estudiantes) => {
+        console.log('Estudiantes recibidos:', estudiantes);
+
+        // this.estudiantes = estudiantes.map((estudiante) => ({
+        //   idEstudiante: estudiante.IdEstudiante,
+        //   matricula: estudiante.Matricula,
+        //   nombre: estudiante.Nombre,
+        //   apellido: estudiante.Apellido,
+        //   primeraCalificacion: null,
+        //   segundaCalificacion: null,
+        // }));
+
+         this.estudiantes = estudiantes.map((estudiante) => ({
+      idEstudiante: estudiante.idEstudiante,
+      matricula: estudiante.matricula,
+      nombre: estudiante.nombre,
+      apellido: estudiante.apellido,
+      primeraCalificacion: null,
+      segundaCalificacion:  null,
+    }));
+
+        this.cargandoEstudiantes = false;
+        this.cdRef.detectChanges();
+      },
+
+      error: (error) => {
+        console.error('Error al obtener estudiantes:', error);
+
+        this.estudiantes = [];
+        this.cargandoEstudiantes = false;
+        this.error = 'No se pudieron cargar los estudiantes.';
+        this.cdRef.detectChanges();
+      },
+    });
   }
 
   obtenerTotal(estudiante: EstudianteCalificacion): number | null {
