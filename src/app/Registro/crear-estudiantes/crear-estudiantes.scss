@@ -258,12 +258,93 @@
   transform: translateY(-1px);
 }
 
+.success-overlay {
+  @extend .error-overlay;
+  animation: success-overlay-in 0.2s ease-out;
+}
+
+.success-modal {
+  @extend .error-modal;
+  border-color: #c7ead8;
+  animation: success-modal-in 0.25s ease-out;
+}
+
+.success-modal-close {
+  @extend .error-modal-close;
+}
+
+.success-modal-close:hover,
+.success-modal-close:focus-visible {
+  background: #effbf4;
+  color: #16834f;
+  outline: none;
+}
+
+.success-icon {
+  @extend .error-icon;
+  background: #effbf4;
+  color: #16834f;
+}
+
+.success-modal h2 {
+  margin: 0;
+  color: #14213d;
+  font-size: 1.35rem;
+}
+
+.success-modal p {
+  margin: 12px 0 24px;
+  color: #475569;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.success-modal-action {
+  min-width: 120px;
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 22px;
+  background: #16834f;
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.success-modal-action:hover,
+.success-modal-action:focus-visible {
+  background: #11663d;
+  outline: none;
+  transform: translateY(-1px);
+}
+
 @keyframes error-overlay-in {
   from {
     opacity: 0;
   }
   to {
     opacity: 1;
+  }
+}
+
+@keyframes success-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes success-modal-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -47%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
   }
 }
 
@@ -298,7 +379,8 @@
     grid-template-columns: 1fr;
   }
 
-  .error-modal {
+  .error-modal,
+  .success-modal {
     padding: 34px 22px 26px;
   }
 }

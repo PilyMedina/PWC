@@ -5,6 +5,8 @@ import { RouterLink } from '@angular/router';
 import {inject} from '@angular/core';
 import { EstudianteService } from '../../Services/Registro/Estudiante/estudiante-service';
 import { BuscarEstudianteItem } from '../../../Models/Registro/Estudiante/buscar-estudiante-item';
+import { ChangeDetectorRef } from '@angular/core';
+import { VerEstudiante } from '../ver-estudiante/ver-estudiante';
 interface Estudiante {
   matricula: string;
   nombre: string;
@@ -17,7 +19,7 @@ interface Estudiante {
 @Component({
   selector: 'app-todos-estudiantes',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, VerEstudiante],
   templateUrl: './todos-estudiantes.html',
   styleUrl: './todos-estudiantes.scss',
 })
@@ -26,10 +28,20 @@ export class TodosEstudiantes {
   seleccionados = new Set<string>();
 
      private estudianteService = inject(EstudianteService);
+     private cdr = inject(ChangeDetectorRef);
 
   filtro = '';
 
   estudiantes : BuscarEstudianteItem[] = [];
+  estudianteSeleccionadoId: number | null = null;
+
+  verEstudiante(idEstudiante: number): void {
+    this.estudianteSeleccionadoId = idEstudiante;
+  }
+
+  cerrarDetalleEstudiante(): void {
+    this.estudianteSeleccionadoId = null;
+  }
 
   
 
@@ -45,6 +57,7 @@ export class TodosEstudiantes {
     this.estudianteService.buscarEstudiantes(texto).subscribe({
       next: (resultado) => {
         this.estudiantes = resultado;
+        this.cdr.detectChanges()
       },
       error: (error) => {
         console.error('Error al buscar estudiantes:', error);

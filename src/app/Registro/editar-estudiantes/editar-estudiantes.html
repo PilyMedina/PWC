@@ -1,1 +1,242 @@
-<p>editar-estudiantes works!</p>
+<div class="student-page">
+  <a class="back-button" [routerLink]="['/registro/casa/buscar-estudiante']" aria-label="Volver a todos los estudiantes">
+    <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false">
+      <path d="M19 12H5m0 0 7 7m-7-7 7-7" />
+    </svg>
+  </a>
+
+  <header class="page-header">
+    <div>
+      <h1>Editar estudiante</h1>
+      <p>Actualiza la información personal y académica del estudiante.</p>
+    </div>
+    <span class="header-pill">Actualización</span>
+  </header>
+
+  <main class="content-grid">
+    <section class="card form-card" aria-labelledby="student-form-title">
+      <div class="card-header">
+        <div>
+          <h2 id="student-form-title">Datos del estudiante</h2>
+          <p>Modifica los campos necesarios y guarda los cambios.</p>
+        </div>
+      </div>
+
+      @if (cargando) {
+        <p class="status-message loading-message" role="status">
+          Cargando datos del estudiante...
+        </p>
+      }
+
+      <form class="student-form" [formGroup]="estudianteForm" (ngSubmit)="guardarCambios()">
+        <fieldset class="form-fields" [disabled]="cargando || guardando">
+          <div class="field-row">
+            <label class="field" for="matricula">
+              <span>Matrícula</span>
+              <input
+                id="matricula"
+                type="text"
+                formControlName="matricula"
+                placeholder="Ej. 20241001"
+                required
+              />
+            </label>
+
+            <label class="field" for="nombre">
+              <span>Nombre</span>
+              <input
+                id="nombre"
+                type="text"
+                formControlName="nombre"
+                placeholder="Ej. María"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="apellido">
+              <span>Apellido</span>
+              <input
+                id="apellido"
+                type="text"
+                formControlName="apellido"
+                placeholder="Ej. Pérez"
+                required
+              />
+            </label>
+
+            <label class="field" for="sexo">
+              <span>Sexo</span>
+              <select id="sexo" formControlName="sexo" required>
+                <option value="">Seleccione</option>
+                <option value="F">F</option>
+                <option value="M">M</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="fechaNacimiento">
+              <span>Fecha de nacimiento</span>
+              <input
+                id="fechaNacimiento"
+                type="date"
+                formControlName="fechaNacimiento"
+                required
+              />
+            </label>
+
+            <label class="field" for="correo">
+              <span>Correo</span>
+              <input
+                id="correo"
+                type="email"
+                formControlName="correo"
+                placeholder="ejemplo@correo.com"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="telefono">
+              <span>Teléfono</span>
+              <input
+                id="telefono"
+                type="tel"
+                formControlName="telefono"
+                placeholder="Ej. 8091234567"
+                required
+              />
+            </label>
+
+            <label class="field" for="cedula">
+              <span>Cédula</span>
+              <input
+                id="cedula"
+                type="text"
+                formControlName="cedula"
+                placeholder="Ej. 40212345678"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="direccion">
+              <span>Dirección</span>
+              <input
+                id="direccion"
+                type="text"
+                formControlName="direccion"
+                placeholder="Calle, sector y ciudad"
+                required
+              />
+            </label>
+
+            <label class="field" for="departamento">
+              <span>Departamento</span>
+              <input
+                id="departamento"
+                type="text"
+                formControlName="departamento"
+                required
+              />
+            </label>
+            <label class="field" for="idDepartamento">
+              <span>ID del departamento</span>
+              <input
+                id="idDepartamento"
+                type="text"
+                formControlName="idDepartamento"
+                required
+              />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="lugarEstudiosAnteriores">
+              <span>Lugar de estudios anteriores</span>
+              <input
+                id="lugarEstudiosAnteriores"
+                type="text"
+                formControlName="lugarEstudiosAnteriores"
+                placeholder="Ej. Colegio San José"
+              />
+            </label>
+
+            <label class="field" for="estudiosAnteriores">
+              <span>Estudios anteriores</span>
+              <input
+                id="estudiosAnteriores"
+                type="text"
+                formControlName="estudiosAnteriores"
+                placeholder="Ej. Secundaria"
+              />
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label class="field" for="nombreMadre">
+              <span>Nombre de la madre</span>
+              <input
+                id="nombreMadre"
+                type="text"
+                formControlName="nombreMadre"
+                placeholder="Ej. Ana Gómez"
+              />
+            </label>
+
+            <label class="field" for="nombrePadre">
+              <span>Nombre del padre</span>
+              <input
+                id="nombrePadre"
+                type="text"
+                formControlName="nombrePadre"
+                placeholder="Ej. Juan Pérez"
+              />
+            </label>
+          </div>
+        </fieldset>
+
+        <div class="actions">
+          <button
+            class="btn btn-primary"
+            type="submit"
+            [disabled]="cargando || guardando"
+          >
+            {{ guardando ? 'Guardando...' : 'Guardar cambios' }}
+          </button>
+          <button class="btn btn-secondary" type="button" [routerLink]="['/registro/casa/buscar-estudiante']">
+            Volver
+          </button>
+        </div>
+      </form>
+    </section>
+  </main>
+</div>
+
+@if (mensajeError || mensajeExito) {
+  <div class="feedback-modal-overlay" role="presentation">
+    <section
+      class="feedback-modal"
+      [class.feedback-modal-error]="mensajeError"
+      [class.feedback-modal-success]="mensajeExito"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="feedback-title"
+      aria-describedby="feedback-message"
+    >
+      <h2
+        id="feedback-title"
+        [class.feedback-error-title]="mensajeError"
+        [class.feedback-success-title]="mensajeExito"
+      >
+        {{ mensajeError ? 'Ha ocurrido un error' : '¡Actualización exitosa!' }}
+      </h2>
+      <p id="feedback-message">{{ mensajeError || mensajeExito }}</p>
+      <button type="button" class="btn btn-primary" (click)="cerrarModal()">Cerrar</button>
+    </section>
+  </div>
+}

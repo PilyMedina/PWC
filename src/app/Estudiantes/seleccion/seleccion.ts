@@ -21,6 +21,8 @@ export class Seleccion {
   secciones: SeccionItem[] = [];
   cargando = false;
   error = '';
+  modal: 'success' | 'duplicate' | 'error' | 'deleted' | 'delete-error' | null = null;
+  procesandoEliminacion = false;
 
   ngOnInit(): void {
     this.cargarSecciones();
@@ -59,21 +61,7 @@ export class Seleccion {
     private seleccionMateria: SeleccionMaterias
     ) {}
 
-  //   seleccionarMateria(idSeccion: number): void {
-
-  //   const item: SeleccionItem = {
-  //     idSeccion
-  //   };
-
-  //   this.seleccionMateria.seleccionarMateria(item).subscribe({
-  //     next: (respuesta) => {
-  //       console.log('Materia seleccionada correctamente:', respuesta);
-  //     },
-  //     error: (error) => {
-  //       console.error('Error al seleccionar la materia:', error);
-  //     }
-  //   });
-  // }
+  
  seleccionarMateria(idSeccion: number): void {
 
 console.log('ID DE SECCIÓN:', idSeccion);
@@ -87,12 +75,50 @@ console.log('BODY DEL POST:', item);
 this.seleccionMateria.seleccionarMateria(item).subscribe({
 next: (respuesta) => {
 console.log('Materia seleccionada correctamente:', respuesta);
+this.modal = 'success';
+this.cdRef.detectChanges();
 },
 error: (error) => {
 console.error('Error al seleccionar la materia:', error);
+const mensaje = this.obtenerMensajeError(error).toLowerCase();
+this.modal = mensaje.includes('Esta materia ya esta seleccionada')
+  ? 'duplicate'
+  : 'error';
+  this.cdRef.detectChanges();
 }
 });
 
+}
+
+eliminarMateria(idSeccion: number): void {
+  this.procesandoEliminacion = true;
+  this.seleccionMateria.EliminarMateria(idSeccion).subscribe({
+    next: () => {
+      this.procesandoEliminacion = false;
+      this.modal = 'deleted';
+      this.cdRef.detectChanges();
+    },
+    error: (error) => {
+      console.error('Error al eliminar la materia:', error);
+      this.procesandoEliminacion = false;
+      this.modal = 'delete-error';
+      this.cdRef.detectChanges();
+    },
+  });
+}
+
+cerrarModal(): void {
+  if (!this.procesandoEliminacion) {
+    this.modal = null;
+  }
+}
+
+private obtenerMensajeError(error: any): string {
+  if (typeof error?.error === 'string') {
+    return error.error;
+  }
+
+  return error?.error?.message ?? error?.message ?? '';
 }
 }
 

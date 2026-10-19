@@ -1,0 +1,71 @@
+<div class="student-modal-overlay" (click)="cerrarModal()">
+  <section
+    class="student-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="student-modal-title"
+    (click)="$event.stopPropagation()"
+  >
+    <button
+      class="close-button"
+      type="button"
+      aria-label="Cerrar información del estudiante"
+      (click)="cerrarModal()"
+    >
+      <span aria-hidden="true">&times;</span>
+    </button>
+
+    <header class="modal-header">
+      <span class="modal-kicker">Ficha del estudiante</span>
+      <h2 id="student-modal-title">
+        {{ estudiante ? estudiante.nombre + ' ' + estudiante.apellido : 'Información del estudiante' }}
+      </h2>
+    </header>
+
+    @if (cargando) {
+      <p class="modal-status" role="status">Cargando información...</p>
+    } @else if (mensajeError) {
+      <p class="modal-error" role="alert">{{ mensajeError }}</p>
+    } @else if (estudiante) {
+      <div class="student-details">
+        <section class="details-group" aria-labelledby="personal-details-title">
+          <h3 id="personal-details-title">Información personal</h3>
+          <dl>
+           
+            <div><dt>Matrícula</dt><dd>{{ estudiante.matricula || 'No especificado' }}</dd></div>
+            <div><dt>Nombre</dt><dd>{{ estudiante.nombre }} {{ estudiante.apellido }}</dd></div>
+            <div><dt>Cédula</dt><dd>{{ estudiante.cedula || 'No especificado' }}</dd></div>
+            <div><dt>Sexo</dt><dd>{{ estudiante.sexo || 'No especificado' }}</dd></div>
+            <div>
+              <dt>Fecha de nacimiento</dt>
+              <dd>
+                {{ estudiante.fechaNacimiento ? (estudiante.fechaNacimiento | date:'dd/MM/yyyy') : 'No especificado' }}
+              </dd>
+            </div>
+            <div><dt>Correo</dt><dd>{{ estudiante.correo || 'No especificado' }}</dd></div>
+            <div><dt>Teléfono</dt><dd>{{ estudiante.telefono || 'No especificado' }}</dd></div>
+            <div><dt>Dirección</dt><dd>{{ estudiante.direccion || 'No especificado' }}</dd></div>
+            <div><dt>Departamento</dt><dd>{{ estudiante.departamento || 'No especificado' }}</dd></div>
+           
+          </dl>
+        </section>
+
+        <section class="details-group" aria-labelledby="academic-details-title">
+          <h3 id="academic-details-title">Información académica</h3>
+          <dl>
+            <div><dt>Estudios anteriores</dt><dd>{{ estudiante.estudiosAnteriores || 'No especificado' }}</dd></div>
+            <div><dt>Lugar de estudios anteriores</dt><dd>{{ estudiante.lugarEstudiosAnteriores || 'No especificado' }}</dd></div>
+          </dl>
+        </section>
+
+        <section class="details-group" aria-labelledby="family-details-title">
+          <h3 id="family-details-title">Información familiar</h3>
+          <dl>
+            <div><dt>Nombre de la madre</dt><dd>{{ estudiante.nombreMadre || 'No especificado' }}</dd></div>
+            <div><dt>Nombre del padre</dt><dd>{{ estudiante.nombrePadre || 'No especificado' }}</dd></div>
+          </dl>
+        </section>
+      </div>
+    }
+  </section>
+</div>

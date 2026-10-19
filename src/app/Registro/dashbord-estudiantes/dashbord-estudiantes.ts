@@ -36,13 +36,8 @@ export class DashbordEstudiantes {
       label: 'Todos los estudiantes',
       icon: 'list',
       route: 'todos'
-    },
-    {
-      key: 'editar',
-      label: 'Editar estudiante',
-      icon: 'edit',
-      route: 'editar-estudiante'
     }
+    
   ];
 
 }

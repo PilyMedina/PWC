@@ -14,14 +14,11 @@
           (keyup.enter)="buscar()"
         />
       </label>
+      <button class="action-button button-search" type="button" (click)="buscar()">
+        <span class="material-icons">search</span>
+        Buscar
+      </button>
     </div>
-    <button
-  type="button"
-  (click)="buscar()"
->
-  <span class="material-icons">search</span>
-  Buscar
-</button>
     <div class="results-card">
       <div class="results-header">
         <h3>Resultados</h3>
@@ -41,6 +38,26 @@
             <p><strong>Correo:</strong> {{ estudiante.correo }}</p>
             <p><strong>Teléfono:</strong> {{ estudiante.telefono }}</p>
           </div>
+
+          <div class="card-actions">
+            <button
+              class="file-button details-button"
+              type="button"
+              (click)="verEstudiante(estudiante.idEstudiante)"
+              [attr.aria-label]="'Ver toda la información de ' + estudiante.nombre + ' ' + estudiante.apellido"
+            >
+              <span class="material-icons" aria-hidden="true">visibility</span>
+              Ver todo
+            </button>
+            <a
+              class="file-button edit-button"
+              [routerLink]="['../editar-estudiantes', estudiante.idEstudiante]"
+              [attr.aria-label]="'Editar estudiante ' + estudiante.nombre + ' ' + estudiante.apellido"
+            >
+              <span class="material-icons" aria-hidden="true">edit</span>
+              Editar
+            </a>
+          </div>
         </article>
       </div>
 
@@ -53,3 +70,10 @@
     </div>
   </div>
 </section>
+
+@if (estudianteSeleccionadoId !== null) {
+  <app-ver-estudiante
+    [idEstudiante]="estudianteSeleccionadoId"
+    (cerrar)="cerrarDetalleEstudiante()"
+  />
+}

@@ -3,7 +3,7 @@ import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SeccionService } from '../../Services/Admin/Secciones/seccion-service';
 import { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
-import { EstudiantesSecciones } from '../../Services/Maestro/estudiantes-secciones';
+import { EstudiantesSecciones } from '../../Services/Maestro/Secciones/estudiantes-secciones';
 
 interface EstudianteCalificacion {
   idEstudiante: number | string;
@@ -112,45 +112,88 @@ export class Calificaciones implements OnInit {
     });
   }
 
-  obtenerTotal(estudiante: EstudianteCalificacion): number | null {
-    if (estudiante.primeraCalificacion === null || estudiante.segundaCalificacion === null) {
-      return null;
-    }
+ obtenerTotal(estudiante: EstudianteCalificacion): number | null {
+  const primera = estudiante.primeraCalificacion;
+  const segunda = estudiante.segundaCalificacion;
 
-    return estudiante.primeraCalificacion + estudiante.segundaCalificacion;
+  // Si no hay ninguna calificación todavía
+  if (primera === null && segunda === null) {
+    return null;
   }
 
-  guardarCalificaciones(): void {
-    if (!this.seccionSeleccionada) {
-      this.mostrarModal('error', 'Selecciona una sección antes de guardar las calificaciones.');
-      return;
-    }
-
-    if (!this.estudiantes.length) {
-      this.mostrarModal('error', 'No hay estudiantes disponibles para registrar calificaciones.');
-      return;
-    }
-
-    if (this.estudiantes.some((estudiante) => this.obtenerTotal(estudiante) === null)) {
-      this.mostrarModal('error', 'Completa la primera y segunda calificación de cada estudiante.');
-      return;
-    }
-
-    this.guardando = true;
-    this.mostrarModal('success', 'Las calificaciones están listas para enviarse cuando exista el servicio de guardado.');
-    this.guardando = false;
-    this.cdRef.detectChanges();
+  // Si solamente existe la primera
+  if (primera !== null && segunda === null) {
+    return primera;
   }
 
-  cerrarModal(): void {
-    this.modalVisible = false;
-    this.modalMensaje = '';
+  // Si solamente existe la segunda
+  if (primera === null && segunda !== null) {
+    return segunda;
   }
 
-  private mostrarModal(tipo: 'error' | 'success', mensaje: string): void {
-    this.modalTipo = tipo;
-    this.modalMensaje = mensaje;
-    this.modalVisible = true;
+  // Si existen ambas
+  return primera! + segunda!;
+}
+
+
+guardarCalificaciones(): void {
+
+  if (!this.seccionSeleccionada) {
+    this.mostrarModal(
+      'error',
+      'Selecciona una sección antes de guardar las calificaciones.'
+    );
+    return;
   }
 
+  if (!this.estudiantes.length) {
+    this.mostrarModal(
+      'error',
+      'No hay estudiantes disponibles para registrar calificaciones.'
+    );
+    return;
+  }
+
+  // Al menos una calificación debe estar registrada
+  if (
+    this.estudiantes.some(
+      (estudiante) =>
+        estudiante.primeraCalificacion === null &&
+        estudiante.segundaCalificacion === null
+    )
+  ) {
+    this.mostrarModal(
+      'error',
+      'Registra al menos una calificación para cada estudiante.'
+    );
+    return;
+  }
+
+  this.guardando = true;
+
+  this.mostrarModal(
+    'success',
+    'Las calificaciones están listas para guardarse.'
+  );
+
+  this.guardando = false;
+
+  this.cdRef.detectChanges();
+}
+
+
+cerrarModal(): void {
+  this.modalVisible = false;
+  this.modalMensaje = '';
+}
+
+
+private mostrarModal(
+  tipo: 'error' | 'success',
+  mensaje: string
+): void {
+  this.modalTipo = tipo;
+  this.modalMensaje = mensaje;
+  this.modalVisible = true;
+}
 }

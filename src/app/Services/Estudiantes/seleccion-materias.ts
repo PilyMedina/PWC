@@ -15,5 +15,10 @@ export class SeleccionMaterias {
       return this.http.post(this.apiUrl,item, {responseType: 'text'});
       }
 
-    
+
+      EliminarMateria(inscripcionId: number): Observable<void> {
+  return this.http.delete<void>(
+    `${this.apiUrl}/eliminarSeleccion/${inscripcionId}`
+  );
+}
 }

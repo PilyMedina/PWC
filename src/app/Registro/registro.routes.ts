@@ -8,6 +8,7 @@ import {DashbordEstudiantes} from './dashbord-estudiantes/dashbord-estudiantes'
 import {EditarEstudiantes} from './editar-estudiantes/editar-estudiantes'
 import {TodosEstudiantes} from './todos-estudiantes/todos-estudiantes'
 import {BuscarEstudiante} from './buscar-estudiante/buscar-estudiante'
+import {VerEstudiante} from './ver-estudiante/ver-estudiante'
  import {Casa} from './casa/casa'
 export const REGISTRO_ROUTES: Routes = [
     {
@@ -41,7 +42,7 @@ export const REGISTRO_ROUTES: Routes = [
                         component: CrearEstudiantes,
                     },
                     {
-                        path: 'editar-estudiantes',
+                        path: 'editar-estudiantes/:id',
                         component: EditarEstudiantes,
                     },
                     {
@@ -51,6 +52,10 @@ export const REGISTRO_ROUTES: Routes = [
                     {
                         path: 'buscar-estudiante',
                         component: BuscarEstudiante,
+                    },
+                    {
+                        path: 'ver-estudiante',
+                        component: VerEstudiante,
                     }
 
                 ]

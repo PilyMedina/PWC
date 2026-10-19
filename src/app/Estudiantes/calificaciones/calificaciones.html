@@ -11,38 +11,40 @@
 
       <thead>
         <tr>
-          <th>Código</th>
+          <th>Seccion</th>
           <th>Materia</th>
-          <th>Asignaciones</th>
-          <th>1er Parcial</th>
-          <th>2do Parcial</th>
-          <th>3er Parcial</th>
+          <th>Primer Calificacion</th>
+          <th>Segunda Calificacion</th>
           <th>Total</th>
         </tr>
       </thead>
 
       <tbody>
+        @if (cargando) {
+          <tr>
+            <td colspan="4">Cargando calificaciones...</td>
+          </tr>
+        } @else if (error) {
+          <tr>
+            <td colspan="4">{{ error }}</td>
+          </tr>
+        } @else if (!calificacion.length) {
+          <tr>
+            <td colspan="4">No hay calificaciones para mostrar.</td>
+          </tr>
+        } @else {
+          @for (calificaciones of calificacion; track calificaciones.idCalificacion) {
             <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-      </tbody>
+              <td>{{calificaciones.seccion}}</td>
+              <td>{{ calificaciones.materia}}</td>
+              <td>{{ calificaciones.primerCalificacion}}</td>
+              <td>{{ calificaciones.segundaCalificacion }}</td>
+              <td>{{ calificaciones.calificacionTotal}}</td>
+
+            </tr>
+          }
+        } 
+       </tbody>
 
     </table>
 

@@ -136,5 +136,11 @@ export class Login {
         }
 
       });
+    
   }
+    mostrarPassword = false;
+
+togglePassword(): void {
+  this.mostrarPassword = !this.mostrarPassword;
+}
 }

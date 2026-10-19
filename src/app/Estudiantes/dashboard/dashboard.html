@@ -16,33 +16,16 @@
       <table class="pensum-table">
         <thead>
           <tr>
-            <th>Código</th>
             <th>Materia</th>
           </tr>
         </thead>
 
         <tbody>
-          <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-           <tr>
-            <td>MAT101</td>
-            <td>Matemáticas Básicas</td>
-          </tr>
-          <!-- Las materias se cargarán dinámicamente -->
+          @for (materia of materias; track materia.idPensumMateria) {
+            <tr>
+              <td>{{ materia.nombreMateria }}</td>
+            </tr>
+          }
         </tbody>
       </table>
     </div>
@@ -55,5 +38,7 @@
       <span class="promedio">0.00</span>
     </div>
   </section>
+
+  
 
 </div>

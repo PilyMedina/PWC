@@ -16,83 +16,83 @@
         </div>
       </div>
 
-      <form class="seccion-form" #form="ngForm" (ngSubmit)="guardarSeccion()">
+      <!-- <form class="seccion-form" #form="ngForm" (ngSubmit)="guardarSeccion()"> -->
         <label class="field">
           <span>Nombre de la sección</span>
-          <input
+          <!-- <input
             type="text"
             name="nombre"
             [(ngModel)]="seccionForm.nombre"
             placeholder="Ej. Sección A"
             required
-          />
+          /> -->
         </label>
 
         <label class="field">
           <span>Oferta académica</span>
-          <select name="ofertaId" [(ngModel)]="seccionForm.ofertaId" required>
+          <!-- <select name="ofertaId" [(ngModel)]="seccionForm.ofertaId" required> -->
             <option [ngValue]="null" disabled>Selecciona una oferta</option>
-            <option *ngFor="let oferta of ofertasAcademicas" [ngValue]="oferta.id">
+            <!-- <option *ngFor="let oferta of ofertas" [ngValue]="oferta.id">
               {{ oferta.nombre }}
-            </option>
-          </select>
+            </option> -->
+          <!-- </select> -->
         </label>
 
         <label class="field">
           <span>Maestro</span>
-          <select name="maestroId" [(ngModel)]="seccionForm.maestroId" required>
-            <option [ngValue]="null" disabled>Selecciona un maestro</option>
+          <!-- <select name="maestroId" [(ngModel)]="seccionForm.maestroId" required> -->
+            <!-- <option [ngValue]="null" disabled>Selecciona un maestro</option>
             <option *ngFor="let maestro of maestros" [ngValue]="maestro.id">
               {{ maestro.nombre }}
             </option>
-          </select>
+          </select> -->
         </label>
 
         <label class="field">
           <span>Aula</span>
-          <select name="aulaId" [(ngModel)]="seccionForm.aulaId" required>
+          <!-- <select name="aulaId" [(ngModel)]="seccionForm.aulaId" required>
             <option [ngValue]="null" disabled>Selecciona una aula y su horario</option>
             <option *ngFor="let aula of aulas" [ngValue]="aula.id">
               {{ aula.descripcion }}
             </option>
-          </select>
+          </select> -->
         </label>
 
         <label class="field">
           <span>Materia</span>
-          <select name="materiaId" [(ngModel)]="seccionForm.materiaId" required>
+          <!-- <select name="materiaId" [(ngModel)]="seccionForm.materiaId" required>
             <option [ngValue]="null" disabled>Selecciona una materia</option>
             <option *ngFor="let materia of materias" [ngValue]="materia.id">
               {{ materia.nombre }}
             </option>
-          </select>
+          </select> -->
         </label>
 
         <label class="field">
           <span>Estado de la sección</span>
-          <select name="estado" [(ngModel)]="seccionForm.estado" required>
+          <!-- <select name="estado" [(ngModel)]="seccionForm.estado" required>
             <option value="Abierta">Abierta</option>
             <option value="Cerrada">Cerrada</option>
-          </select>
+          </select> -->
         </label>
 
         <label class="field">
           <span>Cupo máximo de estudiantes</span>
-          <input
+          <!-- <input
             type="number"
             name="cupoMaximo"
             [(ngModel)]="seccionForm.cupoMaximo"
             min="1"
             placeholder="Ej. 30"
             required
-          />
+          /> -->
         </label>
 
         <div class="actions">
-          <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Guardar sección</button>
-          <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">Limpiar</button>
+          <!-- <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Guardar sección</button>
+          <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">Limpiar</button> -->
         </div>
-      </form>
+      <!-- </form> -->
     </div>
 
     <aside class="card overview-card">
@@ -105,22 +105,22 @@
 
       <label class="field">
         <span>Oferta académica</span>
-        <select name="selectedOferta" [(ngModel)]="selectedOfertaId" (change)="seleccionarOferta(selectedOfertaId)">
+        <!-- <select name="selectedOferta" [(ngModel)]="selectedOfertaId" (change)="seleccionarOferta(selectedOfertaId)">
           <option [ngValue]="null" disabled>Selecciona una oferta</option>
           <option *ngFor="let oferta of ofertasAcademicas" [ngValue]="oferta.id">
             {{ oferta.nombre }}
           </option>
-        </select>
+        </select> -->
       </label>
 
-      <div class="secciones-list" *ngIf="selectedOfertaId !== null && secciones.length > 0">
+      <!-- <div class="secciones-list" *ngIf="selectedOfertaId !== null && secciones.length > 0">
         <h3>Secciones</h3>
-        <div class="seccion-item" *ngFor="let seccion of secciones">
+        <div class="seccion-item" *ngFor="let seccion of secciones"> -->
           <div>
-            <strong>{{ seccion.nombre }}</strong>
-            <p>Estado: {{ seccion.estado }}</p>
+            <!-- <strong>{{ seccion.nombre }}</strong>
+            <p>Estado: {{ seccion.estado }}</p> -->
           </div>
-          <span>Cupo: {{ seccion.cupoMaximo }}</span>
+          <!-- <span>Cupo: {{ seccion.cupoMaximo }}</span>
         </div>
       </div>
 
@@ -129,4 +129,4 @@
       </div>
     </aside>
   </section>
-</div>
+</div> -->

@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpClientModule } from '@angular/common/http';
-
+import { OfertaAcademicaService } from '../../Services/Admin/Ofertas/oferta-academica-service';
+import { OfertaItem } from '../../../Models/Admin/OfertaAcademica/oferta-item';
 @Component({
   selector: 'app-seccion',
   standalone: true,
@@ -13,156 +14,35 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
 export class Seccion implements OnInit {
   private http = inject(HttpClient);
 
-  ofertasAcademicas: Array<{ id: number; nombre: string }> = [];
-  maestros: Array<{ id: number; nombre: string }> = [];
-  aulas: Array<{ id: number; descripcion: string }> = [];
-  materias: Array<{ id: number; nombre: string }> = [];
-  secciones: Array<{
-    id: number;
-    nombre: string;
-    estado: string;
-    cupoMaximo: number;
-  }> = [];
+ ofertas: OfertaItem[] = [];
+ cargando: boolean = true;
+  errorMensaje: string = '';
 
-  selectedOfertaId: number | null = null;
+  constructor(private ofertaAcademicaService: OfertaAcademicaService) {}
 
-  seccionForm = {
-    nombre: '',
-    ofertaId: null as number | null,
-    maestroId: null as number | null,
-    aulaId: null as number | null,
-    materiaId: null as number | null,
-    estado: 'Abierta',
-    cupoMaximo: null as number | null,
-  };
-
+ 
   ngOnInit(): void {
     this.cargarDatosIniciales();
+    this.cargarOfertaAcademica();
   }
 
   cargarDatosIniciales(): void {
-    this.cargarOfertasAcademicas();
-    this.cargarMaestros();
-    this.cargarAulas();
-    this.cargarMaterias();
+    this.cargarOfertaAcademica();
+   
   }
 
-  cargarOfertasAcademicas(): void {
-    // Reemplazar '/api/ofertas' con la ruta real de tu backend.
-    this.http.get<Array<{ id: number; nombre: string }>>('/api/ofertas').subscribe({
+  cargarOfertaAcademica(): void {
+    this.ofertaAcademicaService.obteneroferta().subscribe({
       next: (data) => {
-        this.ofertasAcademicas = data;
+        this.ofertas = data;
+        this.cargando = false;
       },
-      error: (err) => {
-        console.error('Error al cargar ofertas acad�micas:', err);
-      },
-    });
-  }
-
-  cargarMaestros(): void {
-    // Reemplazar '/api/maestros' con la ruta real de tu backend.
-    this.http.get<Array<{ id: number; nombre: string }>>('/api/maestros').subscribe({
-      next: (data) => {
-        this.maestros = data;
-      },
-      error: (err) => {
-        console.error('Error al cargar maestros:', err);
+      error: (error) => {
+        this.errorMensaje = 'Hubo un error al cargar sus ofertas';
+        this.cargando = false;
+        console.error('Error: ', error);
       },
     });
-  }
-
-  cargarAulas(): void {
-    // Reemplazar '/api/horarios' con la ruta real de tu backend.
-    this.http.get<Array<{ id: number; descripcion: string }>>('/api/horarios').subscribe({
-      next: (data) => {
-        this.aulas = data;
-      },
-      error: (err) => {
-        console.error('Error al cargar horarios:', err);
-      },
-    });
-  }
-
-  cargarMaterias(): void {
-    // Reemplazar '/api/materias' con la ruta real de tu backend.
-    this.http.get<Array<{ id: number; nombre: string }>>('/api/materias').subscribe({
-      next: (data) => {
-        this.materias = data;
-      },
-      error: (err) => {
-        console.error('Error al cargar materias:', err);
-      },
-    });
-  }
-
-  cargarSeccionesPorOferta(ofertaId: number): void {
-    // Reemplazar '/api/ofertas/{id}/secciones' con la ruta real de tu backend.
-    this.http
-      .get<Array<{ id: number; nombre: string; estado: string; cupoMaximo: number }>>(
-        `/api/ofertas/${ofertaId}/secciones`
-      )
-      .subscribe({
-        next: (data) => {
-          this.secciones = data;
-        },
-        error: (err) => {
-          console.error('Error al cargar secciones de la oferta:', err);
-          this.secciones = [];
-        },
-      });
-  }
-
-  seleccionarOferta(ofertaId: number | null): void {
-    this.selectedOfertaId = ofertaId;
-    if (ofertaId !== null) {
-      this.cargarSeccionesPorOferta(ofertaId);
-    } else {
-      this.secciones = [];
-    }
-  }
-
-  guardarSeccion(): void {
-    if (
-      !this.seccionForm.nombre.trim() ||
-      !this.seccionForm.ofertaId ||
-      !this.seccionForm.maestroId ||
-      !this.seccionForm.aulaId ||
-      !this.seccionForm.materiaId ||
-      !this.seccionForm.cupoMaximo
-    ) {
-      return;
-    }
-
-    const payload = {
-      nombre: this.seccionForm.nombre.trim(),
-      ofertaId: this.seccionForm.ofertaId,
-      maestroId: this.seccionForm.maestroId,
-      horarioId: this.seccionForm.aulaId,
-      materiaId: this.seccionForm.materiaId,
-      estado: this.seccionForm.estado,
-      cupoMaximo: this.seccionForm.cupoMaximo,
-    };
-
-    // Reemplazar '/api/secciones' con la ruta real de tu backend.
-    this.http.post('/api/secciones', payload).subscribe({
-      next: () => {
-        this.limpiarFormulario();
-      },
-      error: (err) => {
-        console.error('Error al guardar la secci�n:', err);
-      },
-    });
-  }
-
-  limpiarFormulario(): void {
-    this.seccionForm = {
-      nombre: '',
-      ofertaId: null,
-      maestroId: null,
-      aulaId: null,
-      materiaId: null,
-      estado: 'Abierta',
-      cupoMaximo: null,
-    };
   }
 }
+ 

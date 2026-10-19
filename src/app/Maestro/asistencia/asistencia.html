@@ -8,6 +8,7 @@
 		<div class="card-header">
 			<h2 id="filters-title">Filtros de asistencia</h2>
 			<p>Selecciona una sección para registrar la asistencia del día actual.</p>
+			
 		</div>
 
 		<div class="filters-grid">
@@ -56,6 +57,7 @@
 		<p class="empty-state" *ngIf="seccionSeleccionada && !estudiantes.length && !cargandoEstudiantes">
 			No hay estudiantes disponibles para esta sección.
 		</p>
+		
 
 		<div class="table-wrap" *ngIf="estudiantes.length">
 			<table class="attendance-table">
@@ -67,24 +69,44 @@
 					</tr>
 				</thead>
 				<tbody>
-					<tr class="student-row" *ngFor="let estudiante of estudiantes">
-						<td data-label="Matrícula">{{ estudiante.matricula }}</td>
-						<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
-						<td data-label="Estado">
-							<select
-								[name]="'estado-' + estudiante.idEstudiante"
-								[(ngModel)]="estudiante.estadoId"
-								[disabled]="!estadosAsistencia.length"
-							>
-								<option [ngValue]="null">Seleccionar estado</option>
-								<option *ngFor="let estado of estadosAsistencia" [ngValue]="estado.id">
-									{{ estado.nombre }}
-								</option>
-							</select>
-						</td>
+				@for (estudiante of estudiantes; track estudiante.idInscripcion) {
+					<tr class="student-row">
+
+					<td data-label="Matrícula">
+						{{ estudiante.matricula }}
+					</td>
+
+					<td data-label="Estudiante">
+						{{ estudiante.nombre }} {{ estudiante.apellido }}
+					</td>
+
+					<td data-label="Estado">
+
+						<select
+						[name]="'estado-' + estudiante.idInscripcion"
+						[(ngModel)]="estudiante.estadoId"
+						>
+
+						<option [ngValue]="null">
+							Seleccionar estado
+						</option>
+
+						@for (estado of estadosAsistencia; track estado.id) {
+
+							<option [ngValue]="estado.id">
+							{{ estado.nombre }}
+							</option>
+
+						}
+
+						</select>
+
+					</td>
+
 					</tr>
+				}
 				</tbody>
-			</table>
+							</table>
 		</div>
 
 		<div class="actions">
@@ -97,7 +119,7 @@
 
 <div class="modal-backdrop" *ngIf="modalVisible" role="presentation">
 	<section class="feedback-modal" [class.modal-success]="modalTipo === 'success'" role="alertdialog" aria-modal="true" aria-labelledby="feedback-title">
-		<h2 id="feedback-title">{{ modalTipo === 'success' ? 'Asistencia preparada' : 'No se puede guardar' }}</h2>
+		<h2 id="feedback-title">{{ modalTipo === 'success' ? 'Asistencia Lista' : 'No se puede guardar' }}</h2>
 		<p>{{ modalMensaje }}</p>
 		<button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
 	</section>

@@ -25,6 +25,7 @@ export class CrearEstudiantes {
   mensajeExito = '';
 
   estudiante: EstudianteForm = {
+    idEstudiante: 0,
     matricula: '',
     nombre: '',
     apellido: '',
@@ -34,6 +35,7 @@ export class CrearEstudiantes {
     telefono: '',
     direccion: '',
     cedula: '',
+    departamento: '',
     idDepartamento: 0,
     password: '',
     estudiosAnteriores: '',
@@ -62,49 +64,119 @@ export class CrearEstudiantes {
     })
   }
 
-  get formValido(): boolean {
-    const campos = Object.values(this.estudiante);
+  // get formValido(): boolean {
+  //   const campos = Object.values(this.estudiante);
 
-    return campos.every(
-      valor => String(valor).trim() !== '' && valor !== 0
-    );
-  }
+  //   return campos.every(
+  //     valor => String(valor).trim() !== '' && valor !== 0
+  //   );
+  // }
 
-  get telefonoValido(): boolean {
-    return /^\d{10}$/.test(this.estudiante.telefono.trim());
-  }
+  // get telefonoValido(): boolean {
+  //   return /^\d{10}$/.test(this.estudiante.telefono.trim());
+  // }
 
-  get cedulaValida(): boolean {
-    return /^\d{11}$/.test(this.estudiante.cedula.trim());
-  }
+  // get cedulaValida(): boolean {
+  //   return /^\d{11}$/.test(this.estudiante.cedula.trim());
+  // }
 
-  get sexoValido(): boolean {
-    const valor = this.estudiante.sexo.trim().toUpperCase();
+  // get sexoValido(): boolean {
+  //   const valor = this.estudiante.sexo.trim().toUpperCase();
 
-    return valor === 'F' || valor === 'M';
-  }
+  //   return valor === 'F' || valor === 'M';
+  // }
 
-   get correoValido(): boolean {
-    return /^[\w.+-]+@(gmail|hotmail)\.com$/i.test(this.estudiante.correo.trim());
-  }
+  //  get correoValido(): boolean {
+  //   return /^[\w.+-]+@(gmail|hotmail)\.com$/i.test(this.estudiante.correo.trim());
+  // }
 
 
-  get passwordValida(): boolean {
-    return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$/.test(
-      this.estudiante.password
-    );
-  }
+  // get passwordValida(): boolean {
+  //   return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$/.test(
+  //     this.estudiante.password
+  //   );
+  // }
 
-  get formularioListo(): boolean {
-    return (
-      this.formValido &&
-      this.sexoValido &&
-      this.telefonoValido &&
-      this.cedulaValida &&
-      this.correoValido &&
-      this.passwordValida
-    );
-  }
+  // get formularioListo(): boolean {
+  //   return (
+  //     this.formValido &&
+  //     this.sexoValido &&
+  //     this.telefonoValido &&
+  //     this.cedulaValida &&
+  //     this.correoValido &&
+  //     this.passwordValida
+  //   );
+  // }
+
+  
+get formValido(): boolean {
+  const camposObligatorios = [
+    this.estudiante.matricula,
+    this.estudiante.nombre,
+    this.estudiante.apellido,
+    this.estudiante.sexo,
+    this.estudiante.fechaNacimiento,
+    this.estudiante.correo,
+    this.estudiante.telefono,
+    this.estudiante.direccion,
+    this.estudiante.cedula,
+    this.estudiante.password,
+    this.estudiante.estudiosAnteriores,
+    this.estudiante.lugarEstudiosAnteriores,
+    this.estudiante.nombrePadre,
+    this.estudiante.nombreMadre
+  ];
+
+  return (
+    camposObligatorios.every(
+      valor => String(valor ?? '').trim() !== ''
+    ) &&
+    this.estudiante.idDepartamento > 0
+  );
+}
+
+get telefonoValido(): boolean {
+  return /^\d{10}$/.test(
+    String(this.estudiante.telefono ?? '').trim()
+  );
+}
+
+get cedulaValida(): boolean {
+  return /^\d{11}$/.test(
+    String(this.estudiante.cedula ?? '').trim()
+  );
+}
+
+get sexoValido(): boolean {
+  const valor = String(this.estudiante.sexo ?? '')
+    .trim()
+    .toUpperCase();
+
+  return valor === 'F' || valor === 'M';
+}
+
+get correoValido(): boolean {
+  return /^[\w.+-]+@(gmail|hotmail)\.com$/i.test(
+    String(this.estudiante.correo ?? '').trim()
+  );
+}
+
+get passwordValida(): boolean {
+  return /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$/.test(
+    String(this.estudiante.password ?? '')
+  );
+}
+
+get formularioListo(): boolean {
+  return (
+    this.formValido &&
+    this.sexoValido &&
+    this.telefonoValido &&
+    this.cedulaValida &&
+    this.correoValido &&
+    this.passwordValida
+  );
+}
 
 
   inscribir(): void {
@@ -154,6 +226,7 @@ this.estudianteService.crearEstudiante(this.estudiante)
   limpiarFormulario(): void {
 
     this.estudiante = {
+      idEstudiante: 0,
       matricula: '',
       nombre: '',
       apellido: '',
@@ -163,6 +236,7 @@ this.estudianteService.crearEstudiante(this.estudiante)
       telefono: '',
       direccion: '',
       cedula: '',
+      departamento: '',
       idDepartamento: 0,
       password: '',
       estudiosAnteriores: '',

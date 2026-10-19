@@ -16,7 +16,40 @@
         }
 
         <label class="label-text">Contraseña</label>
-        <input type="password" formControlName="password" placeholder="Ingrese su contraseña" />
+        <!-- <input type="mostrarPassword ? 'text' : 'password'" formControlName="password" placeholder="Ingrese su contraseña" />
+       <button
+        type="button"
+        class="btn-ojo"
+        (click)="togglePassword()"
+      >
+        <i [class]="mostrarPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+      </button> -->
+      <div class="password-container">
+
+        <input
+          [type]="mostrarPassword ? 'text' : 'password'"
+          placeholder="Contraseña"
+          formControlName="password"
+        
+        />
+
+        <button
+          type="button"
+          class="btn-ojo"
+          (click)="togglePassword()"
+          aria-label="Mostrar u ocultar contraseña"
+  >
+    <!-- <i
+      [class]="mostrarPassword
+        ? 'fa-solid fa-eye'
+        : 'fa-solid fa-eye-slash'"
+    ></i> -->
+     <span class="material-icons">
+      {{ mostrarPassword ? 'visibility' : 'visibility_off' }}
+    </span>
+        </button>
+
+      </div>
         @if(loginForm.get('password')?.invalid && loginForm.get('password')?.touched)
         {
             <small class="error">La contraseña es obligatoria</small>

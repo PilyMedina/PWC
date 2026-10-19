@@ -97,5 +97,34 @@ html,body,#root{height:100%;margin:0}
 	.visual-panel{display:none}
 }
 
+.password-container {
+  position: relative;
+  width: 100%;
+}
 
+.password-container input {
+  width: 100%;
+  box-sizing: border-box;
+  padding-right: 50px;
+}
 
+.btn-ojo {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+
+  border: none;
+  background: transparent;
+  cursor: pointer;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 5px;
+}
+
+.btn-ojo .material-icons {
+  font-size: 20px;
+}

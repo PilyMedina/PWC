@@ -1,22 +1,17 @@
 import { CommonModule } from '@angular/common';
 import { ChangeDetectorRef, Component, OnInit, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+
 import { SeccionService } from '../../Services/Admin/Secciones/seccion-service';
 import { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
-import { EstudiantesSecciones } from '../../Services/Maestro/estudiantes-secciones';
 
-interface EstadoAsistencia {
-  id: number | string;
-  nombre: string;
-}
+import { EstudiantesSecciones } from '../../Services/Maestro/Secciones/estudiantes-secciones';
 
-interface EstudianteAsistencia {
-  idEstudiante: number | string;
-  matricula: string;
-  nombre: string;
-  apellido: string;
-  estadoId: number | string | null;
-}
+import { EstadoAsistenciaItem } from '../../../Models/Maestro/estado-asistencia-item';
+
+import { AsistenciaService } from '../../Services/Maestro/Asistencia/asistencia-service';
+import { AsistenciaItem } from '../../../Models/Maestro/asistencia-item';
+
 
 @Component({
   selector: 'app-asistencia',
@@ -26,122 +21,404 @@ interface EstudianteAsistencia {
   styleUrl: './asistencia.scss',
 })
 export class Asistencia implements OnInit {
+
   private seccionService = inject(SeccionService);
   private estudiantesSeccionesService = inject(EstudiantesSecciones);
+  private asistenciaService = inject(AsistenciaService);
   private cdRef = inject(ChangeDetectorRef);
 
-  secciones: SeccionItem[] = [];
-  estudiantes: EstudianteAsistencia[] = [];
-  estadosAsistencia: EstadoAsistencia[] = [];
 
-  seccionSeleccionada: number | string | null = null;
+  // Estados disponibles para la asistencia
+  estadosAsistencia: EstadoAsistenciaItem[] = [
+    {
+      id: 1,
+      nombre: 'Presente'
+    },
+    {
+      id: 2,
+      nombre: 'Ausente'
+    }
+  ];
+
+
+  // Secciones del maestro
+  secciones: SeccionItem[] = [];
+
+  // Estudiantes de la sección seleccionada
+  estudiantes: any[] = [];
+
+
+  // Sección seleccionada
+  seccionSeleccionada: number | null = null;
+
+  // Fecha actual
   fecha = this.obtenerFechaActual();
+
+
   cargandoSecciones = false;
   cargandoEstudiantes = false;
   guardando = false;
+
   error = '';
+
+
+  // Modal
   modalVisible = false;
   modalTipo: 'error' | 'success' = 'error';
   modalMensaje = '';
+
 
   ngOnInit(): void {
     this.cargarSecciones();
   }
 
+
+  // =========================================================
+  // CARGAR SECCIONES DEL MAESTRO
+  // =========================================================
+
   cargarSecciones(): void {
+
     this.cargandoSecciones = true;
     this.error = '';
 
     this.seccionService.obtenerMisSecciones().subscribe({
+
       next: (secciones) => {
+
         this.secciones = secciones;
+
         this.cargandoSecciones = false;
+
         this.cdRef.detectChanges();
       },
-      error: () => {
+
+      error: (error) => {
+
+        console.error('Error al cargar las secciones:', error);
+
         this.secciones = [];
+
         this.cargandoSecciones = false;
+
         this.error = 'No se pudieron cargar las secciones.';
+
         this.cdRef.detectChanges();
       },
+
     });
   }
 
+
+  // =========================================================
+  // CAMBIAR DE SECCIÓN
+  // =========================================================
+
   cambiarSeccion(): void {
+
+    // Limpiamos los estudiantes anteriores
     this.estudiantes = [];
+
     this.error = '';
 
+    // Si no seleccionó sección
     if (!this.seccionSeleccionada) {
+
       this.cargandoEstudiantes = false;
+
       return;
     }
 
+
     this.cargandoEstudiantes = true;
+
+
     this.estudiantesSeccionesService
-      .ObtenerEstudiantesSeccion(Number(this.seccionSeleccionada))
+      .ObtenerEstudiantesSeccion(this.seccionSeleccionada)
       .subscribe({
+
         next: (estudiantes) => {
-          this.estudiantes = estudiantes.map((estudiante) => ({
-            idEstudiante: estudiante.idEstudiante,
-            matricula: estudiante.matricula,
-            nombre: estudiante.nombre,
-            apellido: estudiante.apellido,
-            estadoId: null,
+
+          console.log('Estudiantes de la sección:', estudiantes);
+
+
+          /*
+           * Agregamos estadoId = null a cada estudiante.
+           *
+           * Esto permite que en el HTML cada estudiante
+           * pueda seleccionar Presente o Ausente.
+           *
+           * NO necesitamos crear otra interfaz.
+           */
+
+          this.estudiantes = estudiantes.map((estudiante: any) => ({
+
+            ...estudiante,
+
+            estadoId: null
+
           }));
+
+
           this.cargandoEstudiantes = false;
+
           this.cdRef.detectChanges();
         },
-        error: () => {
+
+
+        error: (error) => {
+
+          console.error(
+            'Error al cargar los estudiantes:',
+            error
+          );
+
           this.estudiantes = [];
+
           this.cargandoEstudiantes = false;
-          this.error = 'No se pudieron cargar los estudiantes.';
+
+          this.error =
+            'No se pudieron cargar los estudiantes.';
+
           this.cdRef.detectChanges();
         },
+
       });
   }
 
+
+  // =========================================================
+  // GUARDAR ASISTENCIA
+  // =========================================================
+
   guardarAsistencia(): void {
+
+    // -------------------------------------------------------
+    // Validar sección
+    // -------------------------------------------------------
+
     if (!this.seccionSeleccionada) {
-      this.mostrarModal('error', 'Selecciona una sección antes de guardar la asistencia.');
+
+      this.mostrarModal(
+        'error',
+        'Debe seleccionar una sección.'
+      );
+
       return;
     }
+
+
+    // -------------------------------------------------------
+    // Validar fecha
+    // -------------------------------------------------------
 
     if (!this.fecha) {
-      this.mostrarModal('error', 'Selecciona una fecha para guardar la asistencia.');
+
+      this.mostrarModal(
+        'error',
+        'Selecciona una fecha para guardar la asistencia.'
+      );
+
       return;
     }
+
+
+    // -------------------------------------------------------
+    // Validar estudiantes
+    // -------------------------------------------------------
 
     if (!this.estudiantes.length) {
-      this.mostrarModal('error', 'No hay estudiantes disponibles para registrar la asistencia.');
+
+      this.mostrarModal(
+        'error',
+        'No hay estudiantes disponibles para registrar la asistencia.'
+      );
+
       return;
     }
 
-    if (this.estudiantes.some((estudiante) => estudiante.estadoId === null)) {
-      this.mostrarModal('error', 'Selecciona un estado para cada estudiante.');
+
+    // -------------------------------------------------------
+    // Verificar que todos tengan un estado
+    // -------------------------------------------------------
+
+    const faltaEstado = this.estudiantes.some(
+      (estudiante) =>
+        estudiante.estadoId === null ||
+        estudiante.estadoId === undefined
+    );
+
+
+    if (faltaEstado) {
+
+      this.mostrarModal(
+        'error',
+        'Selecciona Presente o Ausente para cada estudiante.'
+      );
+
       return;
     }
+
 
     this.guardando = true;
-    this.mostrarModal('success', 'La asistencia está lista para enviarse cuando exista el servicio de guardado.');
-    this.guardando = false;
-    this.cdRef.detectChanges();
+
+
+    // -------------------------------------------------------
+    // Guardar asistencia de cada estudiante
+    // -------------------------------------------------------
+
+    let guardados = 0;
+
+    let errores = 0;
+
+
+    this.estudiantes.forEach((estudiante) => {
+
+
+      const asistencia: AsistenciaItem = {
+
+        idInscripcion: Number(
+          estudiante.idInscripcion
+        ),
+
+        fecha: this.fecha,
+
+        idEstadoAsistencia: Number(
+          estudiante.estadoId
+        )
+
+      };
+
+
+      console.log(
+        'Enviando asistencia:',
+        asistencia
+      );
+
+
+      this.asistenciaService
+        .registrarAsistencia(asistencia)
+        .subscribe({
+
+          next: (respuesta) => {
+
+            console.log(
+              'Asistencia guardada:',
+              respuesta
+            );
+
+
+            guardados++;
+
+
+            // Cuando todos terminaron
+            if (guardados + errores === this.estudiantes.length) {
+
+              this.guardando = false;
+
+
+              if (errores === 0) {
+
+                this.mostrarModal(
+                  'success',
+                  'Asistencia guardada correctamente.'
+                );
+
+              } else {
+
+                this.mostrarModal(
+                  'error',
+                  'Algunas asistencias no pudieron guardarse.'
+                );
+
+              }
+
+
+              this.cdRef.detectChanges();
+            }
+          },
+
+
+          error: (error) => {
+
+            console.error(
+              'Error al guardar asistencia:',
+              error
+            );
+
+
+            errores++;
+
+
+            // Cuando todos terminaron
+            if (guardados + errores === this.estudiantes.length) {
+
+              this.guardando = false;
+
+
+              this.mostrarModal(
+                'error',
+                'No se pudieron guardar todas las asistencias.'
+              );
+
+
+              this.cdRef.detectChanges();
+            }
+          }
+
+        });
+
+    });
+
   }
 
+
+  // =========================================================
+  // CERRAR MODAL
+  // =========================================================
+
   cerrarModal(): void {
+
     this.modalVisible = false;
+
     this.modalMensaje = '';
   }
 
-  private mostrarModal(tipo: 'error' | 'success', mensaje: string): void {
+
+  // =========================================================
+  // MOSTRAR MODAL
+  // =========================================================
+
+  private mostrarModal(
+    tipo: 'error' | 'success',
+    mensaje: string
+  ): void {
+
     this.modalTipo = tipo;
+
     this.modalMensaje = mensaje;
+
     this.modalVisible = true;
   }
 
+
+  // =========================================================
+  // FECHA ACTUAL
+  // =========================================================
+
   private obtenerFechaActual(): string {
+
     const hoy = new Date();
-    const mes = String(hoy.getMonth() + 1).padStart(2, '0');
-    const dia = String(hoy.getDate()).padStart(2, '0');
+
+    const mes = String(
+      hoy.getMonth() + 1
+    ).padStart(2, '0');
+
+    const dia = String(
+      hoy.getDate()
+    ).padStart(2, '0');
+
+
     return `${hoy.getFullYear()}-${mes}-${dia}`;
   }
 

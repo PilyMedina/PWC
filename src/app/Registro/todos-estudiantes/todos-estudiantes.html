@@ -77,16 +77,25 @@
 					</div>
 
 					<div class="card-actions">
-						<button class="file-button details-button" type="button">
-							<span class="material-icons">visibility</span>
+						<!-- <button
+							class="file-button details-button"
+							type="button"
+							(click)="verEstudiante(estudiante.idEstudiante)"
+						>
+							<span class="material-icons" >visibility</span>
 							Ver todo
 						</button>
 					</div>
-                    <div class="card-actions">
-						<button class="file-button details-button" type="button" [routerLink]="['../editar-estudiantes']">
-							<span class="material-icons">edit</span>
-							Editar Estudiante
-					</button>
+                    
+					<div class="card-actions">
+					<button
+						class="file-button details-button"
+						type="button"
+						[routerLink]="['../editar-estudiantes', estudiante.idEstudiante]">
+
+						<span class="material-icons">edit</span>
+						Editar Estudiante
+					</button> -->
 					</div>
 				</article>
 			</div>
@@ -100,3 +109,10 @@
 		</div>
 	</div>
 </section>
+
+@if (estudianteSeleccionadoId !== null) {
+	<app-ver-estudiante
+		[idEstudiante]="estudianteSeleccionadoId"
+		(cerrar)="cerrarDetalleEstudiante()"
+	/>
+}

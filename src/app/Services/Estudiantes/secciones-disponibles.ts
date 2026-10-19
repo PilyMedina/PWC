@@ -16,6 +16,8 @@ export class SeccionesDisponibles {
     `${this.apiUrl}Secciones-disponibles`
   );
 
+  
+
 }
 }
   

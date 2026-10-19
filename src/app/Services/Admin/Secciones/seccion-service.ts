@@ -24,8 +24,8 @@ obtenerSeccion(): Observable<SeccionItem[]> {
 }
 
  
-   crearSeccion(seccion: SeccionForm): Observable<any>{
-        return this.http.post<any>
-        (this.apiUrl, seccion);
-      }
+  crearSeccion(seccion: SeccionForm): Observable<any>{
+    return this.http.post<any>
+    (this.apiUrl, seccion);
+    }
 }

@@ -40,11 +40,21 @@
               <td>{{ seccion.horario }}</td>
               <td>{{ seccion.maestro }}</td>
               <td>
-                <button
-                  type="button"
-                  (click)="seleccionarMateria(seccion.idSeccion)">
-                  Seleccionar materia
-                </button>
+                <div class="action-buttons">
+                  <button
+                    type="button"
+                    class="select-button"
+                    (click)="seleccionarMateria(seccion.idSeccion)">
+                    Seleccionar materia
+                  </button>
+                  <button
+                    type="button"
+                    class="delete-button"
+                    [disabled]="procesandoEliminacion"
+                    (click)="eliminarMateria(seccion.idSeccion)">
+                    {{ procesandoEliminacion ? 'Eliminando...' : 'Eliminar materia' }}
+                  </button>
+                </div>
               </td>
             </tr>
           }
@@ -56,3 +66,28 @@
   </div>
   
 </div>
+
+@if (modal) {
+  <div class="modal-backdrop" (click)="cerrarModal()">
+    <section
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-title"
+      (click)="$event.stopPropagation()">
+      @if (modal === 'success' || modal === 'deleted') {
+        <span class="modal-icon success-icon" aria-hidden="true">&#10003;</span>
+        <h2 id="modal-title">{{ modal === 'success' ? 'Materia seleccionada satisfactoriamente' : 'Materia eliminada satisfactoriamente' }}</h2>
+        <button type="button" class="primary-button" (click)="cerrarModal()">Aceptar</button>
+      } @else if (modal === 'duplicate') {
+        <span class="modal-icon error-icon" aria-hidden="true">&#10005;</span>
+        <h2 id="modal-title">Esta materia ya esta seleccionada</h2>
+        <button type="button" class="primary-button" (click)="cerrarModal()">Aceptar</button>
+      } @else {
+        <span class="modal-icon error-icon" aria-hidden="true">&#10005;</span>
+        <h2 id="modal-title">{{ modal === 'delete-error' ? 'No se pudo eliminar la materia' : 'No se pudo seleccionar la materia' }}</h2>
+        <button type="button" class="primary-button" (click)="cerrarModal()">Aceptar</button>
+      }
+    </section>
+  </div>
+}
