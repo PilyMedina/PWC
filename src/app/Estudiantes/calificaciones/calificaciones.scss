@@ -211,3 +211,61 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
   }
 
 }
+
+.calificaciones-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 3fr) minmax(220px, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding: 0 clamp(1rem, 2vw, 1.75rem) 2rem;
+}
+
+.page-header,
+.table-container,
+.promedio-card {
+  min-width: 0;
+}
+
+.table-container {
+  max-width: 100%;
+}
+
+.calificaciones-table {
+  min-width: 600px;
+}
+
+@media (max-width: 899px) {
+  .calificaciones-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    padding: 1.25rem 1rem;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+
+  .table-container {
+    padding: 0.625rem;
+  }
+
+  .calificaciones-table thead th,
+  .calificaciones-table td {
+    padding: 0.75rem;
+  }
+
+  .promedio-card {
+    min-height: 190px;
+    padding: 1.25rem;
+  }
+
+  .promedio-card .promedio-valor {
+    font-size: clamp(2.5rem, 12vw, 3.3rem);
+  }
+}

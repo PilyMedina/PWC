@@ -6,6 +6,53 @@ $text: #22303f;
 $text-muted: #6f7a8d;
 $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
 
+.estado-seleccion {
+  box-sizing: border-box;
+  display: grid;
+  min-height: calc(100vh - 4rem);
+  min-height: calc(100dvh - 4rem);
+  padding: clamp(1rem, 3vw, 2rem);
+  place-items: center;
+  background: $surface-alt;
+}
+
+.estado-seleccion-card {
+  box-sizing: border-box;
+  display: grid;
+  width: min(100%, 70rem);
+  min-height: max(24rem, calc(100vh - 8rem));
+  min-height: max(24rem, calc(100dvh - 8rem));
+  padding: clamp(2rem, 6vw, 4rem);
+  place-content: center;
+  justify-items: center;
+  gap: 1.5rem;
+  border: 1px solid rgba($border, 0.9);
+  border-radius: 1rem;
+  background: $surface;
+  box-shadow: $shadow;
+  text-align: center;
+
+  p {
+    margin: 0;
+    color: $text;
+    font-size: clamp(1.2rem, 3vw, 1.75rem);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+}
+
+.estado-seleccion-icon {
+  display: grid;
+  width: 3.5rem;
+  height: 3.5rem;
+  place-items: center;
+  border-radius: 50%;
+  background: #fdeaea;
+  color: #c93333;
+  font-size: 1.75rem;
+  font-weight: 700;
+}
+
 .seleccion-container {
   display: grid;
   gap: 1.75rem;
@@ -304,4 +351,192 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
 .primary-button {
   color: #fff;
   background: $primary-color;
+}
+/* Alinear el header para poner el título a la izquierda y el botón a la derecha */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+/* Botón rojo superior */
+.btn-ver-seleccion {
+  background-color: #dc2626; /* Rojo elegante */
+  color: #ffffff;
+  border: none;
+  padding: 0.65rem 1.25rem;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-ver-seleccion:hover {
+  background-color: #b91c1c;
+}
+
+.btn-ver-seleccion:active {
+  transform: scale(0.98);
+}
+
+/* Tarjeta flotante (Modal ampliado para la tabla) */
+.seleccion-modal-dialog {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  width: min(100%, 850px);
+  max-width: 850px !important;
+  max-height: calc(100vh - 2rem);
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1rem, 3vw, 1.75rem) !important;
+  overflow: hidden;
+  border: 1px solid #edf2ff;
+  border-radius: 20px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.28);
+  text-align: left;
+}
+
+/* Cabecera interna del modal con la X */
+.modal-header-custom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  flex: 0 0 auto;
+  margin-bottom: 1.25rem;
+  border-bottom: 1px solid #edf2ff;
+  padding-bottom: 1rem;
+}
+
+.modal-header-custom h2 {
+  margin: 0;
+  color: #14213d;
+  font-size: 1.35rem;
+  line-height: 1.4;
+}
+
+/* Botón de la X para cerrar */
+.modal-close-x {
+  display: grid;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  background: transparent;
+  border: 1px solid #dbe6ff;
+  border-radius: 10px;
+  color: #2757c7;
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.modal-close-x:hover {
+  border-color: #b8cbf5;
+  background-color: #eef4ff;
+}
+
+.modal-close-x:focus-visible {
+  outline: 3px solid rgba(39, 87, 199, 0.3);
+  outline-offset: 2px;
+}
+
+/* Contenedor con scroll interno si hay muchas materias seleccionadas */
+.modal-table-scroll {
+  min-width: 0;
+  max-height: min(400px, 60vh);
+  max-height: min(400px, 60dvh);
+  margin-top: 0;
+  padding: 0.75rem;
+  overflow: auto;
+  border: 1px solid #edf2ff;
+  border-radius: 14px;
+  background: #fcfdff;
+  box-shadow: none;
+}
+
+@media (max-width: 600px) {
+  .modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .seleccion-modal-dialog {
+    max-height: calc(100vh - 1.5rem);
+    max-height: calc(100dvh - 1.5rem);
+    border-radius: 16px;
+  }
+
+  .modal-header-custom {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .modal-header-custom h2 {
+    font-size: 1.15rem;
+  }
+
+  .modal-table-scroll {
+    max-height: min(400px, 55vh);
+    max-height: min(400px, 55dvh);
+    padding: 0.5rem;
+  }
+}
+
+.seleccion-container {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  padding: 0 clamp(1rem, 2vw, 1.75rem) 2rem;
+}
+
+.page-header,
+.table-container {
+  min-width: 0;
+}
+
+.page-header {
+  margin-bottom: 0;
+}
+
+.table-container {
+  max-width: 100%;
+}
+
+.seleccion-table {
+  min-width: 680px;
+}
+
+@media (max-width: 600px) {
+  .page-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    padding: 1.25rem 1rem;
+  }
+
+  .page-header h1 {
+    font-size: clamp(1.4rem, 6vw, 1.8rem);
+  }
+
+  .btn-ver-seleccion {
+    width: 100%;
+  }
+
+  .table-container {
+    padding: 0.625rem;
+  }
+
+  .seleccion-table thead th,
+  .seleccion-table td {
+    padding: 0.75rem;
+  }
 }

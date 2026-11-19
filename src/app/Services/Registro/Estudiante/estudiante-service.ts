@@ -24,7 +24,6 @@ export class EstudianteService {
       { params }
     );
 
-    
 
   }
   obtenerEstudiantePorId(id: number): Observable<EstudianteForm> {
@@ -41,6 +40,11 @@ export class EstudianteService {
     `${this.apiUrl}/RegistroEstudiante/${id}`,
     estudiante,
     { responseType: 'text' }
+  );
+}
+obtenerTodosLosEstudiantes(): Observable<BuscarEstudianteItem[]> {
+  return this.http.get<BuscarEstudianteItem[]>(
+    `${this.apiUrl}/RegistroEstudiante`
   );
 }
 }

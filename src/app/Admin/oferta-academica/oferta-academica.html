@@ -1,5 +1,35 @@
 <div class="oferta-container">
 
+  <section
+    class="oferta-estado-card"
+    [class.oferta-estado-card--activa]="!cargandoOferta && ofertaActiva && !mensajeErrorOferta"
+    [class.oferta-estado-card--inactiva]="!cargandoOferta && !ofertaActiva && !mensajeErrorOferta"
+    [class.oferta-estado-card--error]="mensajeErrorOferta"
+    aria-labelledby="oferta-estado-title"
+    aria-live="polite"
+  >
+    <div class="oferta-estado-content">
+      <p class="oferta-estado-eyebrow">Estado de oferta académica</p>
+      <h2 id="oferta-estado-title">Oferta académica activa</h2>
+
+      @if (cargandoOferta) {
+        <p class="oferta-estado-message">Consultando oferta académica...</p>
+      } @else if (mensajeErrorOferta) {
+        <p class="oferta-estado-message">{{ mensajeErrorOferta }}</p>
+      } @else if (ofertaActiva) {
+        <p class="oferta-estado-name">{{ ofertaActiva.nombre }}</p>
+        <p class="oferta-estado-period">Período: {{ ofertaActiva.periodo }}</p>
+      } @else {
+        <p class="oferta-estado-message">Todas las ofertas estan desactivadas</p>
+      }
+    </div>
+    @if (!cargandoOferta && !mensajeErrorOferta) {
+      <span class="oferta-estado-badge">
+        {{ ofertaActiva ? 'Activa' : 'Sin oferta activa' }}
+      </span>
+    }
+  </section>
+
   <div class="oferta-card">
 
     <div class="card-header">
@@ -8,6 +38,19 @@
     </div>
 
     <form (ngSubmit)="guardar()">
+      <div class="form-group">
+        <label for="nombre">
+          Nombre de la oferta
+        </label>
+        <input
+          id="nombre"
+          type="text"
+          name="nombre"
+          [(ngModel)]="Nombre"
+          placeholder="Ej. Oferta académica 2026"
+          required
+        />
+      </div>
 
       <div class="form-group">
 
@@ -75,15 +118,6 @@
       </div>
 
 
-      @if (mensajeError) {
-
-        <div class="mensaje error">
-          {{ mensajeError }}
-        </div>
-
-      }
-
-
       @if (mensajeExito) {
 
         <div class="mensaje exito">
@@ -113,5 +147,169 @@
     </form>
 
   </div>
+  <section class="oferta-card consulta-card" aria-labelledby="consulta-ofertas-title">
+    <div class="card-header">
+      <h2 id="consulta-ofertas-title">Consultar ofertas académicas</h2>
+      <p>Selecciona un período para ver y editar sus ofertas.</p>
+    </div>
+
+    <div class="form-group">
+      <label for="periodo-consulta">Período académico</label>
+      <select
+        id="periodo-consulta"
+        name="periodoConsulta"
+        [(ngModel)]="periodoConsultaSeleccionado"
+        (ngModelChange)="cambiarPeriodoConsulta()"
+        [disabled]="cargandoPeriodos || !periodos.length"
+      >
+        <option [ngValue]="null">Selecciona un período</option>
+        @for (periodo of periodos; track periodo.id) {
+          <option [ngValue]="periodo.id">{{ periodo.nombre }}</option>
+        }
+      </select>
+    </div>
+
+    @if (cargandoOfertasConsulta) {
+      <p class="consulta-vacia" role="status">Cargando ofertas...</p>
+    } @else if (periodoConsultaSeleccionado === null) {
+      <p class="consulta-vacia">Selecciona un período para consultar sus ofertas.</p>
+    } @else if (!ofertasConsulta.length) {
+      <p class="consulta-vacia">No hay ofertas para el período seleccionado.</p>
+    } @else {
+      <div class="ofertas-lista">
+        @for (oferta of ofertasConsulta; track oferta.idOferta) {
+          <article class="oferta-consultada">
+            <div class="oferta-consultada-info">
+              <h3>{{ oferta.nombre }}</h3>
+              <p>Período: {{ oferta.periodo || '—' }}</p>
+              <span
+                class="oferta-consultada-estado"
+                [class.oferta-consultada-estado--activa]="oferta.activa"
+              >
+                {{ oferta.activa ? 'Activa' : 'Inactiva' }}
+              </span>
+            </div>
+            <button
+              type="button"
+              class="btn-editar-oferta"
+              (click)="editarOferta(oferta)"
+            >
+              Editar
+            </button>
+          </article>
+        }
+      </div>
+    }
+  </section>
 
 </div>
+
+@if (modalEdicionVisible) {
+  <div class="edicion-overlay" (click)="cerrarModalEdicion()">
+    <section
+      class="edicion-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="edicion-oferta-title"
+      (click)="$event.stopPropagation()"
+    >
+      <header class="edicion-modal-header">
+        <div>
+          <h2 id="edicion-oferta-title">Editar oferta académica</h2>
+          <p>Oferta #{{ ofertaEdicion.idOferta }}</p>
+        </div>
+        <button
+          type="button"
+          class="edicion-cerrar"
+          aria-label="Cerrar"
+          [disabled]="actualizandoOferta"
+          (click)="cerrarModalEdicion()"
+        >
+          &times;
+        </button>
+      </header>
+
+      <form (ngSubmit)="actualizarOfertaSeleccionada()">
+        <div class="form-group">
+          <label for="editar-nombre-oferta">Nombre de la oferta</label>
+          <input
+            id="editar-nombre-oferta"
+            type="text"
+            name="editarNombre"
+            [(ngModel)]="ofertaEdicion.nombre"
+            maxlength="150"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="editar-periodo-oferta">Período académico</label>
+          <select
+            id="editar-periodo-oferta"
+            name="editarPeriodo"
+            [(ngModel)]="ofertaEdicion.idPeriodo"
+            required
+          >
+            @for (periodo of periodos; track periodo.id) {
+              <option [ngValue]="periodo.id">{{ periodo.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="editar-activa-oferta">Estado</label>
+          <select
+            id="editar-activa-oferta"
+            name="editarActiva"
+            [(ngModel)]="ofertaEdicion.activa"
+          >
+            <option [ngValue]="true">Activa</option>
+            <option [ngValue]="false">Inactiva</option>
+          </select>
+        </div>
+
+        <div class="edicion-acciones">
+          <button
+            type="button"
+            class="edicion-cancelar"
+            [disabled]="actualizandoOferta"
+            (click)="cerrarModalEdicion()"
+          >
+            Cancelar
+          </button>
+          <button type="submit" class="edicion-guardar" [disabled]="actualizandoOferta">
+            {{ actualizandoOferta ? 'Guardando...' : 'Guardar cambios' }}
+          </button>
+        </div>
+      </form>
+    </section>
+  </div>
+}
+
+@if (modalErrorVisible) {
+  <div class="error-modal-overlay" (click)="cerrarModalError()">
+    <section
+      class="error-modal"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="error-title"
+      aria-describedby="error-message"
+      (click)="$event.stopPropagation()"
+    >
+      <button
+        type="button"
+        class="error-modal-close"
+        aria-label="Cerrar mensaje de error"
+        (click)="cerrarModalError()"
+      >
+        <span aria-hidden="true">&times;</span>
+      </button>
+      <div class="error-modal-icon" aria-hidden="true">!</div>
+      <h2 id="error-title">No se pudo completar la operación</h2>
+      <p id="error-message">{{ mensajeError }}</p>
+      <button type="button" class="error-modal-action" (click)="cerrarModalError()">
+        Cerrar
+      </button>
+    </section>
+  </div>
+}

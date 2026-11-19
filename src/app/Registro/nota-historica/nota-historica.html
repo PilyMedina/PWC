@@ -1,0 +1,134 @@
+<div class="page-shell">
+  <header class="page-header">
+    <div>
+      <h1>Nota histórica</h1>
+      <p>Agrega, edita, elimina y consulta calificaciones de estudiantes.</p>
+    </div>
+  </header>
+
+  <section class="forms-grid" aria-label="Gestión de notas históricas">
+    <form class="form-card" (ngSubmit)="guardarNuevaNota()">
+      <div class="card-header">
+        <h2>Agregar calificación</h2>
+      </div>
+
+      <label class="field">
+        <span>Materia</span>
+        <select [(ngModel)]="idMateriaNueva" name="materiaNueva" required>
+          <option value="">Seleccione una materia</option>
+          <option *ngFor="let materia of materias" [value]="materia.idMateria">{{ materia.nombre }}</option>
+        </select>
+      </label>
+
+      <label class="field">
+         <select [(ngModel)]="idEstudianteNuevo" name="estudiante" required>
+  <option value="">Seleccione un estudiante</option>
+
+  @for (estudiante of estudiantes; track estudiante.idEstudiante) {
+    <option [value]="estudiante.idEstudiante">
+      {{ estudiante.nombre }} {{ estudiante.apellido }} - {{ estudiante.matricula }}
+    </option>
+  }
+</select>
+      </label>
+    
+
+      <label class="field">
+        <span>Calificación</span>
+        <input type="number" min="0" max="100" step="0.01" [(ngModel)]="calificacionNueva" name="calificacionNueva" required>
+      </label>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" [disabled]="guardandoNueva">
+          {{ guardandoNueva ? 'Guardando...' : 'Guardar' }}
+        </button>
+      </div>
+    </form>
+
+    <form class="form-card" (ngSubmit)="guardarEdicion()">
+      <div class="card-header">
+        <h2>Editar calificación</h2>
+      </div>
+
+      <label class="field">
+        <span>Calificación registrada</span>
+        <select [(ngModel)]="notaEdicionId" name="notaEdicion" (change)="seleccionarNotaEdicion()">
+          <option [ngValue]="null">Seleccione una calificación</option>
+          <option *ngFor="let nota of notas" [ngValue]="nota.id">
+            {{ nota.nombreEstudiante }} {{ nota.apellidoEstudiante }} - {{ nota.nombreMateria }}
+          </option>
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Nueva calificación</span>
+        <input type="number" min="0" max="100" step="0.01" [(ngModel)]="calificacionEditada" name="calificacionEditada">
+      </label>
+
+      <div class="actions">
+        <button class="btn btn-primary" type="submit" [disabled]="guardandoEdicion">
+          {{ guardandoEdicion ? 'Guardando...' : 'Guardar cambios' }}
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <section class="delete-card" aria-labelledby="delete-title">
+    <div class="card-header">
+      <h2 id="delete-title">Eliminar calificación</h2>
+    </div>
+    <div class="delete-grid">
+      <label class="field">
+        <span>Estudiante</span>
+        <select [(ngModel)]="notaEliminarId" name="notaEliminar">
+          <option [ngValue]="null">Seleccione una calificación</option>
+          <option *ngFor="let nota of notas" [ngValue]="nota.id">
+            {{ nota.nombreEstudiante }} {{ nota.apellidoEstudiante }} - {{ nota.nombreMateria }} - {{ nota.calificacion }}
+          </option>
+        </select>
+      </label>
+      <button class="btn btn-danger" type="button" (click)="eliminarNota()" [disabled]="eliminando">
+        {{ eliminando ? 'Eliminando...' : 'Eliminar' }}
+      </button>
+    </div>
+  </section>
+
+  <section class="table-card" aria-labelledby="notes-title">
+    <div class="card-header table-heading">
+      <h2 id="notes-title">Calificaciones registradas</h2>
+      <span class="count">{{ notas.length }} registros</span>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr>
+            <th>Materia</th>
+            <th>Estudiante</th>
+            <th>Matrícula</th>
+            <th>Calificación</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let nota of notas">
+            <td>{{ nota.nombreMateria }}</td>
+            <td>{{ nota.nombreEstudiante }} {{ nota.apellidoEstudiante }}</td>
+            <td>{{ nota.matricula }}</td>
+            <td class="grade-cell">{{ nota.calificacion }}</td>
+          </tr>
+          <tr *ngIf="!cargando && !notas.length">
+            <td colspan="4" class="empty-state">No hay calificaciones registradas.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<div class="modal-backdrop" *ngIf="modalVisible">
+  <section class="feedback-modal" [class.modal-success]="modalTipo === 'success'" role="alertdialog" aria-modal="true">
+    <h2>{{ modalTipo === 'success' ? 'Operación exitosa' : 'Error' }}</h2>
+    <p>{{ modalMensaje }}</p>
+    <button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+  </section>
+</div>

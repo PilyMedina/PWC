@@ -53,6 +53,18 @@
   color: #64748b;
 }
 
+.table-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.student-count {
+  color: #2757c7;
+  font-weight: 700;
+}
+
 .filters-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -73,12 +85,13 @@
 
 .field select,
 .info-box,
-.grade-cell input {
+.grades-table input {
   width: 100%;
+  box-sizing: border-box;
   border: 1px solid #dfe7ff;
   border-radius: 12px;
   background: #fcfdff;
-  padding: 10px 5px;
+  padding: 14px 15px;
   font-size: 0.95rem;
   color: #14213d;
   outline: none;
@@ -86,7 +99,7 @@
 }
 
 .field select:focus,
-.grade-cell input:focus {
+.grades-table input:focus {
   border-color: #2757c7;
   box-shadow: 0 0 0 3px rgba(39, 87, 199, 0.12);
 }
@@ -109,40 +122,39 @@
   overflow-x: auto;
 }
 
-.grade-table {
+.grades-table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 700px;
+  min-width: 900px;
 }
 
-.grade-table th,
-.grade-table td {
+.grades-table th,
+.grades-table td {
   padding: 14px 12px;
   border-bottom: 1px solid #edf2ff;
   text-align: left;
+  vertical-align: middle;
 }
 
-.grade-table th {
+.grades-table th {
   background: #f8faff;
   color: #14213d;
   font-size: 0.8rem;
-  font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
-.grade-table td {
+.grades-table td {
   color: #334155;
-  font-size: 0.95rem;
 }
 
-.grade-cell {
-  display: flex;
-  align-items: center;
+.grades-table input {
+  max-width: 150px;
 }
 
-.grade-cell input {
-  max-width: 110px;
+.total-cell {
+  color: #1f3f8a !important;
+  font-weight: 800;
 }
 
 .empty-state {
@@ -184,6 +196,11 @@
   color: #1e293b;
 }
 
+.btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -193,6 +210,28 @@
   justify-content: center;
   padding: 20px;
   z-index: 20;
+}
+
+.feedback-modal {
+  width: min(100%, 460px);
+  padding: 26px;
+  border-radius: 18px;
+  background: #ffffff;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
+}
+
+.feedback-modal h2 {
+  margin: 0 0 12px;
+}
+
+.feedback-modal p {
+  margin: 0 0 20px;
+  color: #b42318;
+  line-height: 1.5;
+}
+
+.modal-success p {
+  color: #1d8a53;
 }
 
 .confirm-modal {
@@ -229,5 +268,66 @@
   .filters-card,
   .table-card {
     padding: 18px;
+  }
+
+  .table-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .actions,
+  .actions .btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .grades-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .grades-table thead {
+    display: none;
+  }
+
+  .grades-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .grades-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    padding: 8px 14px;
+    border: 1px solid #edf2ff;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+
+  .grades-table td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .grades-table td::before {
+    content: attr(data-label);
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+
+  .grades-table td[data-label='Estudiante'] {
+    grid-column: 1 / -1;
+  }
+
+  .grades-table input {
+    max-width: none;
+    padding: 11px 12px;
   }
 }

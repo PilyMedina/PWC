@@ -1,0 +1,165 @@
+:host {
+  display: block;
+  min-height: 100%;
+}
+
+.horarios-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-height: 100%;
+  padding: 24px;
+  background: linear-gradient(135deg, #f5f8ff 0%, #ffffff 100%);
+  color: #14213d;
+}
+
+.page-header,
+.table-card {
+  border: 1px solid #edf2ff;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+}
+
+.page-header {
+  padding: 24px 28px;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: clamp(1.8rem, 2vw, 2.35rem);
+}
+
+.page-header p,
+.card-header p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.table-card {
+  min-width: 0;
+  padding: 24px;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.card-header h2 {
+  margin: 0;
+  font-size: 1.2rem;
+}
+
+.horario-count {
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #2757c7;
+  font-weight: 700;
+}
+
+.table-wrap {
+  overflow-x: auto;
+}
+
+.horarios-table {
+  width: 100%;
+  min-width: 680px;
+  border-collapse: collapse;
+}
+
+.horarios-table th,
+.horarios-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf2ff;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.horarios-table th {
+  background: #f8faff;
+  color: #14213d;
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.horarios-table td {
+  color: #334155;
+}
+
+.empty-state,
+.status-message {
+  margin: 0;
+  padding: 20px;
+  border-radius: 16px;
+  background: #f8faff;
+  color: #64748b;
+  text-align: center;
+}
+
+.error-message {
+  background: #fff5f5;
+  color: #b42318;
+}
+
+@media (max-width: 768px) {
+  .horarios-page {
+    padding: 18px;
+  }
+
+  .page-header,
+  .table-card {
+    padding: 18px;
+  }
+
+  .card-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .horarios-table {
+    display: block;
+    min-width: 0;
+  }
+
+  .horarios-table thead {
+    display: none;
+  }
+
+  .horarios-table tbody {
+    display: grid;
+    gap: 12px;
+  }
+
+  .horarios-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 12px;
+    padding: 8px 14px;
+    border: 1px solid #edf2ff;
+    border-radius: 14px;
+    background: #ffffff;
+  }
+
+  .horarios-table td {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 0;
+  }
+
+  .horarios-table td::before {
+    content: attr(data-label);
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+}

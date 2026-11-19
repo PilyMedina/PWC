@@ -1,132 +1,234 @@
-<div class="seccion-page">
+<main class="seccion-page">
   <header class="page-header">
     <div>
       <h1>Administración de secciones</h1>
-      <p>Registra secciones conectadas a la oferta académica, maestro, horario y materia.</p>
+      <p>Completa los datos para crear una sección académica.</p>
     </div>
-  
   </header>
 
-  <section class="content-grid">
-    <div class="card form-card">
-      <div class="card-header">
-        <div>
-          <h2>Crear nueva sección</h2>
-          <p>Todos los campos son obligatorios para garantizar una sección completa.</p>
-        </div>
-      </div>
+  <section class="card form-card" aria-labelledby="form-title">
+    <div class="card-header">
+      <h2 id="form-title">Crear nueva sección</h2>
+      <p>Los campos son obligatorios. Selecciona la oferta por su identificador.</p>
+    </div>
 
-      <!-- <form class="seccion-form" #form="ngForm" (ngSubmit)="guardarSeccion()"> -->
+    @if (cargandoDatos) {
+      <p class="status-message" role="status">Cargando datos del formulario...</p>
+    } @else {
+      <form class="seccion-form" #form="ngForm" (ngSubmit)="guardarSeccion()">
         <label class="field">
           <span>Nombre de la sección</span>
-          <!-- <input
+          <input
             type="text"
             name="nombre"
             [(ngModel)]="seccionForm.nombre"
             placeholder="Ej. Sección A"
+            maxlength="100"
             required
-          /> -->
+          />
+        </label>
+
+        <label class="field">
+          <span>Período académico</span>
+          <select
+            name="periodo"
+            [(ngModel)]="periodoSeleccionado"
+            (ngModelChange)="cambiarPeriodo()"
+            required
+          >
+            <option [ngValue]="null">Selecciona un período</option>
+            @for (periodo of periodos; track periodo.id) {
+              <option [ngValue]="periodo.id">{{ periodo.nombre }}</option>
+            }
+          </select>
         </label>
 
         <label class="field">
           <span>Oferta académica</span>
-          <!-- <select name="ofertaId" [(ngModel)]="seccionForm.ofertaId" required> -->
-            <option [ngValue]="null" disabled>Selecciona una oferta</option>
-            <!-- <option *ngFor="let oferta of ofertas" [ngValue]="oferta.id">
-              {{ oferta.nombre }}
-            </option> -->
-          <!-- </select> -->
-        </label>
-
-        <label class="field">
-          <span>Maestro</span>
-          <!-- <select name="maestroId" [(ngModel)]="seccionForm.maestroId" required> -->
-            <!-- <option [ngValue]="null" disabled>Selecciona un maestro</option>
-            <option *ngFor="let maestro of maestros" [ngValue]="maestro.id">
-              {{ maestro.nombre }}
-            </option>
-          </select> -->
-        </label>
-
-        <label class="field">
-          <span>Aula</span>
-          <!-- <select name="aulaId" [(ngModel)]="seccionForm.aulaId" required>
-            <option [ngValue]="null" disabled>Selecciona una aula y su horario</option>
-            <option *ngFor="let aula of aulas" [ngValue]="aula.id">
-              {{ aula.descripcion }}
-            </option>
-          </select> -->
+          <select
+            name="idOferta"
+            [(ngModel)]="seccionForm.idOferta"
+            [disabled]="periodoSeleccionado === null || cargandoOfertas || !ofertas.length"
+            required
+          >
+            <option [ngValue]="0">Selecciona una oferta</option>
+            @for (oferta of ofertas; track oferta.idOferta) {
+              <option [ngValue]="oferta.idOferta">{{ oferta.nombre }}</option>
+            }
+          </select>
+          @if (cargandoOfertas) {
+            <small class="field-hint">Cargando ofertas...</small>
+          }
         </label>
 
         <label class="field">
           <span>Materia</span>
-          <!-- <select name="materiaId" [(ngModel)]="seccionForm.materiaId" required>
-            <option [ngValue]="null" disabled>Selecciona una materia</option>
-            <option *ngFor="let materia of materias" [ngValue]="materia.id">
-              {{ materia.nombre }}
-            </option>
-          </select> -->
+          <select name="idMateria" [(ngModel)]="seccionForm.idMateria" required>
+            <option [ngValue]="0">Selecciona una materia</option>
+            @for (materia of materias; track materia.idMateria) {
+              <option [ngValue]="materia.idMateria">{{ materia.nombre }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Maestro</span>
+          <select name="idMaestro" [(ngModel)]="seccionForm.idMaestro" required>
+            <option [ngValue]="0">Selecciona un maestro</option>
+            @for (maestro of maestros; track maestro.idMaestro) {
+              <option [ngValue]="maestro.idMaestro">{{ maestro.nombreCompleto }}</option>
+            }
+          </select>
+        </label>
+
+        <label class="field">
+          <span>Horario y aula</span>
+          <select name="idHorario" [(ngModel)]="seccionForm.idHorario" required>
+            <option [ngValue]="0">Selecciona un horario</option>
+            @for (horario of horarios; track horario.idHorario) {
+              <option [ngValue]="horario.idHorario">{{ etiquetaHorario(horario) }}</option>
+            }
+          </select>
         </label>
 
         <label class="field">
           <span>Estado de la sección</span>
-          <!-- <select name="estado" [(ngModel)]="seccionForm.estado" required>
-            <option value="Abierta">Abierta</option>
-            <option value="Cerrada">Cerrada</option>
-          </select> -->
+          <select
+            name="idEstadoSeccion"
+            [(ngModel)]="seccionForm.idEstadoSeccion"
+            required
+          >
+            <option [ngValue]="0">Selecciona un estado</option>
+            @for (estado of estadosSeccion; track estado.id) {
+              <option [ngValue]="estado.id">{{ estado.nombre }}</option>
+            }
+          </select>
         </label>
 
         <label class="field">
           <span>Cupo máximo de estudiantes</span>
-          <!-- <input
+          <input
             type="number"
             name="cupoMaximo"
             [(ngModel)]="seccionForm.cupoMaximo"
             min="1"
+            step="1"
             placeholder="Ej. 30"
             required
-          /> -->
+          />
         </label>
 
         <div class="actions">
-          <!-- <button type="submit" class="btn btn-primary" [disabled]="form.invalid">Guardar sección</button>
-          <button type="button" class="btn btn-secondary" (click)="limpiarFormulario()">Limpiar</button> -->
+          <button
+            type="submit"
+            class="btn btn-primary"
+            [disabled]="!formularioValido || guardando || cargandoDatos || cargandoOfertas"
+          >
+            {{ guardando ? 'Guardando...' : 'Guardar sección' }}
+          </button>
         </div>
-      <!-- </form> -->
+      </form>
+    }
+  </section>
+
+  <section class="card sections-card" aria-labelledby="sections-title">
+    <div class="card-header">
+      <h2 id="sections-title">Consultar secciones</h2>
+      <p>Selecciona un período y una oferta para ver sus secciones.</p>
     </div>
 
-    <aside class="card overview-card">
-      <div class="card-header">
-        <div>
-          <h2>Secciones por oferta</h2>
-          <p>Selecciona una oferta para ver las secciones que pertenecen a ella.</p>
-        </div>
-      </div>
+    <div class="sections-filters">
+      <label class="field">
+        <span>Período académico</span>
+        <select
+          name="periodoConsulta"
+          [(ngModel)]="periodoConsultaSeleccionado"
+          (ngModelChange)="cambiarPeriodoConsulta()"
+          [disabled]="cargandoDatos"
+        >
+          <option [ngValue]="null">Selecciona un período</option>
+          @for (periodo of periodos; track periodo.id) {
+            <option [ngValue]="periodo.id">{{ periodo.nombre }}</option>
+          }
+        </select>
+      </label>
 
       <label class="field">
         <span>Oferta académica</span>
-        <!-- <select name="selectedOferta" [(ngModel)]="selectedOfertaId" (change)="seleccionarOferta(selectedOfertaId)">
-          <option [ngValue]="null" disabled>Selecciona una oferta</option>
-          <option *ngFor="let oferta of ofertasAcademicas" [ngValue]="oferta.id">
-            {{ oferta.nombre }}
+        <select
+          name="ofertaConsulta"
+          [(ngModel)]="ofertaConsultaSeleccionada"
+          [disabled]="
+            periodoConsultaSeleccionado === null ||
+            cargandoOfertasConsulta ||
+            !ofertasConsulta.length
+          "
+        >
+          <option [ngValue]="null">
+            {{ cargandoOfertasConsulta ? 'Cargando ofertas...' : 'Selecciona una oferta' }}
           </option>
-        </select> -->
+          @for (oferta of ofertasConsulta; track oferta.idOferta) {
+            <option [ngValue]="oferta.idOferta">{{ oferta.nombre }}</option>
+          }
+        </select>
       </label>
+    </div>
 
-      <!-- <div class="secciones-list" *ngIf="selectedOfertaId !== null && secciones.length > 0">
-        <h3>Secciones</h3>
-        <div class="seccion-item" *ngFor="let seccion of secciones"> -->
-          <div>
-            <!-- <strong>{{ seccion.nombre }}</strong>
-            <p>Estado: {{ seccion.estado }}</p> -->
-          </div>
-          <!-- <span>Cupo: {{ seccion.cupoMaximo }}</span>
-        </div>
+    @if (cargandoDatos) {
+      <p class="status-message" role="status">Cargando secciones...</p>
+    } @else if (ofertaConsultaSeleccionada === null) {
+      <p class="empty-state">Selecciona un período y una oferta para consultar.</p>
+    } @else if (!seccionesFiltradas.length) {
+      <p class="empty-state">No hay secciones para la oferta seleccionada.</p>
+    } @else {
+      <div class="sections-list">
+        @for (seccion of seccionesFiltradas; track seccion.idSeccion ?? seccion.nombre) {
+          <article class="seccion-item">
+            <div>
+              <strong>{{ seccion.nombre }}</strong>
+              <p>{{ seccion.materia }} · {{ seccion.maestro }}</p>
+              <p>{{ etiquetaHorarioSeccion(seccion) }}</p>
+            </div>
+            <span class="section-capacity">Cupo: {{ seccion.cupoMaximo }}</span>
+          </article>
+        }
       </div>
-
-      <div class="empty-state" *ngIf="selectedOfertaId !== null && secciones.length === 0">
-        <p>No hay secciones cargadas para esta oferta todav�a.</p>
-      </div>
-    </aside>
+    }
   </section>
-</div> -->
+</main>
+
+@if (modalVisible) {
+  <div class="modal-backdrop" role="presentation">
+    <section
+      class="feedback-modal"
+      [class.modal-success]="modalTipo === 'success'"
+      role="alertdialog"
+      aria-modal="true"
+      aria-labelledby="feedback-title"
+    >
+      <div
+        class="feedback-icon"
+        [class.feedback-icon-success]="modalTipo === 'success'"
+        [class.feedback-icon-error]="modalTipo === 'error'"
+        aria-hidden="true"
+      >
+        @if (modalTipo === 'success') {
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="m5 12 4 4L19 6" />
+          </svg>
+        } @else {
+          <svg viewBox="0 0 24 24" focusable="false">
+            <path d="m6 6 12 12M18 6 6 18" />
+          </svg>
+        }
+      </div>
+      <h2 id="feedback-title">
+        {{ modalTipo === 'success' ? 'Operación completada' : 'Ocurrió un error' }}
+      </h2>
+      <p>{{ modalMensaje }}</p>
+      <button type="button" class="btn btn-secondary" (click)="cerrarModal()">
+        Cerrar
+      </button>
+    </section>
+  </div>
+}

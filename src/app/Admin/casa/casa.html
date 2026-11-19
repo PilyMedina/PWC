@@ -1,5 +1,34 @@
 <div class="casa-container">
+  <section
+    class="oferta-card"
+    [class.oferta-card--activa]="ofertaActiva"
+    [class.oferta-card--inactiva]="!cargandoOferta && !ofertaActiva && !mensajeError"
+    [class.oferta-card--error]="mensajeError"
+    aria-labelledby="oferta-title"
+    aria-live="polite"
+  >
+    <div class="oferta-icon" aria-hidden="true">
+      <span class="material-icons">{{ ofertaActiva ? 'event_available' : 'event_busy' }}</span>
+    </div>
+    <div class="oferta-content">
+      <p class="oferta-eyebrow">Estado de oferta académica</p>
+      <h1 id="oferta-title">Oferta académica activa</h1>
 
-  <router-outlet></router-outlet>
-
+      @if (cargandoOferta) {
+        <p class="oferta-message">Consultando oferta académica...</p>
+      } @else if (mensajeError) {
+        <p class="oferta-message">{{ mensajeError }}</p>
+      } @else if (ofertaActiva) {
+        <p class="oferta-name">{{ ofertaActiva.nombre }}</p>
+        <p class="oferta-period">Período: {{ ofertaActiva.periodo }}</p>
+      } @else {
+        <p class="oferta-message">Todas las ofertas estan desactivadas</p>
+      }
+    </div>
+    @if (!cargandoOferta && !mensajeError) {
+      <span class="oferta-status">
+        {{ ofertaActiva ? 'Activa' : 'Sin oferta activa' }}
+      </span>
+    }
+  </section>
 </div>

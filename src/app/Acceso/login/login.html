@@ -1,78 +1,80 @@
 <div class="login-wrapper">
-  <div class="left-col">
-    <form class="login-card" [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+  <!-- Imagen de fondo a pantalla completa -->
+  <img class="bg-image" src="/img/Foto.png" alt="Imagen del Conservatorio" />
+  <div class="bg-overlay"></div>
 
-      <div class="brand">
-        <img src="/img/conserva.png" alt="Logo Conserva">
-        <h1>Campus Virtual</h1>
+  <!-- Marca / Logo superior izquierdo -->
+  <header class="top-brand">
+    <img src="/img/conserva.png" alt="Logo Conserva" />
+    <span>CAMPUS VIRTUAL</span>
+  </header>
+
+  <!-- Tarjeta de Login Glassmorphism -->
+  <main class="content-area">
+    <form class="login-card" [formGroup]="loginForm" (ngSubmit)="iniciarSesion()">
+      
+      <div class="welcome-header">
+        <h1>Bienvenido</h1>
       </div>
 
       <div class="form-container">
-        <label class="label-text">Usuario</label>
-        <input type="text" formControlName="username" placeholder="Ingrese su usuario" />
-        @if(loginForm.get('usuario')?.invalid && loginForm.get('userName')?.touched)
-        {
-            <small class="error">El usuario es obligatorio</small>
+        <!-- Campo Usuario -->
+        <div class="input-group">
+          <span class="material-icons input-icon">person_outline</span>
+          <input 
+            type="text" 
+            formControlName="username" 
+            placeholder="Usuario" 
+            autocomplete="username"
+          />
+        </div>
+        @if (loginForm.get('username')?.invalid && loginForm.get('username')?.touched) {
+          <small class="error">El usuario es obligatorio</small>
         }
 
-        <label class="label-text">Contraseña</label>
-        <!-- <input type="mostrarPassword ? 'text' : 'password'" formControlName="password" placeholder="Ingrese su contraseña" />
-       <button
-        type="button"
-        class="btn-ojo"
-        (click)="togglePassword()"
-      >
-        <i [class]="mostrarPassword ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
-      </button> -->
-      <div class="password-container">
+        <!-- Campo Contraseña -->
+        <div class="input-group">
+          <span class="material-icons input-icon">lock_outline</span>
+          <input
+            [type]="mostrarPassword ? 'text' : 'password'"
+            placeholder="Contraseña"
+            formControlName="password"
+            autocomplete="current-password"
+          />
+          <button
+            type="button"
+            class="btn-ojo"
+            (click)="togglePassword()"
+            aria-label="Mostrar u ocultar contraseña"
+          >
+            <span class="material-icons">
+              {{ mostrarPassword ? 'visibility' : 'visibility_off' }}
+            </span>
+          </button>
+        </div>
+        @if (loginForm.get('password')?.invalid && loginForm.get('password')?.touched) {
+          <small class="error">La contraseña es obligatoria</small>
+        }
 
-        <input
-          [type]="mostrarPassword ? 'text' : 'password'"
-          placeholder="Contraseña"
-          formControlName="password"
-        
-        />
+        <!-- Mensajes de error de sesión -->
+        @if (mensajeError) {
+          <small class="error login-error-message" role="alert">{{ mensajeError }}</small>
+        }
+        @if (credencialesIncorrectas) {
+          <div class="credential-error-line" role="alert" aria-label="Credenciales incorrectas"></div>
+        }
 
-        <button
-          type="button"
-          class="btn-ojo"
-          (click)="togglePassword()"
-          aria-label="Mostrar u ocultar contraseña"
-  >
-    <!-- <i
-      [class]="mostrarPassword
-        ? 'fa-solid fa-eye'
-        : 'fa-solid fa-eye-slash'"
-    ></i> -->
-     <span class="material-icons">
-      {{ mostrarPassword ? 'visibility' : 'visibility_off' }}
-    </span>
+        <!-- Botón Principal -->
+        <button class="btn-primary" type="submit" [disabled]="loginForm.invalid">
+          INICIAR SESIÓN
         </button>
 
-      </div>
-        @if(loginForm.get('password')?.invalid && loginForm.get('password')?.touched)
-        {
-            <small class="error">La contraseña es obligatoria</small>
-        }
-
+        <!-- Enlace de recuperación -->
         <div class="options">
           <a class="forgot" routerLink="/recuperar">¿Olvidaste tu contraseña?</a>
         </div>
-
-        <button class="btn-primary" type="submit" [disabled]="loginForm.invalid">Iniciar sesión</button>
       </div>
 
     </form>
-  </div>
-
-  <div class="right-col">
-    <div class="visual-panel">
-      <img class="hero-img" src="/img/Foto.png" alt="Imagen del Conservatorio">
-    </div>
-  </div>
-
+  </main>
 </div>
-
-
-
-

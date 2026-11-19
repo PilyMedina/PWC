@@ -4,6 +4,7 @@ import { Asistencia } from './asistencia/asistencia';
 import { Calificaciones } from './calificaciones/calificaciones';
 import { Secciones } from './secciones/secciones';
 import { Casa } from './casa/casa';
+import { Horarios } from './horarios/horarios';
 export const MAESTRO_ROUTES: Routes = [
     {
         path: '',
@@ -25,6 +26,10 @@ export const MAESTRO_ROUTES: Routes = [
             {
                 path: 'secciones',
                 component: Secciones,
+            },
+            {
+                path: 'horarios',
+                component: Horarios,
             },
 
         ]

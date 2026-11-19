@@ -9,7 +9,9 @@ import {EditarEstudiantes} from './editar-estudiantes/editar-estudiantes'
 import {TodosEstudiantes} from './todos-estudiantes/todos-estudiantes'
 import {BuscarEstudiante} from './buscar-estudiante/buscar-estudiante'
 import {VerEstudiante} from './ver-estudiante/ver-estudiante'
+import {NotaHistorica} from './nota-historica/nota-historica'
  import {Casa} from './casa/casa'
+import {Password} from './password/password'
 export const REGISTRO_ROUTES: Routes = [
     {
         path: '',
@@ -27,6 +29,14 @@ export const REGISTRO_ROUTES: Routes = [
             {
                 path: 'calificaciones',
                 component: Calificaciones,
+            },
+            {
+                path: 'nota-historica',
+                component: NotaHistorica,
+            },
+            {
+                path: 'password',
+                component: Password,
             },
              {
                 path: 'crear-maestros',

@@ -30,11 +30,13 @@ export class Login {
   cargando: boolean = false;
 
   mensajeError: string = '';
+  credencialesIncorrectas = false;
 
 
   iniciarSesion(): void {
 
     this.mensajeError = '';
+    this.credencialesIncorrectas = false;
 
       if (this.loginForm.invalid) {
       this.loginForm.markAllAsTouched();
@@ -62,6 +64,7 @@ export class Login {
 
             this.mensajeError =
               respuesta.message || 'No se pudo iniciar sesión.';
+            this.credencialesIncorrectas = true;
 
             return;
           }
@@ -116,6 +119,7 @@ export class Login {
         error: (error) => {
 
           this.cargando = false;
+          this.credencialesIncorrectas = error.status === 401;
 
           console.error(
             'Error al iniciar sesión:',

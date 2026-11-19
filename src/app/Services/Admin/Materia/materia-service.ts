@@ -12,9 +12,7 @@ export class MateriaService {
 
   private apiUrl = 'https://localhost:7246/api/Materia';
 
-  obtenerMaterias(): Observable<MateriaItem[]> {
-    return this.http.get<MateriaItem[]>(this.apiUrl);
-  }
+ 
 
   obtenerMateria(id: number): Observable<MateriaItem> {
     return this.http.get<MateriaItem>(`${this.apiUrl}/${id}`);
@@ -23,4 +21,9 @@ export class MateriaService {
     return this.http.post<any>
     (this.apiUrl, materia);
   }
+  obtenerMaterias() {
+  return this.http.get<MateriaItem[]>(
+    'https://localhost:7246/api/Materia/obtenerMaterias'
+  );
+}
 }

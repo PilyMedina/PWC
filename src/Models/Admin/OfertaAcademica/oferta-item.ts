@@ -1,6 +1,7 @@
 export interface OfertaItem {
-    IdOferta: number;
-    IdPeriodo: number;
-    Activa: boolean;
-    Periodo: string;
+  idOferta: number;
+  idPeriodo: number;
+  activa: boolean;
+  nombre: string;
+  periodo: string;
 }

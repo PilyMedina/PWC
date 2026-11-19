@@ -23,6 +23,18 @@
             {{ periodo.nombre }}
           </option>
         </select>
+        <!-- <select
+  [(ngModel)]="periodoSeleccionado"
+  (ngModelChange)="cambiarPeriodo()"
+>
+  <option value="">Seleccione un período académico</option>
+
+  @for (periodo of periodosAcademicos; track periodo.id) {
+    <option [value]="periodo.id">
+      {{ periodo.nombre }}
+    </option>
+  }
+</select> -->
       </label>
 
       <label class="field">
@@ -37,12 +49,12 @@
             {{ !periodoSeleccionado ? 'Seleccione un periodo primero' : 'Seleccione una oferta' }}
           </option>
           <option *ngFor="let oferta of ofertasAcademicas" [value]="oferta.id">
-            {{ oferta.nombre }}
+            {{ oferta.id }}
           </option>
         </select>
       </label>
 
-      <label class="field">
+      <!-- <label class="field">
         <span>Sección</span>
         <select
           [(ngModel)]="seccionSeleccionada"
@@ -56,24 +68,131 @@
             {{ seccion.nombre }}
           </option>
         </select>
-      </label>
+      </label> -->
+      
+
+<label class="field">
+  <span>Sección</span>
+
+  <select
+    [(ngModel)]="seccionSeleccionada"
+    (ngModelChange)="cambiarSeccion()"
+    name="seccion"
+    [disabled]="!ofertaSeleccionada || !secciones.length"
+  >
+    <option value="">
+      {{
+        !ofertaSeleccionada
+          ? 'Seleccione una oferta primero'
+          : secciones.length
+            ? 'Seleccione una sección'
+            : 'Sin secciones disponibles'
+      }}
+    </option>
+
+    @for (seccion of secciones; track seccion.idSeccion) {
+      <option [value]="seccion.idSeccion">
+        {{ seccion.nombre }}
+      </option>
+    }
+  </select>
+</label>
+
+
     </div>
   </section>
 
-  <section class="table-card">
-    <div class="card-header">
-      <div>
-        <h2>Registro de calificaciones</h2>
-        <p>{{ seccionActual }} · {{ maestroActual }}</p>
-      </div>
-    </div>
+  <section class="table-card" aria-labelledby="students-title">
+		<div class="card-header table-heading">
+			<div>
+				<h2 id="students-title">Estudiantes</h2>
+				@if (seccionSeleccionada) {
+					<p>Registra la primera y segunda calificación de cada estudiante.</p>
+				}
+			</div>
+			@if (estudiantes.length) {
+				<span class="student-count">{{ estudiantes.length }} estudiantes</span>
+			}
+		</div>
 
-    <div class="empty-state">
-      <p>
-        Selecciona un periodo, una oferta académica y una sección para consultar la información
-        disponible.
-      </p>
-    </div>
-  </section>
-</div>
+		@if (cargandoEstudiantes) {
+			<p class="status-message">Cargando estudiantes...</p>
+		} @else if (!seccionSeleccionada) {
+			<p class="empty-state">Selecciona una sección para visualizar los estudiantes.</p>
+		} @else if (!estudiantes.length) {
+			<p class="empty-state">No hay estudiantes registrados en esta sección.</p>
+		} @else {
+			<div class="table-wrap">
+				<table class="grades-table">
+					<thead>
+						<tr>
+							<th scope="col">Matrícula</th>
+							<th scope="col">Estudiante</th>
+							<th scope="col">1ra calificación</th>
+							<th scope="col">2da calificación</th>
+							<th scope="col">Total</th>
+						</tr>
+					</thead>
+					<tbody>
+						@for (estudiante of estudiantes; track estudiante.idEstudiante) {
+							<tr>
+								<td data-label="Matrícula">{{ estudiante.matricula }}</td>
+								<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+								<td data-label="1ra calificación">
+									<input
+										type="number"
+										min="0"
+										step="any"
+										[name]="'primera-' + estudiante.idEstudiante"
+										[(ngModel)]="estudiante.primeraCalificacion"
+										aria-label="Primera calificación"
+									/>
+								</td>
+								<td data-label="2da calificación">
+									<input
+										type="number"
+										min="0"
+										step="any"
+										[name]="'segunda-' + estudiante.idEstudiante"
+										[(ngModel)]="estudiante.segundaCalificacion"
+										aria-label="Segunda calificación"
+									/>
+								</td>
+								<td data-label="Total" class="total-cell">
+									{{ obtenerTotal(estudiante) ?? '-' }}
+								</td>
+							</tr>
+						}
+					</tbody>
+				</table>
+			</div>
+		}
 
+		<div class="actions">
+			<button
+				type="button"
+				class="btn btn-primary"
+				(click)="guardarCalificaciones()"
+				[disabled]="guardando || cargandoEstudiantes || !estudiantes.length"
+			>
+				{{ guardando ? 'Guardando...' : 'Guardar calificaciones' }}
+			</button>
+		</div>
+	</section>
+  </div>
+
+@if (modalVisible) {
+	<div class="modal-backdrop" role="presentation">
+		<section
+			class="feedback-modal"
+			[class.modal-success]="modalTipo === 'success'"
+			role="alertdialog"
+			aria-modal="true"
+			aria-labelledby="feedback-title"
+		>
+			<h2 id="feedback-title">{{ modalTipo === 'success' ? 'Calificaciones guardadas' : 'No se pudo guardar' }}</h2>
+			<p>{{ modalMensaje }}</p>
+			<button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
+		</section>
+	</div>
+}

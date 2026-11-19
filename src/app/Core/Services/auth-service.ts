@@ -26,7 +26,7 @@ export class AuthService {
           localStorage.setItem('nombre', respuesta.nombre);
           localStorage.setItem('apellido', respuesta.apellido);
           localStorage.setItem('roles', JSON.stringify(respuesta.roles));
-           console.log('Sesión iniciada para:', respuesta.userName);
+         
         }
       })
       
@@ -46,7 +46,6 @@ export class AuthService {
    obtenerApellido(): string | null{
     return localStorage.getItem('apellido');
   }
-
 
   obtenerRoles(): string[]{
     const roles = localStorage.getItem('roles');

@@ -1,14 +1,37 @@
+@if (cargandoOferta || errorOferta || !ofertaActiva) {
+  <section class="estado-seleccion" aria-live="polite">
+    <div class="estado-seleccion-card">
+      @if (!cargandoOferta) {
+        <span class="estado-seleccion-icon" aria-hidden="true">&#10005;</span>
+      }
+      @if (cargandoOferta) {
+        <p>Verificando el estado de la oferta académica...</p>
+      } @else if (errorOferta) {
+        <p>{{ errorOferta }}</p>
+      } @else {
+        <p>La selección de materias aún no está activa</p>
+      }
+    </div>
+  </section>
+} @else {
 <div class="seleccion-container">
 
+  <!-- Header con el título y el botón rojo -->
   <div class="page-header">
-    <h1>Seleccion de Materias</h1>
-    
+    <h1>Selección de Materias</h1>
+    <button
+      type="button"
+      class="btn-ver-seleccion"
+      (click)="mostrarSeleccionModal = true">
+      Ver selección actual
+    </button>
   </div>
 
+  <!-- Tabla de Secciones Disponibles -->
   <div class="table-container">
+    <h2>Secciones disponibles</h2>
 
     <table class="seleccion-table">
-
       <thead>
         <tr>
           <th>Nombre</th>
@@ -40,33 +63,92 @@
               <td>{{ seccion.horario }}</td>
               <td>{{ seccion.maestro }}</td>
               <td>
-                <div class="action-buttons">
-                  <button
-                    type="button"
-                    class="select-button"
-                    (click)="seleccionarMateria(seccion.idSeccion)">
-                    Seleccionar materia
-                  </button>
-                  <button
-                    type="button"
-                    class="delete-button"
-                    [disabled]="procesandoEliminacion"
-                    (click)="eliminarMateria(seccion.idSeccion)">
-                    {{ procesandoEliminacion ? 'Eliminando...' : 'Eliminar materia' }}
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  class="select-button"
+                  (click)="seleccionarMateria(seccion.idSeccion)">
+                  Seleccionar materia
+                </button>
               </td>
             </tr>
           }
         }
       </tbody>
-
     </table>
-
   </div>
-  
+
 </div>
 
+<!-- ================= MODAL DE MATERIAS SELECCIONADAS ================= -->
+@if (mostrarSeleccionModal) {
+  <div class="modal-backdrop" (click)="mostrarSeleccionModal = false">
+    <section
+      class="modal-dialog seleccion-modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-seleccion-title"
+      (click)="$event.stopPropagation()">
+
+      <!-- Cabecera del Modal con la "X" para cerrar -->
+      <div class="modal-header-custom">
+        <h2 id="modal-seleccion-title">Mis materias seleccionadas</h2>
+        <button
+          type="button"
+          class="modal-close-x"
+          (click)="mostrarSeleccionModal = false"
+          aria-label="Cerrar modal">
+          &#10005;
+        </button>
+      </div>
+
+      <!-- Tabla dentro del modal -->
+      <div class="table-container modal-table-scroll">
+        <table class="seleccion-table">
+          <thead>
+            <tr>
+              <th>Sección</th>
+              <th>Materia</th>
+              <th>Horario</th>
+              <th>Maestro</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @if (!materiasSeleccionadas.length) {
+              <tr>
+                <td colspan="5">
+                  Todavía no has seleccionado ninguna materia.
+                </td>
+              </tr>
+            } @else {
+              @for (materia of materiasSeleccionadas; track materia.idInscripcion) {
+                <tr>
+                  <td>{{ materia.nombreSeccion ?? materia.nombre ?? '—' }}</td>
+                  <td>{{ materia.materia ?? '—' }}</td>
+                  <td>{{ materia.horario ?? '—' }}</td>
+                  <td>{{ materia.maestro ?? '—' }}</td>
+                  <td>
+                    <button
+                      type="button"
+                      class="delete-button"
+                      [disabled]="procesandoEliminacion"
+                      (click)="eliminarMateria(materia.idInscripcion)">
+                      {{ procesandoEliminacion ? 'Eliminando...' : 'Quitar' }}
+                    </button>
+                  </td>
+                </tr>
+              }
+            }
+          </tbody>
+        </table>
+      </div>
+
+    </section>
+  </div>
+}
+
+<!-- ================= MODALES DE ALERTA EXISTENTES ================= -->
 @if (modal) {
   <div class="modal-backdrop" (click)="cerrarModal()">
     <section
@@ -75,19 +157,55 @@
       aria-modal="true"
       aria-labelledby="modal-title"
       (click)="$event.stopPropagation()">
+
       @if (modal === 'success' || modal === 'deleted') {
         <span class="modal-icon success-icon" aria-hidden="true">&#10003;</span>
-        <h2 id="modal-title">{{ modal === 'success' ? 'Materia seleccionada satisfactoriamente' : 'Materia eliminada satisfactoriamente' }}</h2>
-        <button type="button" class="primary-button" (click)="cerrarModal()">Aceptar</button>
+
+        <h2 id="modal-title">
+          {{
+            modal === 'success'
+              ? 'Materia seleccionada satisfactoriamente'
+              : 'Materia quitada de tu selección'
+          }}
+        </h2>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="cerrarModal()">
+          Aceptar
+        </button>
+
       } @else if (modal === 'duplicate') {
         <span class="modal-icon error-icon" aria-hidden="true">&#10005;</span>
-        <h2 id="modal-title">Esta materia ya esta seleccionada</h2>
-        <button type="button" class="primary-button" (click)="cerrarModal()">Aceptar</button>
+        <h2 id="modal-title">Esta materia ya está seleccionada</h2>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="cerrarModal()">
+          Aceptar
+        </button>
+
       } @else {
         <span class="modal-icon error-icon" aria-hidden="true">&#10005;</span>
-        <h2 id="modal-title">{{ modal === 'delete-error' ? 'No se pudo eliminar la materia' : 'No se pudo seleccionar la materia' }}</h2>
-        <button type="button" class="primary-button" (click)="cerrarModal()">Aceptar</button>
+
+        <h2 id="modal-title">
+          {{
+            modal === 'delete-error'
+              ? 'No se pudo quitar la materia de tu selección'
+              : 'No se pudo seleccionar la materia'
+          }}
+        </h2>
+
+        <button
+          type="button"
+          class="primary-button"
+          (click)="cerrarModal()">
+          Aceptar
+        </button>
       }
     </section>
   </div>
+}
 }

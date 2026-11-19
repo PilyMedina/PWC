@@ -1,5 +1,4 @@
 import { CommonModule } from '@angular/common';
-import{OfertaAcademica } from '../oferta-academica/oferta-academica';
 import { ChangeDetectorRef, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { PeriodoAcademicoService } from '../../Services/Admin/PeriodoAcademico/periodo-academico-service';
@@ -8,7 +7,7 @@ import { PeriodoForm } from '../../../Models/Admin/PeriodoAcademico/periodo-form
 @Component({
   selector: 'app-periodo-academico',
   standalone: true,
-  imports: [CommonModule, FormsModule, OfertaAcademica],
+  imports: [CommonModule, FormsModule],
   templateUrl: './periodo-academico.html',
   styleUrl: './periodo-academico.scss',
 })

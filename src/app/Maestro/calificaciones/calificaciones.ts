@@ -4,8 +4,11 @@ import { FormsModule } from '@angular/forms';
 import { SeccionService } from '../../Services/Admin/Secciones/seccion-service';
 import { SeccionItem } from '../../../Models/Admin/Secciones/seccion-item';
 import { EstudiantesSecciones } from '../../Services/Maestro/Secciones/estudiantes-secciones';
+import { CalificacionesService } from '../../Services/Registro/Calificaciones/calificaciones-service';
+import { GuardarCalificacionItem } from '../../../Models/Registro/Calificaciones/calificaciones-item';
 
 interface EstudianteCalificacion {
+  idInscripcion: number;
   idEstudiante: number | string;
   matricula: string;
   nombre: string;
@@ -24,6 +27,7 @@ interface EstudianteCalificacion {
 export class Calificaciones implements OnInit {
   private seccionService = inject(SeccionService);
   private estudiantesSeccionesService = inject(EstudiantesSecciones);
+  private calificacionesService = inject(CalificacionesService);
   private cdRef = inject(ChangeDetectorRef);
 
   secciones: SeccionItem[] = [];
@@ -90,6 +94,7 @@ export class Calificaciones implements OnInit {
 
          this.estudiantes = estudiantes.map((estudiante) => ({
       idEstudiante: estudiante.idEstudiante,
+      idInscripcion: estudiante.idInscripcion,
       matricula: estudiante.matricula,
       nombre: estudiante.nombre,
       apellido: estudiante.apellido,
@@ -138,7 +143,11 @@ export class Calificaciones implements OnInit {
 
 guardarCalificaciones(): void {
 
-  if (!this.seccionSeleccionada) {
+if (this.guardando) {
+  return;
+}
+
+if (!this.seccionSeleccionada) {
     this.mostrarModal(
       'error',
       'Selecciona una sección antes de guardar las calificaciones.'
@@ -154,14 +163,10 @@ guardarCalificaciones(): void {
     return;
   }
 
-  // Al menos una calificación debe estar registrada
-  if (
-    this.estudiantes.some(
-      (estudiante) =>
-        estudiante.primeraCalificacion === null &&
-        estudiante.segundaCalificacion === null
-    )
-  ) {
+  if (this.estudiantes.some(estudiante =>
+    estudiante.primeraCalificacion === null &&
+    estudiante.segundaCalificacion === null
+  )) {
     this.mostrarModal(
       'error',
       'Registra al menos una calificación para cada estudiante.'
@@ -169,16 +174,60 @@ guardarCalificaciones(): void {
     return;
   }
 
+  if (this.estudiantes.some(estudiante =>
+    !Number.isInteger(Number(estudiante.idInscripcion)) ||
+    Number(estudiante.idInscripcion) <= 0 ||
+    [estudiante.primeraCalificacion, estudiante.segundaCalificacion].some(
+      calificacion => calificacion !== null &&
+        (!Number.isFinite(calificacion) || calificacion < 0)
+    )
+  )) {
+    this.mostrarModal(
+      'error',
+      'Verifica que las inscripciones y calificaciones sean válidas.'
+    );
+    return;
+  }
+
   this.guardando = true;
 
-  this.mostrarModal(
-    'success',
-    'Las calificaciones están listas para guardarse.'
-  );
+  let guardadas = 0;
+  let errores = 0;
+  const total = this.estudiantes.length;
+  const finalizarSiCorresponde = (): void => {
+    if (guardadas + errores !== total) {
+      return;
+    }
 
-  this.guardando = false;
+    this.guardando = false;
+    this.mostrarModal(
+      errores === 0 ? 'success' : 'error',
+      errores === 0
+        ? 'Calificaciones guardadas correctamente.'
+        : `No se pudieron guardar ${errores} de ${total} calificaciones.`
+    );
+    this.cdRef.detectChanges();
+  };
 
-  this.cdRef.detectChanges();
+  this.estudiantes.forEach(estudiante => {
+    const calificacion: GuardarCalificacionItem = {
+      idInscripcion: Number(estudiante.idInscripcion),
+      primeraCalificacion: estudiante.primeraCalificacion,
+      segundaCalificacion: estudiante.segundaCalificacion,
+    };
+
+    this.calificacionesService.guardarCalificacion(calificacion).subscribe({
+      next: () => {
+        guardadas++;
+        finalizarSiCorresponde();
+      },
+      error: (error: unknown) => {
+        console.error('Error al guardar la calificación:', error);
+        errores++;
+        finalizarSiCorresponde();
+      },
+    });
+  });
 }
 
 

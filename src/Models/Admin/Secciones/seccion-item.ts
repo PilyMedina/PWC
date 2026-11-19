@@ -1,5 +1,6 @@
 export interface SeccionItem {
     idSeccion: number;
+    ofertaAcademica: number;
     nombre : string;
     maestro: string;
     horario: string;

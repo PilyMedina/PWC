@@ -1,3 +1,10 @@
+
 export interface SeleccionItem {
-    idSeccion: number;
+  idInscripcion: number;
+  idSeccion: number;
+  nombreSeccion?: string;
+  nombre?: string;
+  materia?: string;
+  horario?: string;
+  maestro?: string;
 }

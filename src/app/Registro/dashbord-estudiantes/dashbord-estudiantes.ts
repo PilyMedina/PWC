@@ -2,7 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 
-export type StudentSection = 'buscar' | 'agregar' | 'editar' | 'todos';
+export type StudentSection = 'buscar' | 'agregar' | 'editar' | 'todos'| 'nota';
 
 @Component({
   selector: 'app-dashbord-estudiantes',
@@ -36,6 +36,12 @@ export class DashbordEstudiantes {
       label: 'Todos los estudiantes',
       icon: 'list',
       route: 'todos'
+    },
+    {
+      key: 'nota',
+      label: 'Notas históricas',
+      icon: 'grade',
+      route: 'nota'
     }
     
   ];

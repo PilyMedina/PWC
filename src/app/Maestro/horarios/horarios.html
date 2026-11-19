@@ -1,0 +1,53 @@
+<main class="horarios-page">
+  <header class="page-header">
+    <h1>HORARIOS</h1>
+    <p>Consulta tus horarios docentes y las aulas asignadas.</p>
+  </header>
+
+  <section class="table-card" aria-labelledby="horarios-title">
+    <div class="card-header">
+      <div>
+        <h2 id="horarios-title">Mis horarios</h2>
+        <p>Detalle de días, horas y aulas asignadas.</p>
+      </div>
+      @if (horarios.length) {
+        <span class="horario-count">{{ horarios.length }} horarios</span>
+      }
+    </div>
+
+    @if (cargando) {
+      <p class="status-message" role="status">Cargando horarios...</p>
+    } @else if (error) {
+      <p class="status-message error-message" role="alert">{{ error }}</p>
+    } @else if (!horarios.length) {
+      <p class="empty-state">No tienes horarios asignados.</p>
+    } @else {
+      <div class="table-wrap">
+        <table class="horarios-table">
+          <thead>
+            <tr>
+              <th scope="col">Horario</th>
+              <th scope="col">Día</th>
+              <th scope="col">Hora de inicio</th>
+              <th scope="col">Hora de fin</th>
+              <th scope="col">ID de aula</th>
+              <th scope="col">Aula</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (horario of horarios; track horario.idHorario) {
+              <tr>
+                <td data-label="Horario">#{{ horario.idHorario }}</td>
+                <td data-label="Día">{{ horario.dia }}</td>
+                <td data-label="Hora de inicio">{{ horario.horaInicio }}</td>
+                <td data-label="Hora de fin">{{ horario.horaFin }}</td>
+                <td data-label="ID de aula">{{ horario.idAula }}</td>
+                <td data-label="Aula">{{ horario.aula }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>

@@ -74,6 +74,7 @@
 									<input
 										type="number"
 										min="0"
+										step="any"
 										[name]="'primera-' + estudiante.idEstudiante"
 										[(ngModel)]="estudiante.primeraCalificacion"
 										aria-label="Primera calificación"
@@ -83,6 +84,7 @@
 									<input
 										type="number"
 										min="0"
+										step="any"
 										[name]="'segunda-' + estudiante.idEstudiante"
 										[(ngModel)]="estudiante.segundaCalificacion"
 										aria-label="Segunda calificación"
@@ -103,7 +105,12 @@
 		}
 
 		<div class="actions">
-			<button type="button" class="btn btn-primary" (click)="guardarCalificaciones()" [disabled]="guardando">
+			<button
+				type="button"
+				class="btn btn-primary"
+				(click)="guardarCalificaciones()"
+				[disabled]="guardando || cargandoEstudiantes || !estudiantes.length"
+			>
 				{{ guardando ? 'Guardando...' : 'Guardar calificaciones' }}
 			</button>
 		</div>
@@ -113,7 +120,7 @@
 @if (modalVisible) {
 	<div class="modal-backdrop" role="presentation">
 		<section class="feedback-modal" [class.modal-success]="modalTipo === 'success'" role="alertdialog" aria-modal="true" aria-labelledby="feedback-title">
-			<h2 id="feedback-title">{{ modalTipo === 'success' ? 'Calificaciones preparadas' : 'No se puede guardar' }}</h2>
+			<h2 id="feedback-title">{{ modalTipo === 'success' ? 'Calificaciones guardadas' : 'No se pudo guardar' }}</h2>
 			<p>{{ modalMensaje }}</p>
 			<button type="button" class="btn btn-secondary" (click)="cerrarModal()">Cerrar</button>
 		</section>

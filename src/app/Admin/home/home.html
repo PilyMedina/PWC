@@ -11,7 +11,23 @@
       </button>
       <span class="student-name">Bienvenido/a
         <strong> {{nombre}} {{apellido}}</strong>
-       </span>      <span class="material-icons icon-user">person</span>
+       </span>
+      <details class="profile-menu">
+        <summary class="icon-user-button" aria-label="Ver perfil">
+          <span class="material-icons">person</span>
+        </summary>
+        <section class="profile-card">
+          <div class="profile-photo"><span class="material-icons">person</span></div>
+          <dl class="profile-info">
+            <div><dt>Nombre</dt><dd>{{nombre}}</dd></div>
+            <div><dt>Apellido</dt><dd>{{apellido}}</dd></div>
+            <div><dt>Departamento</dt><dd>-</dd></div>
+            <div><dt>Instrumentos</dt><dd>-</dd></div>
+            <div><dt>Matrícula</dt><dd>-</dd></div>
+            <div><dt>Correo</dt><dd>-</dd></div>
+          </dl>
+        </section>
+      </details>
       <button class="btn-exit" type="button" (click)="cerrarSesion()">
         <span class="material-icons">logout</span>
         Salir
@@ -64,6 +80,12 @@
           </a>
         </li>
         <li>
+          <a routerLink="/admin/oferta-academica" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">library_books</span>
+            <span>Oferta académica</span>
+          </a>
+        </li>
+        <li>
           <a routerLink="/admin/seccion" class="menu-item" routerLinkActive="active">
             <span class="material-icons">groups</span>
             <span>Sección</span>
@@ -77,4 +99,3 @@
     </main>
   </div>
 </div>
-

@@ -12,7 +12,24 @@
       <span class="student-name">Bienvenido/a
         <strong> {{nombre}} {{apellido}}</strong>
        </span>
-      <span class="material-icons icon-user">person</span>
+      <details class="profile-menu">
+        <summary class="icon-user-button" aria-label="Ver perfil">
+          <span class="material-icons">person</span>
+        </summary>
+        <section class="profile-card">
+          <div class="profile-photo">
+            <span class="material-icons">person</span>
+          </div>
+          <dl class="profile-info">
+            <div><dt>Nombre</dt><dd>{{nombre}}</dd></div>
+            <div><dt>Apellido</dt><dd>{{apellido}}</dd></div>
+            <div><dt>Departamento</dt><dd>-</dd></div>
+            <div><dt>Instrumentos</dt><dd>-</dd></div>
+            <div><dt>Matrícula</dt><dd>-</dd></div>
+            <div><dt>Correo</dt><dd>-</dd></div>
+          </dl>
+        </section>
+      </details>
       <button class="btn-exit" type="button " (click)="cerrarSesion()">
         <span class="material-icons">logout</span>
         Salir
@@ -61,10 +78,22 @@
             <span>Agregar Maestro</span>
           </a>
         </li>
+         <li>
+           <a routerLink="password" class="menu-item" routerLinkActive="active">
+             <span class="material-icons">lock_reset</span>
+             <span>Cambiar contraseña</span>
+           </a>
+         </li>
         <li>
           <a routerLink="calificaciones" class="menu-item" routerLinkActive="active">
             <span class="material-icons">calculate</span>
             <span>Calificaciones</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="nota-historica" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">history_edu</span>
+            <span>Nota histórica</span>
           </a>
         </li>
         <li>
@@ -84,4 +113,3 @@
     </main>
   </div>
 </div>
-
