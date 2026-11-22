@@ -285,6 +285,7 @@ export class Asistencia implements OnInit {
 
           this.estudiantes = datos.map((estudiante: any) => ({
             idInscripcion: estudiante.idInscripcion,
+            idDepartamento: estudiante.idDepartamento,
             idEstudiante: estudiante.idEstudiante,
             matricula: estudiante.matricula,
             nombre: estudiante.nombre,

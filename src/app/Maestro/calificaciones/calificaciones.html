@@ -39,7 +39,7 @@
 			<div>
 				<h2 id="students-title">Estudiantes</h2>
 				@if (seccionSeleccionada) {
-					<p>Registra la primera y segunda calificación de cada estudiante.</p>
+					<p>Registra las calificaciones según el departamento de cada estudiante.</p>
 				}
 			</div>
 			@if (estudiantes.length) {
@@ -54,54 +54,98 @@
 		} @else if (!estudiantes.length) {
 			<p class="empty-state">No hay estudiantes registrados en esta sección.</p>
 		} @else {
-			<div class="table-wrap">
-				<table class="grades-table">
-					<thead>
-						<tr>
-							<th scope="col">Matrícula</th>
-							<th scope="col">Estudiante</th>
-							<th scope="col">1ra calificación</th>
-							<th scope="col">2da calificación</th>
-							<th scope="col">Calificación total</th>
-						</tr>
-					</thead>
-					<tbody>
-						@for (estudiante of estudiantes; track estudiante.idEstudiante) {
+			@if (estudiantesMusicaPopular.length) {
+				<div class="table-wrap">
+					<table class="grades-table">
+						<thead>
 							<tr>
-								<td data-label="Matrícula">{{ estudiante.matricula }}</td>
-								<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
-								<td data-label="1ra calificación">
-									<input
-										type="number"
-										min="0"
-										step="any"
-										[name]="'primera-' + estudiante.idEstudiante"
-										[(ngModel)]="estudiante.primeraCalificacion"
-										aria-label="Primera calificación"
-									/>
-								</td>
-								<td data-label="2da calificación">
-									<input
-										type="number"
-										min="0"
-										step="any"
-										[name]="'segunda-' + estudiante.idEstudiante"
-										[(ngModel)]="estudiante.segundaCalificacion"
-										aria-label="Segunda calificación"
-									/>
-								</td>
-								<td data-label="Calificación total" class="total-cell">
-									@if (obtenerTotal(estudiante) === null) {
-										<span>-</span>
-									} @else {
-										<span>{{ obtenerTotal(estudiante) }}</span>
-									}
-								</td>
+								<th scope="col">Matrícula</th>
+								<th scope="col">Estudiante</th>
+								<th scope="col">Calificación</th>
 							</tr>
-						}
-					</tbody>
-				</table>
-			</div>
+						</thead>
+						<tbody>
+							@for (estudiante of estudiantes; track estudiante.idEstudiante) {
+								@if (estudiante.idDepartamento === 1) {
+									<tr>
+										<td data-label="Matrícula">{{ estudiante.matricula }}</td>
+										<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+										<td data-label="Calificación">
+											<input
+												type="number"
+												min="0"
+												step="any"
+												[name]="'primera-' + estudiante.idEstudiante"
+												[(ngModel)]="estudiante.primerCalificacion"
+												aria-label="Calificación"
+											/>
+										</td>
+									</tr>
+								}
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+
+			@if (estudiantesMusicaClasica.length) {
+				<div class="table-wrap">
+					<table class="grades-table">
+						<thead>
+							<tr>
+								<th scope="col">Matrícula</th>
+								<th scope="col">Estudiante</th>
+								<th scope="col">1ra calificación</th>
+								<th scope="col">2da calificación</th>
+								<th scope="col">Calificación total</th>
+							</tr>
+						</thead>
+						<tbody>
+							@for (estudiante of estudiantes; track estudiante.idEstudiante) {
+								@if (estudiante.idDepartamento === 2) {
+									<tr>
+										<td data-label="Matrícula">{{ estudiante.matricula }}</td>
+										<td data-label="Estudiante">{{ estudiante.nombre }} {{ estudiante.apellido }}</td>
+										<td data-label="1ra calificación">
+											<input
+												type="number"
+												min="0"
+												step="any"
+												[name]="'primera-' + estudiante.idEstudiante"
+												[(ngModel)]="estudiante.primerCalificacion"
+												aria-label="Primera calificación"
+											/>
+										</td>
+										<td data-label="2da calificación">
+											<input
+												type="number"
+												min="0"
+												step="any"
+												[name]="'segunda-' + estudiante.idEstudiante"
+												[(ngModel)]="estudiante.segundaCalificacion"
+												aria-label="Segunda calificación"
+											/>
+										</td>
+										<td data-label="Calificación total" class="total-cell">
+											@if (obtenerTotal(estudiante) === null) {
+												<span>-</span>
+											} @else {
+												<span>{{ obtenerTotal(estudiante) }}</span>
+											}
+										</td>
+									</tr>
+								}
+							}
+						</tbody>
+					</table>
+				</div>
+			}
+
+			@if (estudiantesConDepartamentoDesconocido.length) {
+				<p class="status-message error-message" role="alert">
+					Hay estudiantes con un departamento no reconocido; no se podrán guardar calificaciones hasta corregirlo.
+				</p>
+			}
 		}
 
 		<div class="actions">

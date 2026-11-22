@@ -85,6 +85,37 @@
     </div>
 
   </section>
+  <app-pensum-materia></app-pensum-materia>
   <app-prerrequisito></app-prerrequisito>
 
+</div>
+
+<div
+  *ngIf="errorVisible || exitoVisible"
+  class="modal-backdrop"
+  (click)="cerrarModal()"
+>
+  <section
+    class="message-modal"
+    [class.error-modal]="errorVisible"
+    [class.success-modal]="exitoVisible"
+    [attr.role]="errorVisible ? 'alertdialog' : 'dialog'"
+    aria-modal="true"
+    aria-labelledby="materia-modal-title"
+    aria-describedby="materia-modal-message"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-icon" aria-hidden="true">
+      {{ errorVisible ? '!' : '✓' }}
+    </div>
+    <h2 id="materia-modal-title">
+      {{ errorVisible ? 'No se pudo crear la materia' : '¡Materia creada!' }}
+    </h2>
+    <p id="materia-modal-message">
+      {{ errorVisible ? mensajeError : mensajeExito }}
+    </p>
+    <button type="button" class="btn btn-primary" (click)="cerrarModal()">
+      Entendido
+    </button>
+  </section>
 </div>

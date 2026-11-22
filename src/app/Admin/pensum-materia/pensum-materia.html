@@ -1,1 +1,102 @@
-<p>pensum-materia works!</p>
+<section class="card">
+  <header class="card-header">
+    <div>
+      <h2>Vincular materia a un pensum</h2>
+      <p>Selecciona una materia y el pensum al que deseas agregarla.</p>
+    </div>
+  </header>
+
+  <p *ngIf="cargandoOpciones" class="form-message" role="status">
+    Cargando materias y pensums...
+  </p>
+
+  <form class="pensum-materia-form" (ngSubmit)="guardarRelacion()">
+    <label class="field">
+      <span>Materia</span>
+      <select
+        name="materia"
+        [(ngModel)]="materiaSeleccionada"
+        [disabled]="cargandoOpciones || materias.length === 0"
+        required
+      >
+        <option [ngValue]="null" disabled>Selecciona una materia</option>
+        <option *ngFor="let materia of materias" [ngValue]="materia.idMateria">
+          {{ materia.codigo }} - {{ materia.nombre }}
+        </option>
+      </select>
+      <small *ngIf="!cargandoOpciones && materias.length === 0">
+        No hay materias disponibles.
+      </small>
+    </label>
+
+    <label class="field">
+      <span>Pensum</span>
+      <select
+        name="pensum"
+        [(ngModel)]="pensumSeleccionado"
+        [disabled]="cargandoOpciones || pensums.length === 0"
+        required
+      >
+        <option [ngValue]="null" disabled>Selecciona un pensum</option>
+        <option *ngFor="let pensum of pensums" [ngValue]="pensum.idPensum">
+          {{ pensum.nombre }}
+        </option>
+      </select>
+      <small *ngIf="!cargandoOpciones && pensums.length === 0">
+        No hay pensums disponibles.
+      </small>
+    </label>
+
+    <div class="actions">
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="
+          cargandoOpciones ||
+          guardando ||
+          materiaSeleccionada === null ||
+          pensumSeleccionado === null
+        "
+      >
+        {{ guardando ? 'Vinculando...' : 'Vincular materia' }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-secondary"
+        [disabled]="guardando"
+        (click)="limpiarFormulario()"
+      >
+        Limpiar
+      </button>
+    </div>
+  </form>
+
+</section>
+
+<div
+  *ngIf="mensajeError || mensajeExito"
+  class="modal-backdrop"
+  (click)="cerrarModal()"
+>
+  <section
+    class="message-modal"
+    [class.error-modal]="mensajeError"
+    [class.success-modal]="mensajeExito"
+    [attr.role]="mensajeError ? 'alertdialog' : 'dialog'"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    aria-describedby="modal-message"
+    (click)="$event.stopPropagation()"
+  >
+    <div class="modal-icon" aria-hidden="true">
+      {{ mensajeError ? '!' : '✓' }}
+    </div>
+    <h2 id="modal-title">
+      {{ mensajeError ? 'No se pudo completar' : '¡Operación exitosa!' }}
+    </h2>
+    <p id="modal-message">{{ mensajeError || mensajeExito }}</p>
+    <button type="button" class="btn btn-primary" (click)="cerrarModal()">
+      Entendido
+    </button>
+  </section>
+</div>

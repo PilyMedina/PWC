@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import { Component, HostListener } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MateriaService } from '../../Services/Admin/Materia/materia-service';
 import { inject } from '@angular/core';
@@ -7,10 +7,11 @@ import { ChangeDetectorRef } from '@angular/core';
 import {MateriaForm} from '../../../Models/Admin/Materia/materia-form';
 import {MateriaItem} from '../../../Models/Admin/Materia/materia-item';
 import { Prerrequisito } from '../prerrequisito/prerrequisito';
+import { PensumMateria } from '../pensum-materia/pensum-materia';
 @Component({
   selector: 'app-materia',
   standalone: true,
-  imports: [CommonModule, FormsModule, Prerrequisito],
+  imports: [CommonModule, FormsModule, Prerrequisito, PensumMateria],
   templateUrl: './materia.html',
   styleUrl: './materia.scss',
 })
@@ -110,6 +111,14 @@ export class Materia {
       };
         
   }
+
+     @HostListener('document:keydown.escape')
+     cerrarModal(): void {
+       this.errorVisible = false;
+       this.mensajeError = '';
+       this.exitoVisible = false;
+       this.mensajeExito = '';
+     }
 
 }
 

@@ -7,13 +7,17 @@ import { EstudiantesSecciones } from '../../Services/Maestro/Secciones/estudiant
 import { CalificacionesService } from '../../Services/Registro/Calificaciones/calificaciones-service';
 import { GuardarCalificacionItem } from '../../../Models/Registro/Calificaciones/calificaciones-item';
 
+const DEPARTAMENTO_MUSICA_POPULAR = 1;
+const DEPARTAMENTO_MUSICA_CLASICA = 2;
+
 interface EstudianteCalificacion {
   idInscripcion: number;
   idEstudiante: number | string;
+  idDepartamento: number;
   matricula: string;
   nombre: string;
   apellido: string;
-  primeraCalificacion: number | null;
+  primerCalificacion: number | null;
   segundaCalificacion: number | null;
 }
 
@@ -95,10 +99,11 @@ export class Calificaciones implements OnInit {
          this.estudiantes = estudiantes.map((estudiante) => ({
       idEstudiante: estudiante.idEstudiante,
       idInscripcion: estudiante.idInscripcion,
+      idDepartamento: estudiante.idDepartamento,
       matricula: estudiante.matricula,
       nombre: estudiante.nombre,
       apellido: estudiante.apellido,
-      primeraCalificacion: null,
+      primerCalificacion: null,
       segundaCalificacion:  null,
     }));
 
@@ -114,11 +119,32 @@ export class Calificaciones implements OnInit {
         this.error = 'No se pudieron cargar los estudiantes.';
         this.cdRef.detectChanges();
       },
+      
     });
   }
 
+  get estudiantesMusicaPopular(): EstudianteCalificacion[] {
+    return this.estudiantes.filter(
+      estudiante => estudiante.idDepartamento === DEPARTAMENTO_MUSICA_POPULAR
+    );
+  }
+
+  get estudiantesMusicaClasica(): EstudianteCalificacion[] {
+    return this.estudiantes.filter(
+      estudiante => estudiante.idDepartamento === DEPARTAMENTO_MUSICA_CLASICA
+    );
+  }
+
+  get estudiantesConDepartamentoDesconocido(): EstudianteCalificacion[] {
+    return this.estudiantes.filter(
+      estudiante =>
+        estudiante.idDepartamento !== DEPARTAMENTO_MUSICA_POPULAR &&
+        estudiante.idDepartamento !== DEPARTAMENTO_MUSICA_CLASICA
+    );
+  }
+
  obtenerTotal(estudiante: EstudianteCalificacion): number | null {
-  const primera = estudiante.primeraCalificacion;
+  const primera = estudiante.primerCalificacion;
   const segunda = estudiante.segundaCalificacion;
 
   // Si no hay ninguna calificación todavía
@@ -163,13 +189,23 @@ if (!this.seccionSeleccionada) {
     return;
   }
 
+  if (this.estudiantesConDepartamentoDesconocido.length) {
+    this.mostrarModal(
+      'error',
+      'No se pueden registrar calificaciones: hay estudiantes con un departamento no reconocido.'
+    );
+    return;
+  }
+
   if (this.estudiantes.some(estudiante =>
-    estudiante.primeraCalificacion === null &&
-    estudiante.segundaCalificacion === null
+    estudiante.idDepartamento === DEPARTAMENTO_MUSICA_POPULAR
+      ? estudiante.primerCalificacion === null
+      : estudiante.primerCalificacion === null &&
+        estudiante.segundaCalificacion === null
   )) {
     this.mostrarModal(
       'error',
-      'Registra al menos una calificación para cada estudiante.'
+      'Registra la primera calificación para cada estudiante de Música Popular y al menos una calificación para cada estudiante de Música Clásica.'
     );
     return;
   }
@@ -177,7 +213,12 @@ if (!this.seccionSeleccionada) {
   if (this.estudiantes.some(estudiante =>
     !Number.isInteger(Number(estudiante.idInscripcion)) ||
     Number(estudiante.idInscripcion) <= 0 ||
-    [estudiante.primeraCalificacion, estudiante.segundaCalificacion].some(
+    [
+      estudiante.primerCalificacion,
+      ...(estudiante.idDepartamento === DEPARTAMENTO_MUSICA_POPULAR
+        ? []
+        : [estudiante.segundaCalificacion]),
+    ].some(
       calificacion => calificacion !== null &&
         (!Number.isFinite(calificacion) || calificacion < 0)
     )
@@ -211,21 +252,32 @@ if (!this.seccionSeleccionada) {
 
   this.estudiantes.forEach(estudiante => {
     const calificacion: GuardarCalificacionItem = {
-      idInscripcion: Number(estudiante.idInscripcion),
-      primeraCalificacion: estudiante.primeraCalificacion,
-      segundaCalificacion: estudiante.segundaCalificacion,
-    };
+  idInscripcion: Number(estudiante.idInscripcion),
+
+  // El backend espera "primerCalificacion"
+  primeraCalificacion: Number(estudiante.primerCalificacion),
+
+  // Popular: segunda nota automática en 0
+  // Clásica: se envía la nota introducida por el maestro
+  segundaCalificacion:
+    estudiante.idDepartamento === DEPARTAMENTO_MUSICA_POPULAR
+      ? 0
+      : Number(estudiante.segundaCalificacion),
+};
 
     this.calificacionesService.guardarCalificacion(calificacion).subscribe({
       next: () => {
         guardadas++;
         finalizarSiCorresponde();
       },
-      error: (error: unknown) => {
-        console.error('Error al guardar la calificación:', error);
-        errores++;
-        finalizarSiCorresponde();
-      },
+     error: (error: any) => {
+  console.error('Status:', error.status);
+  console.error('Mensaje del backend:', error.error);
+  console.error('Error completo:', error);
+
+  errores++;
+  finalizarSiCorresponde();
+}
     });
   });
 }

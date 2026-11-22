@@ -39,4 +39,16 @@ export class CalificacionesService {
       }
     );
   }
+
+obtenerMisCalificaciones(): Observable<CalificacionesItem[]> {
+  return this.http.get<CalificacionesItem[]>(
+  `${this.apiUrl}/mis-calificaciones`
+  );
+}
+obtenerTodasMisCalificaciones(): Observable<CalificacionesItem[]> {
+  return this.http.get<CalificacionesItem[]>(
+  `${this.apiUrl}/todas-mis-calificaciones`
+  );
+}
+
 }

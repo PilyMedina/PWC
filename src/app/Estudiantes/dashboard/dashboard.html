@@ -7,7 +7,7 @@
   </section>
 
   <!-- Pensum -->
-  <section class="pensum-section">
+  <section class="pensum-section card">
     <div class="section-header">
       <h2>Pensum</h2>
     </div>
@@ -29,6 +29,36 @@
         </tbody>
       </table>
     </div>
+  </section>
+
+  <section class="calificacion-historica card">
+    <h2>Calificacion Historica</h2>
+    <!-- @if (cargandoCalificaciones) {
+      <p class="estado-calificaciones">Cargando calificaciones...</p>
+    } @else if (errorCalificaciones) {
+      <p class="estado-calificaciones error">{{ errorCalificaciones }}</p>
+    } @else if (calificaciones.length === 0) {
+      <p class="estado-calificaciones">No hay materias con calificacion registrada.</p>
+    } @else { -->
+      <div class="historica-table-wrapper">
+        <table class="historica-table">
+          <thead>
+            <tr>
+              <th>Materia</th>
+              <th>Calificación</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (calificacion of calificacion; track $index) {
+              <tr>
+                <td>{{ calificacion.materia }}</td>
+                <td>{{ calificacion.calificacionTotal ?? '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    
   </section>
 
   <!-- Tarjeta de promedio -->

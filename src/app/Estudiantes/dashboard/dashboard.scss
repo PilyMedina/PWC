@@ -100,6 +100,10 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
   border: 1px solid rgba($border, 0.9);
   box-shadow: $shadow;
   padding: 1rem;
+  box-sizing: border-box;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
 }
 
 .pensum-section .section-header {
@@ -124,7 +128,30 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
 // }
 .pensum-table-wrapper {
   width: 100%;
-  overflow-x: auto;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+  scrollbar-color: #dc2626 #f1f1f1;
+  scrollbar-width: thin;
+}
+
+.pensum-table-wrapper::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.pensum-table-wrapper::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 999px;
+}
+
+.pensum-table-wrapper::-webkit-scrollbar-thumb {
+  background: #dc2626;
+  border-radius: 999px;
+}
+
+.pensum-table-wrapper::-webkit-scrollbar-thumb:hover {
+  background: #b91c1c;
 }
 
 .pensum-table {
@@ -196,6 +223,53 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
   padding-right: 1.25rem;
 }
 
+.calificacion-historica {
+  box-sizing: border-box;
+  height: 420px;
+  display: flex;
+  flex-direction: column;
+}
+
+.calificacion-historica h2 {
+  flex: 0 0 auto;
+  margin: 0 0 1rem;
+  color: $primary-color;
+  font-size: 1.1rem;
+}
+
+.historica-table-wrapper {
+  width: 100%;
+  min-height: 0;
+  flex: 1;
+  overflow: auto;
+}
+
+.historica-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.historica-table th,
+.historica-table td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba($border, 0.9);
+}
+
+.historica-table th {
+  color: $surface;
+  background: $primary-color;
+}
+
+.estado-calificaciones {
+  margin: 0;
+  color: $text-muted;
+}
+
+.estado-calificaciones.error {
+  color: #b91c1c;
+}
+
 @media (min-width: 900px) {
   .dashboard-container {
     grid-template-columns: 3fr 1fr;
@@ -209,8 +283,13 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
     grid-column: 1 / 2;
   }
 
+  .calificacion-historica {
+    grid-column: 1 / 2;
+  }
+
   .dashboard-cards {
     grid-column: 2 / 3;
+    grid-row: 2;
     align-items: start;
   }
 
@@ -248,6 +327,7 @@ $shadow: 0 18px 40px rgba(13, 32, 78, 0.08);
 
   .dashboard-cards {
     width: 100%;
+    grid-row: auto;
   }
 }
 

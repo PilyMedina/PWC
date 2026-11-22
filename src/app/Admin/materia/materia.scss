@@ -216,6 +216,63 @@
   margin-top: 20px;
 }
 
+.modal-backdrop {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.55);
+}
+
+.message-modal {
+  width: min(100%, 440px);
+  padding: 32px;
+  border: 1px solid #edf2ff;
+  border-radius: 24px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px rgba(15, 23, 42, 0.24);
+  text-align: center;
+}
+
+.modal-icon {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 16px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+
+.error-modal .modal-icon {
+  background: #fff1f0;
+  color: #b42318;
+}
+
+.success-modal .modal-icon {
+  background: #eaf8f0;
+  color: #18794e;
+}
+
+.message-modal h2 {
+  margin: 0 0 10px;
+  color: #14213d;
+  font-size: 1.25rem;
+}
+
+.message-modal p {
+  margin: 0 0 24px;
+  color: #64748b;
+  line-height: 1.6;
+}
+
+.message-modal .btn {
+  min-width: 140px;
+}
+
 @media (min-width: 860px) {
   .prerequisito-layout {
     grid-template-columns: 1fr 1fr;
@@ -237,5 +294,9 @@
 
   .btn {
     width: 100%;
+  }
+
+  .message-modal {
+    padding: 26px 22px;
   }
 }

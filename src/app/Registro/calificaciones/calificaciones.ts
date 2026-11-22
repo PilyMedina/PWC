@@ -229,6 +229,7 @@ cambiarSeccion(): void {
 
         this.estudiantes = estudiantes.map((estudiante) => ({
           idInscripcion: estudiante.idInscripcion,
+          idDepartamento: estudiante.idDepartamento,
           idEstudiante: estudiante.idEstudiante,
           matricula: estudiante.matricula,
           nombre: estudiante.nombre,
