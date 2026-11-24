@@ -1,0 +1,309 @@
+<main class="page-shell">
+  <header class="page-header">
+    <div>
+      <p class="eyebrow">Registro académico</p>
+      <h1>Gestión de inscripciones</h1>
+      <p class="page-subtitle">Selecciona o retira materias de estudiantes.</p>
+      <p class="page-description">
+        Consulta la oferta asignada a cada estudiante y administra sus secciones inscritas.
+      </p>
+    </div>
+    <div class="header-mark" aria-hidden="true">
+      <span class="material-icons">assignment_turned_in</span>
+    </div>
+  </header>
+
+  @if (error) {
+    <p class="feedback feedback--error" role="alert">{{ error }}</p>
+  }
+  @if (mensajeExito) {
+    <p class="feedback feedback--success" role="status">{{ mensajeExito }}</p>
+  }
+
+  <section class="panel search-panel" aria-labelledby="search-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Consulta</p>
+        <h2 id="search-title">Buscar estudiante</h2>
+      </div>
+      <span class="heading-icon material-icons" aria-hidden="true">person_search</span>
+    </div>
+
+    <div class="search-controls">
+      <label class="field" for="student-search">
+        <span>Nombre, apellido o matrícula</span>
+        <input
+          id="student-search"
+          type="search"
+          name="studentSearch"
+          [(ngModel)]="filtro"
+          (keyup.enter)="buscarEstudiantes()"
+          placeholder="Ej. matrícula o nombre del estudiante"
+          autocomplete="off"
+          [disabled]="cargandoBusqueda || cargandoMaterias || operacionEnCurso !== null"
+        />
+      </label>
+      <button
+        class="button button--primary search-button"
+        type="button"
+        (click)="buscarEstudiantes()"
+        [disabled]="cargandoBusqueda || cargandoMaterias || operacionEnCurso !== null"
+      >
+        @if (cargandoBusqueda) {
+          <span class="spinner" aria-hidden="true"></span>
+          Buscando...
+        } @else {
+          <span class="material-icons" aria-hidden="true">search</span>
+          Buscar estudiante
+        }
+      </button>
+    </div>
+
+    @if (cargandoBusqueda) {
+      <p class="inline-status" role="status">Buscando estudiante...</p>
+    }
+
+    @if (estudiantes.length > 0) {
+      <div class="search-results" aria-label="Resultados de búsqueda">
+        @for (estudiante of estudiantes; track estudiante.idEstudiante) {
+          <article class="result-card">
+            <div class="result-avatar material-icons" aria-hidden="true">person</div>
+            <div class="result-details">
+              <h3>{{ estudiante.nombre }} {{ estudiante.apellido }}</h3>
+              <p>Matrícula: <strong>{{ estudiante.matricula }}</strong></p>
+              <p>{{ estudiante.departamento }}</p>
+            </div>
+            <button
+              class="button button--secondary"
+              type="button"
+              (click)="seleccionarEstudiante(estudiante)"
+              [disabled]="cargandoMaterias || operacionEnCurso !== null"
+            >
+              Seleccionar
+              <span class="material-icons" aria-hidden="true">arrow_forward</span>
+            </button>
+          </article>
+        }
+      </div>
+    } @else if (busquedaRealizada && !cargandoBusqueda) {
+      <p class="empty-message">No se encontraron estudiantes con ese criterio de búsqueda.</p>
+    }
+  </section>
+
+  @if (estudianteSeleccionado; as estudiante) {
+    <section class="panel student-panel" aria-labelledby="student-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Estudiante seleccionado</p>
+          <h2 id="student-title">{{ estudiante.nombre }} {{ estudiante.apellido }}</h2>
+        </div>
+        <span class="student-id">ID {{ estudiante.idEstudiante }}</span>
+      </div>
+
+      <dl class="student-facts">
+        <div>
+          <dt>Matrícula</dt>
+          <dd>{{ matricula || estudiante.matricula }}</dd>
+        </div>
+        <div>
+          <dt>Departamento</dt>
+          <dd>{{ departamento || estudiante.departamento }}</dd>
+        </div>
+      </dl>
+    </section>
+
+    @if (cargandoMaterias) {
+      <section class="panel loading-panel" role="status">
+        <span class="spinner spinner--large" aria-hidden="true"></span>
+        <p>Cargando materias del estudiante...</p>
+      </section>
+    } @else if (materiasConsultadas) {
+      <section class="summary-grid" aria-label="Resumen de materias">
+        <article class="summary-card summary-card--blue">
+          <span class="summary-icon material-icons" aria-hidden="true">library_books</span>
+          <div>
+            <p>Materias inscritas</p>
+            <strong>{{ materiasInscritas.length }}</strong>
+          </div>
+        </article>
+        <article class="summary-card summary-card--green">
+          <span class="summary-icon material-icons" aria-hidden="true">auto_stories</span>
+          <div>
+            <p>Materias disponibles</p>
+            <strong>{{ materiasDisponibles.length }}</strong>
+          </div>
+        </article>
+        <article class="summary-card summary-card--amber">
+          <span class="summary-icon material-icons" aria-hidden="true">event_seat</span>
+          <div>
+            <p>Secciones con cupos</p>
+            <strong>{{ seccionesConCuposDisponibles }}</strong>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel subjects-panel" aria-labelledby="enrolled-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Inscripción actual</p>
+            <h2 id="enrolled-title">Materias inscritas</h2>
+          </div>
+          <span class="section-count">{{ materiasInscritas.length }}</span>
+        </div>
+
+        @if (materiasInscritas.length > 0) {
+          <div class="subject-grid">
+            @for (materia of materiasInscritas; track materia.idSeccion) {
+              <article class="subject-card">
+                <div class="subject-card__heading">
+                  <div>
+                    <span class="subject-status subject-status--enrolled">Inscrita</span>
+                    <h3>{{ materia.nombreMateria }}</h3>
+                    <p class="section-name">Sección {{ materia.nombreSeccion }}</p>
+                  </div>
+                  <span class="subject-icon material-icons" aria-hidden="true">menu_book</span>
+                </div>
+
+                <dl class="subject-facts">
+                  <div>
+                    <dt>Código de materia</dt>
+                    <dd>{{ materia.idMateria }}</dd>
+                  </div>
+                  <div>
+                    <dt>Cupo máximo</dt>
+                    <dd>{{ materia.cupoMaximo }}</dd>
+                  </div>
+                  <div>
+                    <dt>Inscritos</dt>
+                    <dd>{{ materia.inscritos }}</dd>
+                  </div>
+                  <div>
+                    <dt>Disponibles</dt>
+                    <dd>{{ materia.disponibles }}</dd>
+                  </div>
+                </dl>
+
+                @if (materia.idInscripcion === null) {
+                  <p class="card-note">No se puede retirar: falta el identificador de inscripción.</p>
+                }
+                <button
+                  class="button button--danger card-action"
+                  type="button"
+                  (click)="retirarMateria(materia)"
+                  [disabled]="
+                    materia.idInscripcion === null ||
+                    cargandoMaterias ||
+                    operacionEnCurso !== null
+                  "
+                >
+                  @if (
+                    operacionEnCurso === 'retirar' &&
+                    idInscripcionEnProceso === materia.idInscripcion
+                  ) {
+                    <span class="spinner" aria-hidden="true"></span>
+                    Procesando...
+                  } @else {
+                    <span class="material-icons" aria-hidden="true">remove_circle_outline</span>
+                    Retirar materia
+                  }
+                </button>
+              </article>
+            } @empty {
+              <p class="empty-message empty-message--wide">
+                No hay materias inscritas para este estudiante.
+              </p>
+            }
+          </div>
+        } @else {
+          <p class="empty-message">No hay materias inscritas para este estudiante.</p>
+        }
+      </section>
+
+      <section class="panel subjects-panel" aria-labelledby="available-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Oferta académica activa</p>
+            <h2 id="available-title">Materias disponibles</h2>
+          </div>
+          <span class="section-count">{{ materiasDisponibles.length }}</span>
+        </div>
+
+        @if (materiasDisponibles.length > 0) {
+          <div class="subject-grid">
+            @for (materia of materiasDisponibles; track materia.idSeccion) {
+              <article class="subject-card">
+                <div class="subject-card__heading">
+                  <div>
+                    @if (materia.disponibles > 0) {
+                      <span class="subject-status subject-status--available">Disponible</span>
+                    } @else {
+                      <span class="subject-status subject-status--full">Completa</span>
+                    }
+                    <h3>{{ materia.nombreMateria }}</h3>
+                    <p class="section-name">Sección {{ materia.nombreSeccion }}</p>
+                  </div>
+                  <span class="subject-icon material-icons" aria-hidden="true">menu_book</span>
+                </div>
+
+                <dl class="subject-facts">
+                  <div>
+                    <dt>Cupo máximo</dt>
+                    <dd>{{ materia.cupoMaximo }}</dd>
+                  </div>
+                  <div>
+                    <dt>Inscritos</dt>
+                    <dd>{{ materia.inscritos }}</dd>
+                  </div>
+                  <div>
+                    <dt>Disponibles</dt>
+                    <dd>{{ materia.disponibles }}</dd>
+                  </div>
+                </dl>
+
+                <button
+                  class="button button--primary card-action"
+                  type="button"
+                  (click)="inscribirMateria(materia)"
+                  [disabled]="
+                    materia.disponibles <= 0 ||
+                    cargandoMaterias ||
+                    operacionEnCurso !== null ||
+                    estudianteSeleccionado === null
+                  "
+                >
+                  @if (
+                    operacionEnCurso === 'inscribir' &&
+                    idSeccionEnProceso === materia.idSeccion
+                  ) {
+                    <span class="spinner" aria-hidden="true"></span>
+                    Procesando...
+                  } @else if (materia.disponibles <= 0) {
+                    <span class="material-icons" aria-hidden="true">block</span>
+                    Sección completa
+                  } @else {
+                    <span class="material-icons" aria-hidden="true">add_circle_outline</span>
+                    Inscribir materia
+                  }
+                </button>
+              </article>
+            } @empty {
+              <p class="empty-message empty-message--wide">
+                No hay materias disponibles para este estudiante en las ofertas académicas activas.
+              </p>
+            }
+          </div>
+        } @else {
+          <p class="empty-message">
+            No hay materias disponibles para este estudiante en las ofertas académicas activas.
+          </p>
+        }
+      </section>
+    }
+  } @else {
+    <section class="panel initial-state" aria-live="polite">
+      <span class="initial-state__icon material-icons" aria-hidden="true">manage_search</span>
+      <h2>Selecciona un estudiante</h2>
+      <p>Busca y selecciona un estudiante para consultar sus materias.</p>
+    </section>
+  }
+</main>

@@ -12,21 +12,37 @@
           name="filtro"
           placeholder="Buscar por matrícula, nombre, apellido o cédula"
           (keyup.enter)="buscar()"
+          [disabled]="cargandoEstudiantes || !!errorEstudiantes"
         />
       </label>
-      <button class="action-button button-search" type="button" (click)="buscar()">
+      <button
+        class="action-button button-search"
+        type="button"
+        (click)="buscar()"
+        [disabled]="cargandoEstudiantes || !!errorEstudiantes"
+      >
         <span class="material-icons">search</span>
         Buscar
       </button>
     </div>
-    <div class="results-card">
+    <p *ngIf="cargandoEstudiantes" class="empty-state" role="status">
+      Cargando estudiantes...
+    </p>
+    <div *ngIf="errorEstudiantes" class="empty-state" role="alert">
+      <p>{{ errorEstudiantes }}</p>
+      <button class="action-button button-search" type="button" (click)="cargarEstudiantes()">
+        Reintentar
+      </button>
+    </div>
+
+    <div *ngIf="!cargandoEstudiantes && !errorEstudiantes" class="results-card">
       <div class="results-header">
         <h3>Resultados</h3>
-        <span>{{ estudiantes.length }} registros</span>
+        <span>{{ estudiantesFiltrados.length }} registros</span>
       </div>
 
-      <div *ngIf="estudiantes.length; else emptyState" class="results-grid">
-        <article *ngFor="let estudiante of estudiantes" class="student-card">
+      <div *ngIf="estudiantesFiltrados.length; else emptyState" class="results-grid">
+        <article *ngFor="let estudiante of estudiantesFiltrados" class="student-card">
           <div class="avatar">
             <span class="material-icons">person</span>
           </div>
@@ -64,7 +80,13 @@
       <ng-template #emptyState>
         <div class="empty-state">
           <span class="material-icons">info</span>
-          <p>No se encontraron estudiantes con ese criterio de búsqueda.</p>
+          <p>
+            {{
+              busquedaRealizada
+                ? 'No se encontraron estudiantes con ese criterio de búsqueda.'
+                : 'Escribe un criterio para buscar estudiantes.'
+            }}
+          </p>
         </div>
       </ng-template>
     </div>

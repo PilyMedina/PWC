@@ -179,6 +179,7 @@
       } @else if (modal === 'duplicate') {
         <span class="modal-icon error-icon" aria-hidden="true">&#10005;</span>
         <h2 id="modal-title">Esta materia ya está seleccionada</h2>
+        <p>{{ mensajeErrorModal }}</p>
 
         <button
           type="button"
@@ -197,6 +198,9 @@
               : 'No se pudo seleccionar la materia'
           }}
         </h2>
+        @if (mensajeErrorModal) {
+          <p>{{ mensajeErrorModal }}</p>
+        }
 
         <button
           type="button"

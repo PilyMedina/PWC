@@ -5,6 +5,7 @@ import { Dashboard } from './dashboard';
 import { PensumMateriaService } from '../../Services/Estudiantes/pensum-materia-service';
 import { CalificacionesService } from '../../Services/Registro/Calificaciones/calificaciones-service';
 import { NotaHistoricaService } from '../../Services/Registro/Nota_Historica/nota-historica-service';
+import { Departamento } from '../../Services/Generales/departamento';
 
 describe('Dashboard', () => {
   let component: Dashboard;
@@ -23,6 +24,13 @@ describe('Dashboard', () => {
         {
           provide: PensumMateriaService,
           useValue: { ObtenerMateriasPensum: () => of(materias) },
+        },
+        {
+          provide: Departamento,
+          useValue: {
+            ObtenerDepartamentos: () =>
+              of([{ id: 1, nombre: 'Canto', descripcion: '', modalidad: '' }]),
+          },
         },
         {
           provide: CalificacionesService,
@@ -60,6 +68,7 @@ describe('Dashboard', () => {
 
     fixture = TestBed.createComponent(Dashboard);
     component = fixture.componentInstance;
+    fixture.detectChanges();
     await fixture.whenStable();
   });
 
@@ -73,6 +82,12 @@ describe('Dashboard', () => {
     expect(rows.length).toBe(2);
     expect(rows[0].textContent.trim()).toBe('Matemáticas Básicas');
     expect(rows[1].textContent.trim()).toBe('Comunicación');
+  });
+
+  it('muestra el departamento del estudiante en el encabezado', () => {
+    const titulo = fixture.nativeElement.querySelector('.dashboard-header h1');
+
+    expect(titulo.textContent.trim()).toBe('Canto');
   });
 
   it('no compara ni resalta materias del pensum', () => {

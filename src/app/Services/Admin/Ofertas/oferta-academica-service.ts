@@ -15,8 +15,10 @@ crearOferta(oferta: OfertaForm): Observable<any> {
   return this.http.post<any>(`${this.apiUrl}crearOferta`, oferta);
 }
 
-   obtenerPorPeriodo(periodoId: number) {
-  return this.http.get<any>(
+  obtenerPorPeriodo(
+    periodoId: number
+  ): Observable<OfertaItem[] | { data: OfertaItem[] }> {
+  return this.http.get<OfertaItem[] | { data: OfertaItem[] }>(
     `${this.apiUrl}periodo/${periodoId}`
   );
 }

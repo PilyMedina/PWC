@@ -1,0 +1,156 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.page-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+  color: #14213d;
+  font-family: Inter, 'Segoe UI', sans-serif;
+}
+
+.page-header,
+.filters-card,
+.table-card {
+  min-width: 0;
+  padding: 24px;
+  border: 1px solid #edf2ff;
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+}
+
+.page-header h1,
+.card-header h2 {
+  margin: 0;
+}
+
+.page-header p,
+.card-header p {
+  margin: 8px 0 0;
+  color: #64748b;
+}
+
+.card-header {
+  margin-bottom: 20px;
+}
+
+.filters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 10px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.field select {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 50px;
+  padding: 14px 15px;
+  border: 1px solid #dfe7ff;
+  border-radius: 12px;
+  background: #fcfdff;
+  color: #14213d;
+  font: inherit;
+}
+
+.field select:disabled {
+  cursor: not-allowed;
+  background: #f1f5f9;
+  color: #64748b;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.occupancy-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.occupancy-table th,
+.occupancy-table td {
+  padding: 14px 12px;
+  border-bottom: 1px solid #edf2ff;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.occupancy-table th {
+  background: #f8faff;
+  color: #14213d;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.occupancy-table td {
+  color: #334155;
+}
+
+.occupancy-status {
+  display: inline-flex;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.occupancy-status--available {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.occupancy-status--complete {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.empty-state,
+.error-state,
+.connection-message,
+.status-message,
+.empty-table {
+  padding: 18px;
+  color: #64748b;
+  text-align: center;
+}
+
+.error-state {
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  background: #fff7f7;
+  color: #b42318;
+}
+
+.connection-message {
+  margin: 0;
+  border: 1px solid #fde68a;
+  border-radius: 12px;
+  background: #fffbeb;
+  color: #92400e;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    padding: 16px;
+  }
+
+  .filters-grid {
+    grid-template-columns: 1fr;
+  }
+}

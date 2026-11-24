@@ -21,9 +21,6 @@
           <dl class="profile-info">
             <div><dt>Nombre</dt><dd>{{nombre}}</dd></div>
             <div><dt>Apellido</dt><dd>{{apellido}}</dd></div>
-            <div><dt>Departamento</dt><dd>-</dd></div>
-            <div><dt>Instrumentos</dt><dd>-</dd></div>
-            <div><dt>Matrícula</dt><dd>-</dd></div>
             <div><dt>Correo</dt><dd>-</dd></div>
           </dl>
         </section>
@@ -53,6 +50,12 @@
           <a routerLink="/admin/crear-admin" class="menu-item" routerLinkActive="active">
             <span class="material-icons">person_add</span>
             <span>Agregar admin</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/crear-registro" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">assignment_ind</span>
+            <span>Agregar Registro</span>
           </a>
         </li>
         <li>
@@ -89,6 +92,12 @@
           <a routerLink="/admin/seccion" class="menu-item" routerLinkActive="active">
             <span class="material-icons">groups</span>
             <span>Sección</span>
+          </a>
+        </li>
+        <li>
+          <a routerLink="/admin/accion" class="menu-item" routerLinkActive="active">
+            <span class="material-icons">fact_check</span>
+            <span>Auditoría del sistema</span>
           </a>
         </li>
       </ul>

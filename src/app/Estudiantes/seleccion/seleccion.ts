@@ -28,6 +28,7 @@ export class Seleccion implements OnInit {
   cargando = false;
   error = '';
   procesandoEliminacion = false;
+  mensajeErrorModal = '';
 
   modal:
     | 'success'
@@ -98,6 +99,7 @@ export class Seleccion implements OnInit {
   }
 
   seleccionarMateria(idSeccion: number): void {
+    this.mensajeErrorModal = '';
     this.seleccionMateria.seleccionarMateria(idSeccion).subscribe({
       next: () => {
         this.modal = 'success';
@@ -122,16 +124,24 @@ export class Seleccion implements OnInit {
 
       //   this.cdRef.detectChanges();
       // },
-      error: (error) => {
-  console.error('Error al inscribirse:', error);
-  console.error('Status:', error.status);
-  console.error('Mensaje del backend:', error.error);
+      error: (error: unknown) => {
+        console.error('Error al inscribirse:', error);
+        const mensaje = this.obtenerMensajeError(error);
 
-  this.obtenerMensajeError =
-    error.error?.message ||
-    error.error?.mensaje ||
-    'No se pudo realizar la inscripción.';
-}
+        if (this.esMateriaEnOtraSeccion(mensaje)) {
+          this.mensajeErrorModal =
+            'El estudiante ya tiene inscrita esta materia en otra sección.';
+          this.modal = 'duplicate';
+        } else if (this.esMateriaDuplicada(mensaje)) {
+          this.mensajeErrorModal = mensaje || 'Esta materia ya está seleccionada.';
+          this.modal = 'duplicate';
+        } else {
+          this.mensajeErrorModal = mensaje || 'No se pudo realizar la inscripción.';
+          this.modal = 'error';
+        }
+
+        this.cdRef.detectChanges();
+      },
     });
   }
 
@@ -152,6 +162,7 @@ export class Seleccion implements OnInit {
       },
       error: () => {
         this.procesandoEliminacion = false;
+        this.mensajeErrorModal = 'No se pudo quitar la materia de tu selección.';
         this.modal = 'delete-error';
         this.cdRef.detectChanges();
       },
@@ -162,17 +173,47 @@ mostrarSeleccionModal: boolean = false;
   cerrarModal(): void {
     if (!this.procesandoEliminacion) {
       this.modal = null;
+      this.mensajeErrorModal = '';
     }
   }
 
-  private obtenerMensajeError(error: any): string {
-    if (typeof error?.error === 'string') {
+  private obtenerMensajeError(error: unknown): string {
+    if (!(error instanceof HttpErrorResponse)) {
+      return '';
+    }
+
+    if (typeof error.error === 'string') {
       return error.error;
     }
 
-    return error?.error?.mensaje
-      ?? error?.error?.message
-      ?? error?.message
-      ?? '';
+    if (typeof error.error === 'object' && error.error !== null) {
+      const payload = error.error as Record<string, unknown>;
+      const mensaje = payload['mensaje'] ?? payload['message'] ?? payload['title'] ?? payload['detail'];
+      if (typeof mensaje === 'string') {
+        return mensaje;
+      }
+    }
+
+    return error.message;
+  }
+
+  private esMateriaEnOtraSeccion(mensaje: string): boolean {
+    return this.normalizarMensaje(mensaje).includes(
+      'ya tiene inscrita esta materia en otra seccion',
+    );
+  }
+
+  private esMateriaDuplicada(mensaje: string): boolean {
+    const texto = this.normalizarMensaje(mensaje);
+    return texto.includes('materia ya esta seleccionada')
+      || texto.includes('ya esta inscrito en esta seccion')
+      || texto.includes('ya tiene inscrita esta materia');
+  }
+
+  private normalizarMensaje(mensaje: string): string {
+    return mensaje
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '');
   }
 }

@@ -1,4 +1,6 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { of } from 'rxjs';
+import { CrearAdminService } from '../../Services/Admin/CrearAdmin/crear-admin-service';
 
 import { CrearAdmin } from './crear-admin';
 
@@ -8,9 +10,14 @@ describe('CrearAdmin', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [CrearAdmin]
-    })
-    .compileComponents();
+      imports: [CrearAdmin],
+      providers: [
+        {
+          provide: CrearAdminService,
+          useValue: { crearAdmin: () => of({}) },
+        },
+      ],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(CrearAdmin);
     component = fixture.componentInstance;

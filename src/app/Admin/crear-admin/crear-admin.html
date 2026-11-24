@@ -1,89 +1,161 @@
-<div class="admin-page">
+<main class="registro-page">
   <header class="page-header">
+    <div class="header-mark" aria-hidden="true">
+      <span class="material-icons">admin_panel_settings</span>
+    </div>
     <div>
+      <p class="eyebrow">Administración · Usuarios</p>
       <h1>Crear administrador</h1>
-      <p>Gestiona los datos de usuarios con acceso administrativo.</p>
+      <p class="page-description">Gestiona los datos de usuarios con acceso administrativo.</p>
     </div>
   </header>
 
-  <section class="content-grid">
-    <div class="card form-card">
-      <div class="card-header">
-        <div>
-          <h2>Información personal</h2>
-          <p>Completa los campos para crear un administrador.</p>
+  <section class="form-card" aria-labelledby="form-title">
+    <div class="card-heading">
+      <div class="heading-icon" aria-hidden="true">
+        <span class="material-icons">badge</span>
+      </div>
+      <div>
+        <h2 id="form-title">Información personal</h2>
+        <p>Completa los campos para crear un administrador.</p>
+      </div>
+    </div>
+
+    <form #adminForm="ngForm" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nombre">Nombre <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">person</span>
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              [(ngModel)]="admin.nombre"
+              #nombreControl="ngModel"
+              autocomplete="given-name"
+              placeholder="Ej. Ana"
+              required
+              aria-describedby="nombre-error"
+            />
+          </div>
+          @if (nombreControl.invalid && nombreControl.touched) {
+            <p class="field-error" id="nombre-error">El nombre es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="apellido">Apellido <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">person_outline</span>
+            <input
+              id="apellido"
+              type="text"
+              name="apellido"
+              [(ngModel)]="admin.apellido"
+              #apellidoControl="ngModel"
+              autocomplete="family-name"
+              placeholder="Ej. García"
+              required
+              aria-describedby="apellido-error"
+            />
+          </div>
+          @if (apellidoControl.invalid && apellidoControl.touched) {
+            <p class="field-error" id="apellido-error">El apellido es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field field-full">
+          <label for="correo">Correo electrónico <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">mail_outline</span>
+            <input
+              id="correo"
+              type="email"
+              name="correo"
+              [(ngModel)]="admin.correo"
+              #correoControl="ngModel"
+              autocomplete="email"
+              placeholder="ejemplo@dominio.com"
+              required
+              email
+              aria-describedby="correo-error"
+            />
+          </div>
+          @if (correoControl.invalid && correoControl.touched) {
+            @if (correoControl.errors?.['required']) {
+              <p class="field-error" id="correo-error">El correo electrónico es obligatorio.</p>
+            } @else {
+              <p class="field-error" id="correo-error">Ingresa un correo electrónico válido.</p>
+            }
+          }
+        </div>
+
+        <div class="field field-full">
+          <label for="password">Contraseña <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap password-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">lock_outline</span>
+            <input
+              id="password"
+              [type]="mostrarPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="admin.password"
+              #passwordControl="ngModel"
+              autocomplete="new-password"
+              placeholder="Crea una contraseña segura"
+              required
+              pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$"
+              aria-describedby="password-hint password-error"
+            />
+            <button
+              type="button"
+              class="visibility-button"
+              (click)="mostrarPassword = !mostrarPassword"
+              [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="mostrarPassword"
+            >
+              <span class="material-icons" aria-hidden="true">{{ mostrarPassword ? 'visibility_off' : 'visibility' }}</span>
+            </button>
+          </div>
+          <p class="field-hint" id="password-hint">Debe incluir mayúscula, minúscula, número y símbolo (mínimo 9 caracteres).</p>
+          @if (passwordControl.invalid && passwordControl.touched) {
+            @if (passwordControl.errors?.['required']) {
+              <p class="field-error" id="password-error">La contraseña es obligatoria.</p>
+            } @else {
+              <p class="field-error" id="password-error">La contraseña no cumple los requisitos indicados.</p>
+            }
+          }
         </div>
       </div>
 
-      <form class="admin-form" #adminForm="ngForm">
-        <label class="field">
-          <span>Nombre</span>
-          <input type="text" [(ngModel)]="admin.nombre" name="nombre" placeholder="Ej. Ana" required />
-        </label>
-
-        <label class="field">
-          <span>Apellido</span>
-          <input type="text" [(ngModel)]="admin.apellido" name="apellido" placeholder="Ej. García" required />
-        </label>
-
-        <label class="field">
-          <span>Correo electrónico</span>
-          <input type="email" [(ngModel)]="admin.correo" name="correo" placeholder="ejemplo@dominio.com" required />
-        </label>
-
-        <label class="field">
-          <span>Contraseña</span>
-          <input type="password" [(ngModel)]="admin.password" name="password" placeholder="••••••••" required />
-        </label>
-
-        @if (mensajeCamposVacios) {
-          <div class="validation-bar">
-            <span>Ningún campo puede estar vacío.</span>
-          </div>
-        }
-
-        <div class="actions">
-          <button type="button" class="btn btn-primary" [disabled]="!formularioListo" (click)="guardar()">
-            Crear
-          </button>
+      @if (errorVisible || exitoVisible) {
+        <div
+          class="status-message"
+          [class.status-success]="exitoVisible"
+          [class.status-error]="errorVisible"
+          role="status"
+          aria-live="polite"
+        >
+          <span class="material-icons" aria-hidden="true">{{ exitoVisible ? 'check_circle' : 'error_outline' }}</span>
+          <span>{{ exitoVisible ? mensajeExito : mensajeError }}</span>
         </div>
-      </form>
-    </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" class="button button-secondary" (click)="limpiar()">
+          <span class="material-icons" aria-hidden="true">restart_alt</span>
+          Limpiar formulario
+        </button>
+        <button
+          type="button"
+          class="button button-primary"
+          [disabled]="!formularioListo || !adminForm.valid"
+          (click)="guardar()"
+        >
+          <span class="material-icons" aria-hidden="true">person_add</span>
+          Crear administrador
+        </button>
+      </div>
+    </form>
   </section>
-</div>
-
-@if (errorVisible || exitoVisible) {
-  <div class="modal-backdrop" (click)="closeModal()">
-    <div
-      class="modal-card"
-      [class.modal-error]="errorVisible"
-      [class.modal-success]="exitoVisible"
-      (click)="$event.stopPropagation()"
-    >
-      <button type="button" class="modal-close" aria-label="Cerrar modal" (click)="closeModal()">×</button>
-
-      @if (errorVisible) {
-        <div class="modal-icon">!</div>
-      }
-
-      @if (exitoVisible) {
-        <div class="modal-icon success-icon">✓</div>
-      }
-
-      @if (errorVisible) {
-        <h3>No se pudo crear</h3>
-      }
-
-      @if (exitoVisible) {
-        <h3>Usuario creado</h3>
-      }
-
-      <p>{{ errorVisible ? mensajeError : mensajeExito }}</p>
-
-      <button type="button" class="btn btn-primary modal-button" (click)="closeModal()">
-        Cerrar
-      </button>
-    </div>
-  </div>
-}
-
+</main>

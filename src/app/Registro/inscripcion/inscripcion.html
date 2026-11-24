@@ -1,0 +1,109 @@
+<main class="page-shell">
+  <header class="page-header">
+    <h1>Ocupación de secciones</h1>
+    <p>Consulta en tiempo real la disponibilidad de las secciones académicas.</p>
+  </header>
+
+  <section class="filters-card" aria-labelledby="filters-title">
+    <div class="card-header">
+      <h2 id="filters-title">Oferta académica</h2>
+      <p>Selecciona el período y la oferta que deseas consultar.</p>
+    </div>
+
+    <div class="filters-grid">
+      <label class="field">
+        <span>Período académico</span>
+        <select
+          [ngModel]="periodoSeleccionado"
+          (ngModelChange)="cambiarPeriodo($event)"
+          name="periodo"
+          [disabled]="cargandoPeriodos"
+        >
+          <option [ngValue]="null">Seleccione un período</option>
+          @for (periodo of periodos; track periodo.id) {
+            <option [ngValue]="periodo.id">{{ periodo.nombre }}</option>
+          }
+          @empty {
+            <option [ngValue]="null" disabled>No hay períodos disponibles</option>
+          }
+        </select>
+      </label>
+
+      <label class="field">
+        <span>Oferta académica</span>
+        <select
+          [ngModel]="ofertaSeleccionada"
+          (ngModelChange)="cambiarOferta($event)"
+          name="oferta"
+          [disabled]="periodoSeleccionado === null || cargandoOfertas"
+        >
+          <option [ngValue]="null">Seleccione una oferta</option>
+          @for (oferta of ofertas; track oferta.idOferta) {
+            <option [ngValue]="oferta.idOferta">{{ oferta.nombre }}</option>
+          }
+          @empty {
+            <option [ngValue]="null" disabled>No hay ofertas disponibles</option>
+          }
+        </select>
+      </label>
+    </div>
+  </section>
+
+  @if (errorSignalR) {
+    <p class="connection-message" role="status">{{ errorSignalR }}</p>
+  }
+
+  <section class="table-card" aria-labelledby="sections-title">
+    <div class="card-header">
+      <h2 id="sections-title">Secciones</h2>
+      @if (ofertaSeleccionada !== null) {
+        <p>Ocupación actualizada automáticamente al cambiar las inscripciones.</p>
+      }
+    </div>
+
+    @if (cargandoOcupacion) {
+      <p class="status-message" role="status">Cargando ocupación...</p>
+    } @else if (error) {
+      <p class="error-state" role="alert">{{ error }}</p>
+    } @else if (ofertaSeleccionada === null) {
+      <p class="empty-state">Selecciona una oferta para consultar sus secciones.</p>
+    } @else {
+      <div class="table-wrap">
+        <table class="occupancy-table">
+          <thead>
+            <tr>
+              <th scope="col">Sección</th>
+              <th scope="col">Cupo máximo</th>
+              <th scope="col">Estudiantes inscritos</th>
+              <th scope="col">Cupos disponibles</th>
+              <th scope="col">Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (seccion of ocupacion; track seccion.idSeccion) {
+              <tr>
+                <td data-label="Sección">{{ seccion.nombreSeccion }}</td>
+                <td data-label="Cupo máximo">{{ seccion.cupoMaximo }}</td>
+                <td data-label="Estudiantes inscritos">{{ seccion.cantidadInscritos }}</td>
+                <td data-label="Cupos disponibles">{{ seccion.cuposDisponibles }}</td>
+                <td data-label="Estado">
+                  <span
+                    class="occupancy-status"
+                    [class.occupancy-status--complete]="seccion.estaCompleta"
+                    [class.occupancy-status--available]="!seccion.estaCompleta"
+                  >
+                    {{ seccion.estaCompleta ? 'Completa' : 'Disponible' }}
+                  </span>
+                </td>
+              </tr>
+            } @empty {
+              <tr>
+                <td colspan="5" class="empty-table">No hay secciones para esta oferta.</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  </section>
+</main>

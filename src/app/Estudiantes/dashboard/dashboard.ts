@@ -8,6 +8,8 @@ import { CalificacionesService } from '../../Services/Registro/Calificaciones/ca
 import { NotaHistoricaService } from '../../Services/Registro/Nota_Historica/nota-historica-service';
 import { CalificacionItem } from '../../../Models/Estudiantes/calificacion-item';
 import { inject } from '@angular/core';
+import { Departamento } from '../../Services/Generales/departamento';
+import { DepartamentoItem } from '../../../Models/Generales/departamento-item';
 @Component({
   selector: 'app-dashboard',
   imports: [],
@@ -16,7 +18,13 @@ import { inject } from '@angular/core';
 })
 export class Dashboard implements OnInit {
  private calificacionesService = inject(CalificacionesService);
+  private departamentoService = inject(Departamento);
   private cdRef = inject(ChangeDetectorRef);
+  private departamentos: DepartamentoItem[] = [];
+  private idDepartamentoEstudiante: number | null = null;
+  private departamentosCargados = false;
+  private calificacionesCargadas = false;
+  departamentoEstudiante = 'Cargando departamento...';
   materias: PensumMateriaItem[] = [];
   calificacion: CalificacionesItem[] = [];
   cargando = true;
@@ -28,6 +36,21 @@ export class Dashboard implements OnInit {
   
   ngOnInit(): void {
       this.CalificacionesEstudiantes();
+    this.departamentoService.ObtenerDepartamentos().subscribe({
+      next: (departamentos) => {
+        this.departamentos = departamentos;
+        this.departamentosCargados = true;
+        this.actualizarDepartamentoEstudiante();
+        this.cdRef.detectChanges();
+      },
+      error: (error: unknown) => {
+        console.error('Error obteniendo departamentos:', error);
+        this.departamentosCargados = true;
+        this.actualizarDepartamentoEstudiante();
+        this.cdRef.detectChanges();
+      },
+    });
+
     this.pensumMateriaService.ObtenerMateriasPensum().subscribe({
       next: (materias) => {
         this.materias = materias;
@@ -45,6 +68,9 @@ export class Dashboard implements OnInit {
     this.calificacionesService.obtenerTodasMisCalificaciones().subscribe({
       next: (calificacion) => {
         this.calificacion = calificacion;
+        this.idDepartamentoEstudiante = calificacion[0]?.idDepartamento ?? null;
+        this.calificacionesCargadas = true;
+        this.actualizarDepartamentoEstudiante();
             console.log('Calificaciones:', this.calificacion);
 
         this.cargando = false;
@@ -52,11 +78,25 @@ export class Dashboard implements OnInit {
       },
        error: () => {
         this.calificacion = [];
+        this.idDepartamentoEstudiante = null;
+        this.calificacionesCargadas = true;
+        this.actualizarDepartamentoEstudiante();
         this.cargando = false;
         this.error = 'No se pudiron cargar las calificaciones.';
         this.cdRef.detectChanges();
       },
     });
+  }
+
+  private actualizarDepartamentoEstudiante(): void {
+    if (!this.departamentosCargados || !this.calificacionesCargadas) {
+      return;
+    }
+
+    const departamento = this.departamentos.find(
+      (item) => item.id === this.idDepartamentoEstudiante,
+    );
+    this.departamentoEstudiante = departamento?.nombre || 'Departamento no disponible';
   }
 
 }

@@ -1,0 +1,174 @@
+<main class="registro-page">
+  <header class="page-header">
+    <div class="header-mark" aria-hidden="true">
+      <span class="material-icons">person_add_alt_1</span>
+    </div>
+    <div>
+      <p class="eyebrow">Administración · Usuarios</p>
+      <h1>Crear personal de Registro</h1>
+      <p class="page-description">
+        Registra un nuevo usuario para gestionar las operaciones académicas y administrativas del conservatorio
+      </p>
+    </div>
+  </header>
+
+  <section class="form-card" aria-labelledby="form-title">
+    <div class="card-heading">
+      <div class="heading-icon" aria-hidden="true">
+        <span class="material-icons">badge</span>
+      </div>
+      <div>
+        <h2 id="form-title">Información del usuario</h2>
+        <p>Completa los datos para habilitar el perfil de Registro.</p>
+      </div>
+    </div>
+
+    <form #registroForm="ngForm" (ngSubmit)="guardar(registroForm)" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label for="nombre">Nombre <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">person</span>
+            <input
+              id="nombre"
+              type="text"
+              name="nombre"
+              [(ngModel)]="registro.nombre"
+              #nombreControl="ngModel"
+              autocomplete="given-name"
+              placeholder="Ej. Ana"
+              required
+              [attr.aria-invalid]="nombreControl.invalid && (nombreControl.touched || submitted)"
+              aria-describedby="nombre-error"
+            />
+          </div>
+          @if (nombreControl.invalid && (nombreControl.touched || submitted)) {
+            <p class="field-error" id="nombre-error">El nombre es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field">
+          <label for="apellido">Apellido <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">person_outline</span>
+            <input
+              id="apellido"
+              type="text"
+              name="apellido"
+              [(ngModel)]="registro.apellido"
+              #apellidoControl="ngModel"
+              autocomplete="family-name"
+              placeholder="Ej. García"
+              required
+              [attr.aria-invalid]="apellidoControl.invalid && (apellidoControl.touched || submitted)"
+              aria-describedby="apellido-error"
+            />
+          </div>
+          @if (apellidoControl.invalid && (apellidoControl.touched || submitted)) {
+            <p class="field-error" id="apellido-error">El apellido es obligatorio.</p>
+          }
+        </div>
+
+        <div class="field field-full">
+          <label for="correo">Correo electrónico <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">mail_outline</span>
+            <input
+              id="correo"
+              type="email"
+              name="correo"
+              [(ngModel)]="registro.correo"
+              #correoControl="ngModel"
+              (ngModelChange)="correoCambio()"
+              autocomplete="email"
+              placeholder="nombre@conservatorio.edu"
+              required
+              email
+              [attr.aria-invalid]="(correoControl.invalid && (correoControl.touched || submitted)) || correoYaRegistrado"
+              aria-describedby="correo-error"
+            />
+          </div>
+          @if (correoYaRegistrado) {
+            <p class="field-error" id="correo-error">Ese correo electrónico ya está registrado.</p>
+          } @else if (correoControl.invalid && (correoControl.touched || submitted)) {
+            @if (correoControl.errors?.['required']) {
+              <p class="field-error" id="correo-error">El correo electrónico es obligatorio.</p>
+            } @else {
+              <p class="field-error" id="correo-error">Ingresa un correo electrónico válido.</p>
+            }
+          }
+        </div>
+
+        <div class="field field-full">
+          <label for="password">Contraseña <span class="required-mark" aria-hidden="true">*</span></label>
+          <div class="input-wrap password-wrap">
+            <span class="material-icons input-icon" aria-hidden="true">lock_outline</span>
+            <input
+              id="password"
+              [type]="mostrarPassword ? 'text' : 'password'"
+              name="password"
+              [(ngModel)]="registro.password"
+              #passwordControl="ngModel"
+              autocomplete="new-password"
+              placeholder="Crea una contraseña segura"
+              required
+              pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9]).{9,}$"
+              [attr.aria-invalid]="passwordControl.invalid && (passwordControl.touched || submitted)"
+              aria-describedby="password-hint password-error"
+            />
+            <button
+              type="button"
+              class="visibility-button"
+              (click)="mostrarPassword = !mostrarPassword"
+              [attr.aria-label]="mostrarPassword ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.aria-pressed]="mostrarPassword"
+            >
+              <span class="material-icons" aria-hidden="true">{{ mostrarPassword ? 'visibility_off' : 'visibility' }}</span>
+            </button>
+          </div>
+          <p class="field-hint" id="password-hint">La contraseña debe incluir todos estos elementos:</p>
+          <ul class="password-rules" aria-label="Requisitos de contraseña">
+            @for (rule of passwordRules; track rule.id) {
+              <li [class.rule-met]="passwordRuleMet(rule.id)">
+                <span class="material-icons" aria-hidden="true">
+                  {{ passwordRuleMet(rule.id) ? 'check_circle' : 'radio_button_unchecked' }}
+                </span>
+                {{ rule.label }}
+              </li>
+            }
+          </ul>
+          @if (passwordControl.invalid && (passwordControl.touched || submitted)) {
+            @if (passwordControl.errors?.['required']) {
+              <p class="field-error" id="password-error">La contraseña es obligatoria.</p>
+            } @else {
+              <p class="field-error" id="password-error">La contraseña debe cumplir todos los requisitos indicados.</p>
+            }
+          }
+        </div>
+      </div>
+
+      @if (mensajeEstado) {
+        <div class="status-message" [class.status-success]="estadoExitoso" [class.status-error]="!estadoExitoso" role="status" aria-live="polite">
+          <span class="material-icons" aria-hidden="true">{{ estadoExitoso ? 'check_circle' : 'error_outline' }}</span>
+          <span>{{ mensajeEstado }}</span>
+        </div>
+      }
+
+      <div class="form-actions">
+        <button type="button" class="button button-secondary" [disabled]="submitting" (click)="limpiar(registroForm)">
+          <span class="material-icons" aria-hidden="true">restart_alt</span>
+          Limpiar formulario
+        </button>
+        <button type="submit" class="button button-primary" [disabled]="submitting">
+          @if (submitting) {
+            <span class="material-icons spinning" aria-hidden="true">autorenew</span>
+            Creando usuario...
+          } @else {
+            <span class="material-icons" aria-hidden="true">person_add</span>
+            Crear usuario
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+</main>

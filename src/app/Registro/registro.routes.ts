@@ -12,6 +12,8 @@ import {VerEstudiante} from './ver-estudiante/ver-estudiante'
 import {NotaHistorica} from './nota-historica/nota-historica'
  import {Casa} from './casa/casa'
 import {Password} from './password/password'
+import {Inscripcion} from './inscripcion/inscripcion'
+import {RegistroInscripcion} from './registro-inscripcion/registro-inscripcion'
 export const REGISTRO_ROUTES: Routes = [
     {
         path: '',
@@ -25,6 +27,14 @@ export const REGISTRO_ROUTES: Routes = [
             {
                 path: 'asistencia',
                 component: Asistencia,
+            },
+            {
+                path: 'inscripcion',
+                component: Inscripcion,
+            },
+            {
+                path: 'gestion-inscripciones',
+                component: RegistroInscripcion,
             },
             {
                 path: 'calificaciones',

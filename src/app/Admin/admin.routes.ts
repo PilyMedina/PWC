@@ -8,6 +8,8 @@ import {PeriodoAcademico} from './periodo-academico/periodo-academico'
 import {Seccion} from './seccion/seccion'
 import {OfertaAcademica} from './oferta-academica/oferta-academica'
 import {Casa} from './casa/casa'
+import {Accion} from './accion/accion'
+import {CrearRegistro} from './crear-registro/crear-registro'
 export const ADMIN_ROUTES: Routes = [
     {
         path: '',
@@ -25,6 +27,10 @@ export const ADMIN_ROUTES: Routes = [
             {
                 path: 'crear-admin',
                 component: CrearAdmin,
+            },
+            {
+                path: 'crear-registro',
+                component: CrearRegistro,
             },
             {
                 path: 'horario',
@@ -45,6 +51,10 @@ export const ADMIN_ROUTES: Routes = [
              {
                 path: 'oferta-academica',
                 component: OfertaAcademica,
+            },
+            {
+                path: 'accion',
+                component: Accion,
             },
         ]
     }

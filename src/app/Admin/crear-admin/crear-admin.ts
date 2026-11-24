@@ -21,6 +21,7 @@ export class CrearAdmin {
   exitoVisible = false;
   mensajeError = '';
   mensajeExito = '';
+  mostrarPassword = false;
 
   admin: CreateAdmin = {
     nombre: '',
@@ -109,5 +110,6 @@ export class CrearAdmin {
       correo: '',
       password: '',
     };
+    this.mostrarPassword = false;
   }
 }

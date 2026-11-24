@@ -1,0 +1,287 @@
+<main class="audit-page">
+  <header class="audit-header">
+    <div>
+      <p class="eyebrow">Administración · Seguridad</p>
+      <h1>Auditoría del sistema</h1>
+      <p class="page-description">
+        Consulta y supervisa las acciones realizadas en Conserva.
+      </p>
+    </div>
+    <div class="total-card" aria-live="polite">
+      <span class="material-icons" aria-hidden="true">receipt_long</span>
+      <div>
+        <strong>{{ respuesta.total }}</strong>
+        <span>registros encontrados</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="filter-panel" aria-labelledby="filters-title">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Consulta de actividad</p>
+        <h2 id="filters-title">Filtros</h2>
+      </div>
+      <button
+        class="button button--category"
+        type="button"
+        [attr.aria-expanded]="panelCategoriaAbierto"
+        aria-controls="category-filter"
+        (click)="panelCategoriaAbierto = !panelCategoriaAbierto"
+      >
+        <span class="material-icons" aria-hidden="true">filter_list</span>
+        Filtrar por categoría
+      </button>
+    </div>
+
+    @if (panelCategoriaAbierto) {
+      <div class="category-filter" id="category-filter">
+        <label for="category-select">Categoría (Entidad)</label>
+        <select
+          id="category-select"
+          name="category"
+          [ngModel]="filtros.entidad"
+          (ngModelChange)="cambiarCategoria($event)"
+        >
+          <option [ngValue]="null">Todas las categorías</option>
+          @for (categoria of categoriasAuditoria; track categoria) {
+            <option [ngValue]="categoria">{{ categoria }}</option>
+          }
+        </select>
+        @if (categoriasAuditoria.length === 0) {
+          <p class="field-hint">Las categorías aparecerán cuando la API devuelva registros.</p>
+        }
+      </div>
+    }
+
+    <div class="filters-grid">
+      <label class="field">
+        <span>Fecha desde</span>
+        <input type="date" name="fechaDesde" [(ngModel)]="filtros.fechaDesde" />
+      </label>
+      <label class="field">
+        <span>Fecha hasta</span>
+        <input type="date" name="fechaHasta" [(ngModel)]="filtros.fechaHasta" />
+      </label>
+      <label class="field">
+        <span>ID del usuario</span>
+        <input
+          type="number"
+          name="idUsuario"
+          min="1"
+          step="1"
+          placeholder="Cualquier usuario"
+          [(ngModel)]="filtros.idUsuario"
+        />
+      </label>
+      <label class="field">
+        <span>Acción</span>
+        <input
+          type="search"
+          name="accion"
+          placeholder="Buscar acción"
+          [(ngModel)]="filtros.accion"
+        />
+      </label>
+      <label class="field">
+        <span>Entidad</span>
+        <input
+          type="search"
+          name="entidad"
+          placeholder="Buscar entidad"
+          [(ngModel)]="filtros.entidad"
+        />
+      </label>
+      <label class="field">
+        <span>Resultado</span>
+        <select name="exito" [(ngModel)]="filtros.exito">
+          <option [ngValue]="null">Todos</option>
+          <option [ngValue]="true">Exitosos</option>
+          <option [ngValue]="false">Fallidos</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="filter-actions">
+      <button class="button button--primary" type="button" (click)="buscar()" [disabled]="cargando">
+        <span class="material-icons" aria-hidden="true">search</span>
+        Buscar
+      </button>
+      <button class="button button--secondary" type="button" (click)="limpiarFiltros()" [disabled]="cargando">
+        <span class="material-icons" aria-hidden="true">restart_alt</span>
+        Limpiar filtros
+      </button>
+    </div>
+  </section>
+
+  <section class="results-panel" aria-labelledby="results-title">
+    <div class="results-heading">
+      <div>
+        <p class="eyebrow">Registro de actividad</p>
+        <h2 id="results-title">Acciones registradas</h2>
+      </div>
+      <label class="page-size">
+        <span>Registros por página</span>
+        <select
+          name="tamanoPagina"
+          [ngModel]="filtros.tamanoPagina"
+          (ngModelChange)="cambiarTamanoPagina($event)"
+        >
+          <option [ngValue]="10">10</option>
+          <option [ngValue]="20">20</option>
+          <option [ngValue]="50">50</option>
+          <option [ngValue]="100">100</option>
+        </select>
+      </label>
+    </div>
+
+    @if (cargando) {
+      <div class="status-card" role="status">
+        <span class="spinner" aria-hidden="true"></span>
+        Consultando registros de auditoría...
+      </div>
+    } @else if (error) {
+      <div class="status-card status-card--error" role="alert">
+        <span class="material-icons" aria-hidden="true">error_outline</span>
+        <div>
+          <p>{{ error }}</p>
+          <button class="button button--secondary" type="button" (click)="buscar()">Reintentar</button>
+        </div>
+      </div>
+    } @else if (respuesta.registros.length === 0) {
+      <div class="status-card status-card--empty">
+        <span class="material-icons" aria-hidden="true">search_off</span>
+        No hay registros para los filtros seleccionados.
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table class="audit-table">
+          <thead>
+            <tr>
+              <th scope="col">Fecha y hora</th>
+              <th scope="col">Usuario</th>
+              <th scope="col">Acción</th>
+              <th scope="col">Módulo</th>
+              <th scope="col">Entidad</th>
+              <th scope="col">ID del registro</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Resultado</th>
+              <th scope="col">Dirección IP</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (registro of respuesta.registros; track registro.id) {
+              <tr>
+                <td class="date-cell">{{ registro.fechaHora | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+                <td>
+                  <strong>{{ registro.idUsuario ?? '—' }}</strong>
+                  <span class="subtle-text">{{ registro.rolUsuario || '—' }}</span>
+                </td>
+                <td>{{ registro.accion }}</td>
+                <td>{{ registro.modulo }}</td>
+                <td>{{ registro.entidad || '—' }}</td>
+                <td>{{ registro.idRegistro ?? '—' }}</td>
+                <td class="description-cell">
+                  <details>
+                    <summary>Ver descripción</summary>
+                    <p>{{ registro.descripcion }}</p>
+                  </details>
+                </td>
+                <td>
+                  <span
+                    class="result-badge"
+                    [class.result-badge--success]="registro.exito"
+                    [class.result-badge--failure]="!registro.exito"
+                  >
+                    {{ registro.exito ? 'Exitoso' : 'Fallido' }}
+                  </span>
+                </td>
+                <td>{{ registro.ip || '—' }}</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="mobile-records">
+        @for (registro of respuesta.registros; track registro.id) {
+          <article class="record-card">
+            <div class="record-card__top">
+              <div>
+                <p class="record-card__action">{{ registro.accion }}</p>
+                <p class="record-card__date">
+                  {{ registro.fechaHora | date: 'dd/MM/yyyy HH:mm:ss' }}
+                </p>
+              </div>
+              <span
+                class="result-badge"
+                [class.result-badge--success]="registro.exito"
+                [class.result-badge--failure]="!registro.exito"
+              >
+                {{ registro.exito ? 'Exitoso' : 'Fallido' }}
+              </span>
+            </div>
+            <dl class="record-summary">
+              <div>
+                <dt>Usuario</dt>
+                <dd>{{ registro.idUsuario ?? '—' }} · {{ registro.rolUsuario || '—' }}</dd>
+              </div>
+              <div>
+                <dt>Módulo</dt>
+                <dd>{{ registro.modulo }}</dd>
+              </div>
+              <div>
+                <dt>Entidad</dt>
+                <dd>{{ registro.entidad || '—' }}</dd>
+              </div>
+            </dl>
+            <details class="record-details">
+              <summary>Ver todos los detalles</summary>
+              <dl>
+                <div>
+                  <dt>ID del registro</dt>
+                  <dd>{{ registro.idRegistro ?? '—' }}</dd>
+                </div>
+                <div>
+                  <dt>Dirección IP</dt>
+                  <dd>{{ registro.ip || '—' }}</dd>
+                </div>
+              </dl>
+              <p class="record-description">{{ registro.descripcion }}</p>
+            </details>
+          </article>
+        }
+      </div>
+    }
+
+    <footer class="pagination">
+      <p>
+        Página <strong>{{ respuesta.pagina }}</strong> de
+        <strong>{{ paginasTotales }}</strong>
+        <span class="pagination-total">· {{ respuesta.total }} registros en total</span>
+      </p>
+      <div class="pagination-controls">
+        <button
+          class="button button--page"
+          type="button"
+          (click)="cambiarPagina(-1)"
+          [disabled]="cargando || !puedeRetroceder"
+          aria-label="Página anterior"
+        >
+          <span class="material-icons" aria-hidden="true">chevron_left</span>
+          Anterior
+        </button>
+        <button
+          class="button button--page"
+          type="button"
+          (click)="cambiarPagina(1)"
+          [disabled]="cargando || !puedeAvanzar"
+          aria-label="Página siguiente"
+        >
+          Siguiente
+          <span class="material-icons" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </footer>
+  </section>
+</main>
